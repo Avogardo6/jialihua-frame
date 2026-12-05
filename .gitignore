@@ -1,0 +1,56 @@
+# 过程产物
+shots/
+.playwright-mcp/
+.taste-skill/
+
+# 原始抓取数据（体积大，且版权归各来源所有，不随仓库分发）
+src/zhihu-raw/
+src/global-raw/
+src/zhihu-cache.json
+src/dialect-lex-expanded.rejected.json
+src/extract-expanded.py
+
+# 运行时生成：每个人查过的词、添的新词与反馈不一样，不应提交
+src/dialect-learned.json
+src/dialect-contrib.json
+src/feedback-log.json
+src/*.tmp*
+
+# 本地备份
+*.bak-*
+*.zip
+
+# 环境变量与密钥（严禁提交）
+.env
+.env.local
+.env.*.local
+
+# 系统
+.DS_Store
+node_modules/
+
+# 原始框架残留，index.html 已自包含，不参与运行
+src/index.js
+src/index.css
+app.js
+lookup-server.mjs
+src/extracted.json
+
+# 配图 PNG 原图（仓库只分发压缩后的 JPEG）
+assets/img/*.png
+
+# 一次性抽取脚本，依赖已不分发的原始数据
+src/extract.mjs
+src/build-data.mjs
+
+# 语音合成测试样本与运行时缓存
+assets/audio/samples/
+assets/audio/test-*.mp3
+assets/audio/tts/
+
+# 单文件演示版产物
+家乡话-演示版.html
+
+# Python 缓存
+__pycache__/
+*.pyc
