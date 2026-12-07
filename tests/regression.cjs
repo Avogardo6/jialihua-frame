@@ -450,6 +450,71 @@ console.log('添词与反馈：无效词被拒绝、本地写失败保留表单�
   assert.equal(cState.trText, '转厝');
 
   console.log('纠错记忆闭环：独立快照、字符级 diff 护栏、同方言方向生效、接受/撤销/忽略统计、maxAlternatives=3 均通过。');
+
+  // 7. 第三轮回归：纠错开关、A/B 改字次数统计、一键替换省字数与纯手改分离、乡音词典面板增删/重置
+  const readEval = () => JSON.parse(cStored.get('jialihua.asr_eval.v1') || '{"on":{},"off":{}}');
+  // 展开面板并重置统计
+  assert.equal(findNodes(cCtx.translateScreen().nodes, n => n.props.id === 'tr-corr-panel-body').length, 0, '面板默认应折叠');
+  findNodes(cCtx.translateScreen().nodes, n => n.props.id === 'tr-corr-panel-toggle')[0].props.onclick();
+  assert.equal(findNodes(cCtx.translateScreen().nodes, n => n.props.id === 'tr-corr-panel-body').length, 1, '点击后应展开面板');
+  findNodes(cCtx.translateScreen().nodes, n => n.props.id === 'tr-eval-reset-btn')[0].props.onclick();
+  assert.equal(readEval().on.utterances, 0);
+  assert.equal(readEval().off.utterances, 0);
+
+  // 切到「关闭纠错（对照组）」
+  findNodes(cCtx.translateScreen().nodes, n => n.props.id === 'tr-corr-toggle-btn')[0].props.onclick();
+  assert.equal(cCtx.isAsrCorrEnabled(), false);
+  const rulesCountBeforeOff = readRules().length;
+  cState.trLang = 'henan'; cState.trDir = 'toMandarin'; cState.trText = ''; cState.trTextFromVoice = false;
+  cCtx.trStartListening();
+  cRecs.at(-1).onresult({ resultIndex: 0, results: [{ isFinal: true, 0: { transcript: '夜个后商我去买菜' } }] });
+  assert.equal(findNodes(cCtx.translateScreen().nodes, n => n.props.class === 'tr-corr-apply').length, 0, '关闭纠错后不得弹出候选');
+  getTa().props.oninput({ target: { value: '夜个后晌我去买饭' } }); // 手改 2 字（商->晌, 菜->饭）
+  cCtx.trTranslate();
+  assert.equal(readRules().length, rulesCountBeforeOff, '关闭纠错（基线组）不得写入新词条');
+  assert.equal(readEval().off.utterances, 1);
+  assert.equal(readEval().off.editedUtterances, 1);
+  assert.equal(readEval().off.manualChars, 2);
+  assert.equal(readEval().off.savedChars, 0);
+
+  // 切回「开启纠错（实验组）」
+  findNodes(cCtx.translateScreen().nodes, n => n.props.id === 'tr-corr-toggle-btn')[0].props.onclick();
+  assert.equal(cCtx.isAsrCorrEnabled(), true);
+  // 案例 A：点一键替换后不手改直接翻译 -> manualChars=0, savedChars=1
+  cState.trText = ''; cState.trTextFromVoice = false;
+  cCtx.trStartListening();
+  cRecs.at(-1).onresult({ resultIndex: 0, results: [{ isFinal: true, 0: { transcript: '夜个后商我去买菜' } }] });
+  findNodes(cCtx.translateScreen().nodes, n => n.props.class === 'tr-corr-apply')[0].props.onclick();
+  cCtx.trTranslate();
+  assert.equal(readEval().on.utterances, 1);
+  assert.equal(readEval().on.editedUtterances, 0);
+  assert.equal(readEval().on.manualChars, 0);
+  assert.equal(readEval().on.savedChars, 1);
+  assert.equal(readEval().on.accepted, 1);
+
+  // 案例 B：点一键替换（省 1 字）后再手改 1 字（菜->饭）-> manualChars=1, savedChars 累计 2
+  cState.trText = ''; cState.trTextFromVoice = false;
+  cCtx.trStartListening();
+  cRecs.at(-1).onresult({ resultIndex: 0, results: [{ isFinal: true, 0: { transcript: '夜个后商我去买菜' } }] });
+  findNodes(cCtx.translateScreen().nodes, n => n.props.class === 'tr-corr-apply')[0].props.onclick();
+  getTa().props.oninput({ target: { value: '夜个后晌我去买饭' } });
+  cCtx.trTranslate();
+  assert.equal(readEval().on.utterances, 2);
+  assert.equal(readEval().on.editedUtterances, 1);
+  assert.equal(readEval().on.manualChars, 1);
+  assert.equal(readEval().on.savedChars, 2);
+  assert.equal(readEval().on.accepted, 2);
+
+  // 面板应展示对比小结，并支持单条删除与清空词典
+  const summaryNode = findNodes(cCtx.translateScreen().nodes, n => n.props.id === 'tr-eval-summary')[0];
+  assert.ok(summaryNode && summaryNode.props.text.includes('对比小结'), '两组均有数据时应展示对比小结');
+  const beforeDel = readRules().length;
+  findNodes(cCtx.translateScreen().nodes, n => (n.props.class || '').includes('tr-dict-del'))[0].props.onclick();
+  assert.equal(readRules().length, beforeDel - 1, '单条删除应生效');
+  findNodes(cCtx.translateScreen().nodes, n => n.props.id === 'tr-dict-clear-btn')[0].props.onclick();
+  assert.equal(readRules().length, 0, '清空词典应生效');
+
+  console.log('第三轮对比评估：纠错开关、A/B 改字次数统计、省字数与手改分离、乡音词典面板均通过。');
 }
 }
 run().catch(e=>{console.error(e);process.exitCode=1;});

@@ -450,6 +450,33 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
   border-radius:999px; padding:6px 14px; min-height:40px; font-size:calc(var(--body-size) * .62); cursor:pointer}
 .tr-alt-btn:hover{border-color:var(--p-accent); background:var(--p-hover)}
 
+/* 我的乡音词典 · 纠错实测折叠面板 */
+.tr-corr-panel{border:1px solid var(--p-line); border-radius:16px; background:var(--p-surface); overflow:hidden}
+.tr-panel-toggle{width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:12px 16px; min-height:48px; border:0; background:transparent; color:var(--p-ink);
+  font-size:calc(var(--body-size) * .64); font-weight:600; text-align:left; cursor:pointer}
+.tr-panel-toggle:hover{background:var(--p-hover)}
+.tr-panel-body{display:grid; gap:14px; padding:0 16px 16px; border-top:1px solid var(--p-line)}
+.tr-panel-row{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding-top:12px}
+.tr-panel-note{font-size:calc(var(--body-size) * .58); color:var(--p-muted); line-height:1.55}
+.tr-eval-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px}
+.tr-eval-card{background:var(--p-paper); border:1px solid var(--p-line); border-radius:12px; padding:12px 14px; display:grid; gap:4px}
+.tr-eval-card[data-active="true"]{border-color:var(--p-accent)}
+.tr-eval-card h4{font-size:calc(var(--body-size) * .64); font-weight:600; color:var(--p-ink)}
+.tr-eval-card p{font-size:calc(var(--body-size) * .58); color:var(--p-muted); font-variant-numeric:tabular-nums; line-height:1.55}
+.tr-eval-summary{background:var(--p-positive); border:1px solid var(--p-positive-line); border-radius:12px;
+  padding:10px 14px; font-size:calc(var(--body-size) * .6); color:var(--p-ink); line-height:1.55}
+.tr-dict-list{display:grid; gap:8px}
+.tr-dict-item{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+  background:var(--p-paper); border:1px solid var(--p-line); border-radius:12px; padding:10px 12px}
+.tr-dict-main{display:grid; gap:2px; min-width:0}
+.tr-dict-pair{font-size:calc(var(--body-size) * .64); font-weight:600; color:var(--p-ink)}
+.tr-dict-meta{font-size:calc(var(--body-size) * .55); color:var(--p-muted); font-variant-numeric:tabular-nums}
+.tr-mini-btn{border:1px solid var(--p-line); background:var(--p-paper); color:var(--p-ink);
+  border-radius:999px; padding:6px 14px; min-height:40px; font-size:calc(var(--body-size) * .58); cursor:pointer}
+.tr-mini-btn:hover{border-color:var(--p-accent); background:var(--p-hover)}
+.tr-mini-btn[aria-pressed="true"]{background:var(--p-accent); border-color:var(--p-accent); color:#fff}
+
 .to-row{display:flex; align-items:flex-start; gap:12px}
 .to-row .to{flex:1 1 auto; min-width:0}
 .to-row .speak{flex:none; width:44px; height:44px; margin-top:0}
@@ -588,6 +615,7 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
     trText: '',
     trTextFromVoice: false,
     asrSnapshot: null,
+    corrPanelOpen: false,
     interim: '',
     voiceNote: null,
     trResult: null,
@@ -1488,9 +1516,103 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
   /* ---------------- 语音输入（识别后先核对原话再翻；区分结束与取消） ---------------- */
 
   var ASR_CORRECTIONS_KEY = 'jialihua.asr_corrections.v1';
+  var ASR_CORR_PREFS_KEY = 'jialihua.asr_corr_prefs.v1';
+  var ASR_EVAL_KEY = 'jialihua.asr_eval.v1';
   var ASR_CORR_MAX_SPAN = 6;
   var ASR_CORR_MAX_STORE = 200;
   var ASR_PUNCT_ONLY_RE = /^[\s\u3000，。！？、；：""''“”‘’（）《》【】「」『』…—～·,.!?;:"'()<>\[\]\-]+$/;
+
+  function emptyAsrEvalBucket() {
+    return { utterances: 0, editedUtterances: 0, manualChars: 0, savedChars: 0, hits: 0, accepted: 0, rejected: 0 };
+  }
+
+  function isAsrCorrEnabled() {
+    try {
+      if (typeof localStorage === 'undefined' || typeof localStorage.getItem !== 'function') return true;
+      var raw = JSON.parse(localStorage.getItem(ASR_CORR_PREFS_KEY) || '{}');
+      return raw && raw.enabled === false ? false : true;
+    } catch (e) { return true; }
+  }
+
+  function setAsrCorrEnabled(enabled) {
+    try {
+      if (typeof localStorage !== 'undefined' && typeof localStorage.setItem === 'function') {
+        localStorage.setItem(ASR_CORR_PREFS_KEY, JSON.stringify({ enabled: !!enabled }));
+      }
+    } catch (e) {}
+  }
+
+  function loadAsrEval() {
+    var base = { on: emptyAsrEvalBucket(), off: emptyAsrEvalBucket() };
+    try {
+      if (typeof localStorage === 'undefined' || typeof localStorage.getItem !== 'function') return base;
+      var raw = JSON.parse(localStorage.getItem(ASR_EVAL_KEY) || '{}');
+      ['on', 'off'].forEach(function (k) {
+        if (raw && raw[k] && typeof raw[k] === 'object') {
+          Object.keys(base[k]).forEach(function (f) {
+            var n = Number(raw[k][f]);
+            if (isFinite(n) && n >= 0) base[k][f] = n;
+          });
+        }
+      });
+    } catch (e) {}
+    return base;
+  }
+
+  function saveAsrEval(ev) {
+    try {
+      if (typeof localStorage === 'undefined' || typeof localStorage.setItem !== 'function') return false;
+      localStorage.setItem(ASR_EVAL_KEY, JSON.stringify(ev));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function resetAsrEval() {
+    saveAsrEval({ on: emptyAsrEvalBucket(), off: emptyAsrEvalBucket() });
+    render();
+  }
+
+  function deleteAsrCorrectionRule(ruleKey) {
+    var store = loadAsrCorrections().filter(function (r) {
+      return asrRuleKey(r.lang, r.dir, r.from, r.to) !== ruleKey;
+    });
+    saveAsrCorrections(store);
+    render();
+  }
+
+  function clearAsrCorrectionRules() {
+    saveAsrCorrections([]);
+    if (state.asrSnapshot) {
+      state.asrSnapshot.suggestions = [];
+      state.asrSnapshot.applied = null;
+    }
+    render();
+  }
+
+  // 字符级 Levenshtein 编辑距离，用于客观统计手动改字数与一键替换省下的字数
+  function charEditDistance(aStr, bStr) {
+    var a = Array.from(String(aStr || '').trim());
+    var b = Array.from(String(bStr || '').trim());
+    var m = a.length, n = b.length;
+    if (m === 0) return n;
+    if (n === 0) return m;
+    if (m > 120 || n > 120) return Math.abs(m - n);
+    var prev = new Array(n + 1);
+    var curr = new Array(n + 1);
+    for (var j = 0; j <= n; j++) prev[j] = j;
+    for (var i = 1; i <= m; i++) {
+      curr[0] = i;
+      for (var j2 = 1; j2 <= n; j2++) {
+        var cost = a[i - 1] === b[j2 - 1] ? 0 : 1;
+        var del = prev[j2] + 1;
+        var ins = curr[j2 - 1] + 1;
+        var sub = prev[j2 - 1] + cost;
+        curr[j2] = del < ins ? (del < sub ? del : sub) : (ins < sub ? ins : sub);
+      }
+      var tmp = prev; prev = curr; curr = tmp;
+    }
+    return prev[n];
+  }
 
   function asrRuleKey(lang, dir, from, to) {
     return lang + '|' + dir + '|' + from + '|' + to;
@@ -1734,6 +1856,16 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
 
     var prevText = cur;
     var nextText = cur.slice(0, replaceAt) + s.to + cur.slice(replaceAt + s.from.length);
+    var savedDelta = charEditDistance(s.from, s.to);
+    var prevQuickText = snap.afterQuickText;
+    var quickPos = (prevQuickText.slice(s.offset, s.offset + s.from.length) === s.from)
+      ? s.offset
+      : prevQuickText.indexOf(s.from);
+    if (quickPos >= 0) {
+      snap.afterQuickText = prevQuickText.slice(0, quickPos) + s.to + prevQuickText.slice(quickPos + s.from.length);
+    }
+    snap.savedChars = (snap.savedChars || 0) + savedDelta;
+    snap.sessionAccepted = (snap.sessionAccepted || 0) + 1;
     abortLookup();
     state.trText = nextText;
     state.trResult = null;
@@ -1748,7 +1880,9 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
       lang: s.lang,
       dir: s.dir,
       prevText: prevText,
-      nextText: nextText
+      nextText: nextText,
+      prevQuickText: prevQuickText,
+      savedDelta: savedDelta
     };
     bumpAsrRuleStat(s, 'accepted');
     render();
@@ -1760,6 +1894,7 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
     var s = snap.suggestions[idx];
     if (s.status !== 'pending') return;
     s.status = 'rejected';
+    snap.sessionRejected = (snap.sessionRejected || 0) + 1;
     bumpAsrRuleStat(s, 'rejected');
     render();
   }
@@ -1776,6 +1911,10 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
       var pos = cur.indexOf(ap.to);
       if (pos >= 0) state.trText = cur.slice(0, pos) + ap.from + cur.slice(pos + ap.to.length);
     }
+    if (typeof ap.prevQuickText === 'string') snap.afterQuickText = ap.prevQuickText;
+    snap.savedChars = Math.max(0, (snap.savedChars || 0) - (ap.savedDelta || 0));
+    snap.sessionAccepted = Math.max(0, (snap.sessionAccepted || 0) - 1);
+    snap.sessionRejected = (snap.sessionRejected || 0) + 1;
     state.trResult = null;
     state.trLive = null;
     if (snap.suggestions && snap.suggestions[ap.idx]) {
@@ -1825,59 +1964,80 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
     var store = loadAsrCorrections();
     var dirty = false;
     var now = Date.now();
+    var implicitRejected = 0;
 
-    // 结算未点击的候选：用户既没点接受也没手动改成同一个 to，视为忽略（rejected + 1）
-    if (snap.suggestions && snap.suggestions.length) {
-      snap.suggestions.forEach(function (s) {
-        if (s.status !== 'pending') return;
-        if (editPairSet[s.from + '|' + s.to]) return;
-        for (var i = 0; i < store.length; i++) {
-          var r = store[i];
-          if (asrRuleKey(r.lang, r.dir, r.from, r.to) === s.key) {
-            r.rejected = (r.rejected || 0) + 1;
-            r.ts = now;
-            dirty = true;
-            break;
+    // 仅在开启纠错记忆时结算候选忽略与学习新规则；关闭时作为干净基线对照组只记评估数据
+    if (snap.corrEnabled !== false) {
+      if (snap.suggestions && snap.suggestions.length) {
+        snap.suggestions.forEach(function (s) {
+          if (s.status !== 'pending') return;
+          if (editPairSet[s.from + '|' + s.to]) return;
+          implicitRejected++;
+          for (var i = 0; i < store.length; i++) {
+            var r = store[i];
+            if (asrRuleKey(r.lang, r.dir, r.from, r.to) === s.key) {
+              r.rejected = (r.rejected || 0) + 1;
+              r.ts = now;
+              dirty = true;
+              break;
+            }
           }
-        }
-        s.status = 'rejected';
-      });
+          s.status = 'rejected';
+        });
+      }
+
+      // 记录本次手动修改出的纠错（跳过刚点候选直接生效的那条，避免重复累计 seen）
+      if (edits.length) {
+        edits.forEach(function (ed) {
+          var key = asrRuleKey(lang, dir, ed.from, ed.to);
+          if (snap.acceptedKeys && snap.acceptedKeys[key]) return;
+          var found = null;
+          for (var i = 0; i < store.length; i++) {
+            var r = store[i];
+            if (asrRuleKey(r.lang, r.dir, r.from, r.to) === key) { found = r; break; }
+          }
+          if (found) {
+            found.seen = (found.seen || 0) + 1;
+            if (ed.ctxL) found.ctxL = ed.ctxL;
+            if (ed.ctxR) found.ctxR = ed.ctxR;
+            found.ts = now;
+          } else {
+            store.push({
+              from: ed.from,
+              to: ed.to,
+              ctxL: ed.ctxL,
+              ctxR: ed.ctxR,
+              lang: lang,
+              dir: dir,
+              seen: 1,
+              accepted: 0,
+              rejected: 0,
+              ts: now
+            });
+          }
+          dirty = true;
+        });
+      }
+
+      if (dirty) saveAsrCorrections(store);
     }
 
-    // 记录本次手动修改出的纠错（跳过刚点候选直接生效的那条，避免重复累计 seen）
-    if (edits.length) {
-      edits.forEach(function (ed) {
-        var key = asrRuleKey(lang, dir, ed.from, ed.to);
-        if (snap.acceptedKeys && snap.acceptedKeys[key]) return;
-        var found = null;
-        for (var i = 0; i < store.length; i++) {
-          var r = store[i];
-          if (asrRuleKey(r.lang, r.dir, r.from, r.to) === key) { found = r; break; }
-        }
-        if (found) {
-          found.seen = (found.seen || 0) + 1;
-          if (ed.ctxL) found.ctxL = ed.ctxL;
-          if (ed.ctxR) found.ctxR = ed.ctxR;
-          found.ts = now;
-        } else {
-          store.push({
-            from: ed.from,
-            to: ed.to,
-            ctxL: ed.ctxL,
-            ctxR: ed.ctxR,
-            lang: lang,
-            dir: dir,
-            seen: 1,
-            accepted: 0,
-            rejected: 0,
-            ts: now
-          });
-        }
-        dirty = true;
-      });
+    // 第三轮 A/B 实测统计：分别记录开启 / 关闭纠错记忆时的录音条数与手动改字数
+    if (editedSegment !== null && editedSegment !== '') {
+      var evalData = loadAsrEval();
+      var bucket = (snap.corrEnabled !== false) ? evalData.on : evalData.off;
+      var baseline = (typeof snap.afterQuickText === 'string') ? snap.afterQuickText : snap.text;
+      var manualChars = charEditDistance(baseline, editedSegment);
+      bucket.utterances += 1;
+      if (manualChars > 0) bucket.editedUtterances += 1;
+      bucket.manualChars += manualChars;
+      bucket.savedChars += (snap.savedChars || 0);
+      if (snap.suggestions && snap.suggestions.length) bucket.hits += 1;
+      bucket.accepted += (snap.sessionAccepted || 0);
+      bucket.rejected += (snap.sessionRejected || 0) + implicitRejected;
+      saveAsrEval(evalData);
     }
 
-    if (dirty) saveAsrCorrections(store);
     state.asrSnapshot = null;
   }
 
@@ -1893,21 +2053,27 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
         if (s && s !== cleanSpoken && cleanAlts.indexOf(s) < 0) cleanAlts.push(s);
       });
     }
+    var corrEnabled = isAsrCorrEnabled();
     var corrLang = trResolveCorrectionLang(cleanSpoken);
     var corrDir = state.trDir;
     state.trText = fullText;
     state.trTextFromVoice = true;
     state.asrSnapshot = {
       text: cleanSpoken,
+      afterQuickText: cleanSpoken,
       fullText: fullText,
       prefix: prefix,
       start: prefix.length,
       end: fullText.length,
       lang: corrLang,
       dir: corrDir,
+      corrEnabled: corrEnabled,
       alts: cleanAlts.slice(0, 2),
-      suggestions: matchAsrCorrections(cleanSpoken, corrLang, corrDir),
+      suggestions: corrEnabled ? matchAsrCorrections(cleanSpoken, corrLang, corrDir) : [],
       acceptedKeys: {},
+      savedChars: 0,
+      sessionAccepted: 0,
+      sessionRejected: 0,
       applied: null,
       compared: false
     };
@@ -1980,6 +2146,121 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
     }
 
     return el('div', { id: 'tr-corr-bar', 'class': 'tr-corr-bar', role: 'region', 'aria-label': '语音纠错候选' }, rows);
+  }
+
+  function trCorrectionPanel() {
+    var enabled = isAsrCorrEnabled();
+    var rules = loadAsrCorrections().slice().sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+    var evalData = loadAsrEval();
+    var open = !!state.corrPanelOpen;
+
+    var toggleBtn = el('button', {
+      id: 'tr-corr-panel-toggle',
+      type: 'button',
+      'class': 'tr-panel-toggle',
+      'aria-expanded': open ? 'true' : 'false',
+      onclick: function () { state.corrPanelOpen = !state.corrPanelOpen; render(); }
+    }, [
+      el('span', { text: '我的乡音词典 · 纠错记忆：' + (enabled ? '已开启' : '已关闭') + '（已记 ' + rules.length + ' 条）' }),
+      el('span', { 'aria-hidden': 'true', text: open ? '▴' : '▾' })
+    ]);
+
+    var children = [toggleBtn];
+    if (open) {
+      var fmtAvg = function (b) {
+        return b.utterances ? (b.manualChars / b.utterances).toFixed(1) : '0.0';
+      };
+      var langName = function (lg) {
+        if (lg === 'auto') return '自动识别';
+        return TR_LABELS[lg] || lg;
+      };
+      var dirName = function (d) {
+        return d === 'toDialect' ? '普通话→方言' : '方言→普通话';
+      };
+
+      var bodyNodes = [
+        el('div', { 'class': 'tr-panel-row' }, [
+          el('span', { 'class': 'tr-panel-note', text: enabled ? '开启中：再次识别出常错词时会在原话框旁给出替换候选，不自动替换。' : '已关闭（基线对照）：不弹候选也不写入新词条，仅统计手改字数。' }),
+          el('button', {
+            id: 'tr-corr-toggle-btn',
+            type: 'button',
+            'class': 'tr-mini-btn',
+            'aria-pressed': enabled ? 'true' : 'false',
+            text: enabled ? '关闭纠错（测基线）' : '开启纠错记忆',
+            onclick: function () { setAsrCorrEnabled(!enabled); render(); }
+          })
+        ]),
+        el('div', { 'class': 'tr-eval-grid' }, [
+          el('div', { 'class': 'tr-eval-card', 'data-active': enabled ? 'true' : 'false' }, [
+            el('h4', { text: '开启纠错（实验组）' }),
+            el('p', { text: '语音 ' + evalData.on.utterances + ' 条 · 需手改 ' + evalData.on.editedUtterances + ' 条' }),
+            el('p', { text: '手改 ' + evalData.on.manualChars + ' 字（均 ' + fmtAvg(evalData.on) + ' 字/条）' }),
+            el('p', { text: '一键省改 ' + evalData.on.savedChars + ' 字 · 采纳 ' + evalData.on.accepted + ' / 忽略 ' + evalData.on.rejected })
+          ]),
+          el('div', { 'class': 'tr-eval-card', 'data-active': !enabled ? 'true' : 'false' }, [
+            el('h4', { text: '关闭纠错（对照组）' }),
+            el('p', { text: '语音 ' + evalData.off.utterances + ' 条 · 需手改 ' + evalData.off.editedUtterances + ' 条' }),
+            el('p', { text: '手改 ' + evalData.off.manualChars + ' 字（均 ' + fmtAvg(evalData.off) + ' 字/条）' }),
+            el('p', { text: '用于对比开启纠错后手改字数是否明显下降' })
+          ])
+        ])
+      ];
+
+      if (evalData.on.utterances > 0 && evalData.off.utterances > 0) {
+        var avgOff = evalData.off.manualChars / evalData.off.utterances;
+        var avgOn = evalData.on.manualChars / evalData.on.utterances;
+        var summaryText;
+        if (avgOff > 0) {
+          var pct = Math.round(((avgOff - avgOn) / avgOff) * 100);
+          summaryText = '对比小结：平均每条手改字数由 ' + avgOff.toFixed(1) + ' 字变为 ' + avgOn.toFixed(1) + ' 字（' +
+            (pct >= 0 ? ('减少 ' + pct + '%') : ('增加 ' + (-pct) + '%')) + '，一键替换累计省改 ' + evalData.on.savedChars + ' 字）。';
+        } else {
+          summaryText = '对比小结：关闭组均改 0.0 字/条，开启组均改 ' + avgOn.toFixed(1) + ' 字/条（一键省改 ' + evalData.on.savedChars + ' 字）。';
+        }
+        bodyNodes.push(el('p', { id: 'tr-eval-summary', 'class': 'tr-eval-summary', text: summaryText }));
+      }
+
+      bodyNodes.push(el('div', { 'class': 'tr-panel-row' }, [
+        el('span', { 'class': 'tr-panel-note', text: '我的乡音词典（仅存于本机浏览器）' }),
+        el('div', { 'class': 'tr-corr-row' }, [
+          el('button', {
+            id: 'tr-eval-reset-btn', type: 'button', 'class': 'tr-mini-btn', text: '重置实测统计',
+            onclick: resetAsrEval
+          }),
+          rules.length ? el('button', {
+            id: 'tr-dict-clear-btn', type: 'button', 'class': 'tr-mini-btn', text: '清空词典',
+            onclick: clearAsrCorrectionRules
+          }) : null
+        ])
+      ]));
+
+      if (rules.length) {
+        bodyNodes.push(el('div', { 'class': 'tr-dict-list' }, rules.slice(0, 30).map(function (r) {
+          var rk = asrRuleKey(r.lang, r.dir, r.from, r.to);
+          return el('div', { 'class': 'tr-dict-item' }, [
+            el('div', { 'class': 'tr-dict-main' }, [
+              el('span', { 'class': 'tr-dict-pair', text: '「' + r.from + '」 → 『' + r.to + '』' }),
+              el('span', {
+                'class': 'tr-dict-meta',
+                text: langName(r.lang) + ' · ' + dirName(r.dir) + ' · 见过 ' + (r.seen || 0) +
+                  ' · 采纳 ' + (r.accepted || 0) + ' · 忽略 ' + (r.rejected || 0)
+              })
+            ]),
+            el('button', {
+              type: 'button', 'class': 'tr-mini-btn tr-dict-del', text: '删除',
+              'aria-label': '删除「' + r.from + '」到『' + r.to + '』',
+              onclick: function () { deleteAsrCorrectionRule(rk); }
+            })
+          ]);
+        })));
+      } else {
+        bodyNodes.push(el('p', { 'class': 'tr-panel-note', text: '还没有记录。语音识别后手动改字（跨度不超过 6 字）并点「翻译」，就会自动记在这里。' }));
+      }
+
+      children.push(el('div', { id: 'tr-corr-panel-body', 'class': 'tr-panel-body' }, bodyNodes));
+    }
+
+    return el('div', { id: 'tr-corr-panel', 'class': 'tr-corr-panel' }, children);
   }
 
   var recognition = null;
@@ -2590,6 +2871,9 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
     var vn = voiceNotice();
     if (vn) voiceSlot.appendChild(vn);
     nodes.push(voiceSlot);
+
+    var corrPanel = (typeof trCorrectionPanel === 'function') ? trCorrectionPanel() : null;
+    if (corrPanel) nodes.push(corrPanel);
 
     nodes.push(el('button', { 'class': 'btn ghost', type: 'button', text: t('backHome'), onclick: function () { go('home'); } }));
 
