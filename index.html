@@ -430,6 +430,53 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
   font-size:22px; line-height:1; color:inherit; display:grid; place-items:center}
 .tr-vn-close:hover{background:#40351b10}
 
+/* 语音纠错记忆候选与备选听法 */
+.tr-corr-bar{display:grid; gap:8px; padding:12px 14px; border-radius:14px;
+  background:var(--p-surface); border:1px solid var(--p-line)}
+.tr-corr-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.tr-corr-label{font-size:calc(var(--body-size) * .62); color:var(--p-muted)}
+.tr-corr-chip{display:inline-flex; align-items:center; gap:4px; border:1px solid var(--p-accent);
+  background:var(--p-paper); border-radius:999px; padding:2px 4px 2px 12px; min-height:44px}
+.tr-corr-apply{border:0; background:transparent; color:var(--p-accent); font-weight:600;
+  font-size:calc(var(--body-size) * .64); padding:6px 6px 6px 0; min-height:40px; cursor:pointer}
+.tr-corr-apply:hover{text-decoration:underline}
+.tr-corr-dismiss{border:0; background:transparent; color:var(--p-muted); width:36px; height:36px;
+  border-radius:999px; font-size:18px; line-height:1; display:grid; place-items:center; cursor:pointer}
+.tr-corr-dismiss:hover{background:var(--p-hover); color:var(--p-ink)}
+.tr-corr-undo{border:1px solid var(--p-line); background:var(--p-paper); color:var(--p-ink);
+  border-radius:999px; padding:6px 14px; min-height:40px; font-size:calc(var(--body-size) * .62); cursor:pointer}
+.tr-corr-undo:hover{border-color:var(--p-accent); background:var(--p-hover)}
+.tr-alt-btn{border:1px solid var(--p-line); background:var(--p-paper); color:var(--p-ink);
+  border-radius:999px; padding:6px 14px; min-height:40px; font-size:calc(var(--body-size) * .62); cursor:pointer}
+.tr-alt-btn:hover{border-color:var(--p-accent); background:var(--p-hover)}
+
+/* 我的乡音词典 · 纠错实测折叠面板 */
+.tr-corr-panel{border:1px solid var(--p-line); border-radius:16px; background:var(--p-surface); overflow:hidden}
+.tr-panel-toggle{width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:12px 16px; min-height:48px; border:0; background:transparent; color:var(--p-ink);
+  font-size:calc(var(--body-size) * .64); font-weight:600; text-align:left; cursor:pointer}
+.tr-panel-toggle:hover{background:var(--p-hover)}
+.tr-panel-body{display:grid; gap:14px; padding:0 16px 16px; border-top:1px solid var(--p-line)}
+.tr-panel-row{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding-top:12px}
+.tr-panel-note{font-size:calc(var(--body-size) * .58); color:var(--p-muted); line-height:1.55}
+.tr-eval-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px}
+.tr-eval-card{background:var(--p-paper); border:1px solid var(--p-line); border-radius:12px; padding:12px 14px; display:grid; gap:4px}
+.tr-eval-card[data-active="true"]{border-color:var(--p-accent)}
+.tr-eval-card h4{font-size:calc(var(--body-size) * .64); font-weight:600; color:var(--p-ink)}
+.tr-eval-card p{font-size:calc(var(--body-size) * .58); color:var(--p-muted); font-variant-numeric:tabular-nums; line-height:1.55}
+.tr-eval-summary{background:var(--p-positive); border:1px solid var(--p-positive-line); border-radius:12px;
+  padding:10px 14px; font-size:calc(var(--body-size) * .6); color:var(--p-ink); line-height:1.55}
+.tr-dict-list{display:grid; gap:8px}
+.tr-dict-item{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+  background:var(--p-paper); border:1px solid var(--p-line); border-radius:12px; padding:10px 12px}
+.tr-dict-main{display:grid; gap:2px; min-width:0}
+.tr-dict-pair{font-size:calc(var(--body-size) * .64); font-weight:600; color:var(--p-ink)}
+.tr-dict-meta{font-size:calc(var(--body-size) * .55); color:var(--p-muted); font-variant-numeric:tabular-nums}
+.tr-mini-btn{border:1px solid var(--p-line); background:var(--p-paper); color:var(--p-ink);
+  border-radius:999px; padding:6px 14px; min-height:40px; font-size:calc(var(--body-size) * .58); cursor:pointer}
+.tr-mini-btn:hover{border-color:var(--p-accent); background:var(--p-hover)}
+.tr-mini-btn[aria-pressed="true"]{background:var(--p-accent); border-color:var(--p-accent); color:#fff}
+
 .to-row{display:flex; align-items:flex-start; gap:12px}
 .to-row .to{flex:1 1 auto; min-width:0}
 .to-row .speak{flex:none; width:44px; height:44px; margin-top:0}
@@ -536,7 +583,7 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
 
 <script id="jyutping-data" type="application/json">{"睇":{"jyutping":"tai2","jpSrc":"审音配词字库"},"食":{"jyutping":"sik6","jpSrc":"审音配词字库"},"即刻":{"jyutping":"zik1 hak1","jpSrc":"rime词表"},"早唞":{"jyutping":"zou2 tau2","jpSrc":"rime词表"},"入嚟":{"jyutping":"jap6 lai4","jpSrc":"rime词表"},"唔舒服":{"jyutping":"m4 syu1 fuk6","jpSrc":"rime词表"},"冇":{"jyutping":"mou5","jpSrc":"审音配词字库"},"佢":{"jyutping":"keoi5","jpSrc":"审音配词字库"},"佢哋":{"jyutping":"keoi5 dei6","jpSrc":"rime词表"},"我哋":{"jyutping":"ngo5 dei6","jpSrc":"rime词表"},"你哋":{"jyutping":"nei5 dei6","jpSrc":"rime词表"},"老豆":{"jyutping":"lou5 dau6","jpSrc":"rime词表"},"老母":{"jyutping":"lou5 mou2","jpSrc":"rime词表"},"阿嫲":{"jyutping":"aa3 maa4","jpSrc":"rime词表"},"阿公":{"jyutping":"aa3 gung1","jpSrc":"rime词表"},"阿婆":{"jyutping":"aa3 po4","jpSrc":"rime词表"},"咁":{"jyutping":"gam3","jpSrc":"审音配词字库"},"唔使":{"jyutping":"m4 sai2","jpSrc":"rime词表"},"唔好":{"jyutping":"m4 hou2","jpSrc":"rime词表"},"咁啱":{"jyutping":"gam3 ngaam1","jpSrc":"rime词表"},"而家":{"jyutping":"ji4 gaa1","jpSrc":"rime词表"},"琴日":{"jyutping":"kam4 jat6","jpSrc":"rime词表"},"琴晚":{"jyutping":"kam4 maan5","jpSrc":"rime词表"}}</script>
 <script id="dialect-dict" type="application/json">{"langs":["henan","cantonese","teochew"],"builtAt":"2026-11-26","cap":50,"dict":{"henan":[{"d":"中","m":"行、可以、好","cat":"常用","src":"知乎·河南方言","note":"","kind":"word","rank":0},{"d":"喝汤","m":"吃晚饭","cat":"时间","src":"知乎·河南方言","note":"河南不少地方把晚饭叫“喝汤”。","kind":"word","rank":0},{"d":"不中","m":"不行","cat":"常用","src":"知乎·河南方言","note":"","kind":"word","rank":0},{"d":"得劲","m":"舒服、痛快","cat":"常用","src":"知乎·河南方言","note":"","kind":"word","rank":0},{"d":"摸瞎","m":"摸黑","cat":"动作","src":"知乎·河南方言","note":"","kind":"word","rank":0},{"d":"不得劲","m":"不舒服","cat":"常用","src":"知乎·河南方言","note":"","kind":"word","rank":0},{"d":"俺","m":"我","cat":"人称","src":"知乎·河南方言","note":"","kind":"word","rank":2},{"d":"恁","m":"你、你们","cat":"人称","src":"知乎·河南方言","note":"","kind":"word","rank":2},{"d":"小小得儿","m":"小男孩","cat":"人称","src":"知乎·河南方言","note":"","kind":"word","rank":2},{"d":"小闺女儿","m":"小女孩","cat":"人称","src":"知乎·河南方言","note":"","kind":"word","rank":2},{"d":"咋","m":"怎么","cat":"常用","src":"知乎·河南方言","note":"","kind":"word","rank":4},{"d":"啥","m":"什么","cat":"常用","src":"知乎·河南方言","note":"","kind":"word","rank":4},{"d":"木牛","m":"没有","cat":"常用","src":"知乎·河南方言","note":"","kind":"word","rank":4},{"d":"木有","m":"没有","cat":"常用","src":"知乎·河南方言","note":"","kind":"word","rank":4},{"d":"咋着","m":"怎么办","cat":"常用","src":"知乎·河南方言","note":"","kind":"word","rank":4},{"d":"恁些","m":"这么多","cat":"常用","src":"知乎·河南方言","note":"","kind":"word","rank":4},{"d":"敢情","m":"原来如此","cat":"常用","src":"知乎·河南方言","note":"","kind":"word","rank":4},{"d":"中不中","m":"行不行","cat":"常用","src":"知乎·河南方言","note":"","kind":"word","rank":4},{"d":"夜个","m":"昨天","cat":"时间","src":"知乎·河南方言","note":"","kind":"word","rank":5},{"d":"夜黑","m":"昨天晚上","cat":"时间","src":"知乎·河南方言","note":"","kind":"word","rank":5},{"d":"明家","m":"明天","cat":"时间","src":"知乎·河南方言","note":"","kind":"word","rank":5},{"d":"过明","m":"后天","cat":"时间","src":"知乎·河南方言","note":"","kind":"word","rank":5},{"d":"半晌","m":"上午十点左右","cat":"时间","src":"知乎·河南方言","note":"","kind":"word","rank":5},{"d":"后晌","m":"下午","cat":"时间","src":"知乎·河南方言","note":"","kind":"word","rank":5},{"d":"落黑","m":"天刚黑的时候","cat":"时间","src":"知乎·河南方言","note":"","kind":"word","rank":5},{"d":"前夜个","m":"前天","cat":"时间","src":"知乎·河南方言","note":"","kind":"word","rank":5},{"d":"夜黑家","m":"昨天晚上","cat":"时间","src":"知乎·河南方言","note":"","kind":"word","rank":5},{"d":"大过明","m":"大后天","cat":"时间","src":"知乎·河南方言","note":"","kind":"word","rank":5},{"d":"清起来","m":"早晨","cat":"时间","src":"知乎·河南方言","note":"","kind":"word","rank":5},{"d":"吃清饭","m":"吃早饭","cat":"时间","src":"知乎·河南方言","note":"","kind":"word","rank":5},{"d":"晌午头","m":"中午","cat":"时间","src":"知乎·河南方言","note":"","kind":"word","rank":5},{"d":"吃晌饭","m":"吃午饭","cat":"时间","src":"知乎·河南方言","note":"","kind":"word","rank":5},{"d":"起五更","m":"天没亮就起床","cat":"时间","src":"知乎·河南方言","note":"","kind":"word","rank":5},{"d":"猫","m":"骗人","cat":"动作","src":"知乎·河南方言","note":"","kind":"word","rank":6},{"d":"欣","m":"出嫁","cat":"动作","src":"知乎·河南方言","note":"如“闺女欣了”即女儿出嫁。","kind":"word","rank":6},{"d":"库堆","m":"蹲下","cat":"动作","src":"知乎·河南方言","note":"","kind":"word","rank":6},{"d":"骨堆","m":"蹲下","cat":"动作","src":"知乎·河南方言","note":"","kind":"word","rank":6},{"d":"尿泡","m":"小便","cat":"动作","src":"知乎·河南方言","note":"","kind":"word","rank":6},{"d":"喝茶","m":"喝开水","cat":"动作","src":"知乎·河南方言","note":"河南一些地方老一辈的“喝茶”指喝烧开的水。","kind":"word","rank":6},{"d":"叫电话","m":"打电话","cat":"动作","src":"知乎·河南方言","note":"","kind":"word","rank":6},{"d":"脊娘骨","m":"脊梁骨","cat":"身体","src":"知乎·河南方言","note":"","kind":"word","rank":11},{"d":"咯吱窝","m":"腋窝","cat":"身体","src":"知乎·河南方言","note":"","kind":"word","rank":11},{"d":"格拉拜子","m":"膝盖","cat":"身体","src":"知乎·河南方言","note":"","kind":"word","rank":11},{"d":"白馍","m":"白面馒头","cat":"饮食","src":"知乎·河南方言","note":"","kind":"word","rank":12},{"d":"黄馍","m":"玉米面馒头","cat":"饮食","src":"知乎·河南方言","note":"","kind":"word","rank":12},{"d":"糊涂","m":"玉米面粥","cat":"饮食","src":"知乎·河南方言","note":"这里不是“不明白”的意思。","kind":"word","rank":12},{"d":"梨膏","m":"水果糖","cat":"饮食","src":"知乎·河南方言","note":"","kind":"word","rank":12},{"d":"果子","m":"点心","cat":"饮食","src":"知乎·河南方言","note":"河南部分地区指蜜三刀一类的点心。","kind":"word","rank":12},{"d":"汗衣","m":"T恤","cat":"衣物","src":"知乎·河南方言","note":"","kind":"word","rank":13},{"d":"汗褂子","m":"上衣","cat":"衣物","src":"知乎·河南方言","note":"“汗”在这里读 hang。","kind":"word","rank":13}],"cantonese":[{"d":"睇","m":"看","cat":"动作","src":"知乎·粤语","note":"","kind":"word","rank":0},{"d":"食","m":"吃","cat":"动作","src":"知乎·粤语","note":"","kind":"word","rank":0},{"d":"饮","m":"喝","cat":"动作","src":"知乎·粤语","note":"","kind":"word","rank":0},{"d":"瞓","m":"睡","cat":"动作","src":"知乎·粤语","note":"","kind":"word","rank":0},{"d":"攰","m":"累","cat":"状态","src":"知乎·粤语","note":"","kind":"word","rank":0},{"d":"细","m":"小","cat":"状态","src":"知乎·粤语","note":"","kind":"word","rank":0},{"d":"即刻","m":"马上","cat":"状态","src":"知乎·粤语","note":"","kind":"word","rank":0},{"d":"早唞","m":"晚安","cat":"常用","src":"知乎·粤语","note":"","kind":"word","rank":0},{"d":"唔该","m":"谢谢、劳驾","cat":"常用","src":"知乎·粤语","note":"","kind":"word","rank":0},{"d":"好冻","m":"很冷","cat":"常用","src":"知乎·粤语","note":"","kind":"word","rank":0},{"d":"过嚟","m":"过来","cat":"动作","src":"知乎·粤语","note":"","kind":"word","rank":0},{"d":"入嚟","m":"进来","cat":"动作","src":"知乎·粤语","note":"","kind":"word","rank":0},{"d":"对唔住","m":"对不起","cat":"常用","src":"知乎·粤语","note":"","kind":"word","rank":0},{"d":"睇医生","m":"看病","cat":"动作","src":"知乎·粤语","note":"","kind":"word","rank":0},{"d":"唔舒服","m":"不舒服","cat":"状态","src":"知乎·粤语","note":"","kind":"word","rank":0},{"d":"嘅","m":"的","cat":"虚词","src":"知乎·粤语","note":"","kind":"word","rank":1},{"d":"咗","m":"了","cat":"虚词","src":"知乎·粤语","note":"","kind":"word","rank":1},{"d":"喺","m":"在","cat":"虚词","src":"知乎·粤语","note":"","kind":"word","rank":1},{"d":"唔","m":"不","cat":"虚词","src":"知乎·粤语","note":"","kind":"word","rank":1},{"d":"冇","m":"没有","cat":"虚词","src":"知乎·粤语","note":"","kind":"word","rank":1},{"d":"紧","m":"正在","cat":"虚词","src":"知乎·粤语","note":"用在动词后，如“睇紧”即正在看。","kind":"word","rank":1},{"d":"佢","m":"他","cat":"人称","src":"知乎·粤语","note":"「她」也用这个字，要看上下文。","kind":"word","rank":2},{"d":"佢哋","m":"他们","cat":"人称","src":"知乎·粤语","note":"","kind":"word","rank":2},{"d":"我哋","m":"我们","cat":"人称","src":"知乎·粤语","note":"","kind":"word","rank":2},{"d":"你哋","m":"你们","cat":"人称","src":"知乎·粤语","note":"","kind":"word","rank":2},{"d":"细路","m":"小孩","cat":"人称","src":"知乎·粤语","note":"","kind":"word","rank":2},{"d":"靓仔","m":"小伙子","cat":"人称","src":"知乎·粤语","note":"","kind":"word","rank":2},{"d":"靓女","m":"姑娘","cat":"人称","src":"知乎·粤语","note":"","kind":"word","rank":2},{"d":"老豆","m":"爸爸","cat":"称谓","src":"知乎·粤语","note":"","kind":"word","rank":3},{"d":"老母","m":"妈妈","cat":"称谓","src":"知乎·粤语","note":"","kind":"word","rank":3},{"d":"阿爷","m":"爷爷","cat":"称谓","src":"知乎·粤语","note":"口语里也可指中年男人，要看语境。","kind":"word","rank":3},{"d":"阿嫲","m":"奶奶","cat":"称谓","src":"知乎·粤语","note":"","kind":"word","rank":3},{"d":"阿公","m":"外公","cat":"称谓","src":"知乎·粤语","note":"","kind":"word","rank":3},{"d":"阿婆","m":"外婆","cat":"称谓","src":"知乎·粤语","note":"","kind":"word","rank":3},{"d":"咁","m":"这么、那么","cat":"常用","src":"知乎·粤语","note":"","kind":"word","rank":4},{"d":"多谢","m":"谢谢","cat":"常用","src":"知乎·粤语","note":"","kind":"word","rank":4},{"d":"唔使","m":"不用","cat":"常用","src":"知乎·粤语","note":"","kind":"word","rank":4},{"d":"唔好","m":"不要","cat":"常用","src":"知乎·粤语","note":"","kind":"word","rank":4},{"d":"几多","m":"多少","cat":"常用","src":"知乎·粤语","note":"","kind":"word","rank":4},{"d":"咁啱","m":"这么巧","cat":"常用","src":"知乎·粤语","note":"","kind":"word","rank":4},{"d":"好正","m":"非常好","cat":"常用","src":"知乎·粤语","note":"","kind":"word","rank":4},{"d":"好夜","m":"很晚","cat":"常用","src":"知乎·粤语","note":"","kind":"word","rank":4},{"d":"几平","m":"挺便宜","cat":"常用","src":"知乎·粤语","note":"","kind":"word","rank":4},{"d":"食咗饭未","m":"吃过饭了吗","cat":"常用","src":"知乎·粤语","note":"","kind":"word","rank":4},{"d":"而家","m":"现在","cat":"时间","src":"知乎·粤语","note":"","kind":"word","rank":5},{"d":"听日","m":"明天","cat":"时间","src":"知乎·粤语","note":"","kind":"word","rank":5},{"d":"琴日","m":"昨天","cat":"时间","src":"知乎·粤语","note":"","kind":"word","rank":5},{"d":"寻日","m":"昨天","cat":"时间","src":"知乎·粤语","note":"","kind":"word","rank":5},{"d":"琴晚","m":"昨天晚上","cat":"时间","src":"知乎·粤语","note":"","kind":"word","rank":5},{"d":"后日","m":"后天","cat":"时间","src":"知乎·粤语","note":"","kind":"word","rank":5}],"teochew":[{"d":"着","m":"要、必须","cat":"虚词","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":0},{"d":"免","m":"不用","cat":"虚词","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":0},{"d":"食","m":"吃","cat":"动作","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":0},{"d":"睇","m":"看","cat":"动作","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":0},{"d":"歇","m":"休息","cat":"动作","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":0},{"d":"转厝","m":"回家","cat":"动作","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":0},{"d":"呾","m":"说","cat":"虚词","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":1},{"d":"个","m":"的","cat":"虚词","src":"原app·知乎潮汕语料","note":"如“我个书”即我的书。","kind":"word","rank":1},{"d":"毋","m":"不","cat":"虚词","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":1},{"d":"无","m":"没有","cat":"虚词","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":1},{"d":"会使","m":"可以","cat":"虚词","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":1},{"d":"汝","m":"你","cat":"人称","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":2},{"d":"伊","m":"他","cat":"人称","src":"原app·知乎潮汕语料","note":"「她」也用这个字，要看上下文。","kind":"word","rank":2},{"d":"阮","m":"我们","cat":"人称","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":2},{"d":"恁","m":"你们","cat":"人称","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":2},{"d":"孥仔","m":"孩子","cat":"人称","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":2},{"d":"姿娘","m":"女人","cat":"人称","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":2},{"d":"后生","m":"年轻人","cat":"人称","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":2},{"d":"老大人","m":"老人","cat":"人称","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":2},{"d":"厝内人","m":"家里人","cat":"人称","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":2},{"d":"胶己人","m":"自己人","cat":"人称","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":2},{"d":"阿嬷","m":"奶奶","cat":"称谓","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":3},{"d":"阿公","m":"爷爷","cat":"称谓","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":3},{"d":"阿爸","m":"爸爸","cat":"称谓","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":3},{"d":"阿妈","m":"妈妈","cat":"称谓","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":3},{"d":"只阵","m":"现在","cat":"时间","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":5},{"d":"今日","m":"今天","cat":"时间","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":5},{"d":"明日","m":"明天","cat":"时间","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":5},{"d":"底个","m":"哪个","cat":"疑问","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":8},{"d":"底块","m":"哪里","cat":"疑问","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":8},{"d":"底时","m":"什么时候","cat":"疑问","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":8},{"d":"一屑","m":"一点","cat":"程度","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":9},{"d":"一屑仔","m":"一点点","cat":"程度","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":9},{"d":"只块","m":"这里","cat":"方位","src":"原app·知乎潮汕语料","note":"","kind":"word","rank":10}]},"stats":{"henan":{"kept":50,"dropped":14,"words":50,"gloss":0},"cantonese":{"kept":50,"dropped":11,"words":50,"gloss":0},"teochew":{"kept":34,"dropped":0,"words":34,"gloss":0}},"labels":{"mandarin":"普通话","henan":"河南话","cantonese":"粵語（香港）","teochew":"潮州话"}}</script>
-<script id="app-data" type="application/json">{"languages":[{"id":"mandarin","label":"普通话"},{"id":"henan","label":"河南话"},{"id":"cantonese","label":"粵語（香港）"},{"id":"teochew","label":"潮州话"}],"fontSizes":[28,34,40,48],"rates":[1,0.75,0.5],"ui":{"switchRole":{"mandarin":"切换身份","henan":"换个身份","cantonese":"切換身份","teochew":"换身份"},"currentRole":{"mandarin":"当前身份","henan":"这会儿的身份","cantonese":"而家嘅身份","teochew":"只阵个身份"},"helperWorkspace":{"mandarin":"给家人的理解工作台","henan":"给家人的理解工作台","cantonese":"幫家人睇明白嘅工作台","teochew":"分厝内人睇会明个工作台"},"helperHeadline":{"mandarin":"把日常消息，变成爸妈看得懂的话。","henan":"把日常消息，变成爸妈看得懂的话。","cantonese":"將日常訊息，變成爸媽睇得明嘅話。","teochew":"将平日个消息，变做阿爸阿妈睇会明个话。"},"helperLead":{"mandarin":"一张截图，一份大字解释，一段可以反复听的视频。","henan":"一张截图，一份大字解释，一段可以反复听的视频。","cantonese":"一張截圖，一份大字解釋，仲可以慢慢聽。","teochew":"一张图，一份大字解说，一段会使重重听个影片。"},"newProject":{"mandarin":"制作一份新解释","henan":"做一份新解释","cantonese":"整理一份新解釋","teochew":"整一份新解说"},"importShot":{"mandarin":"导入消息截图","henan":"选一张消息截图","cantonese":"匯入訊息截圖","teochew":"入一张消息图"},"importDetail":{"mandarin":"支持微信聊天、朋友圈与短信，最多 3 张。","henan":"微信聊天、朋友圈、短信都中，最多 3 张。","cantonese":"支援微信、朋友圈同短訊，最多3張。","teochew":"微信聊天、朋友圈、短信都会使，最多 3 张。"},"helperLibrary":{"mandarin":"我的解释库","henan":"俺的解释库","cantonese":"我嘅解釋庫","teochew":"我个解说库"},"helperRecent":{"mandarin":"最近整理","henan":"最近整理","cantonese":"最近整理","teochew":"最近整个"},"viewAll":{"mandarin":"查看全部","henan":"全部瞧瞧","cantonese":"睇晒全部","teochew":"全部睇"},"helperPreview":{"mandarin":"成片预览","henan":"视频预览","cantonese":"影片預覽","teochew":"成片先睇"},"helperPreviewSub":{"mandarin":"先看一个完成的示例，了解长辈收到的样子。","henan":"先看看做好的例子，瞧瞧长辈收到啥样。","cantonese":"先睇一個做好咗嘅示例。粵語影片稍後製作。","teochew":"先睇一个整好个例，知老大人收着是乜个样。"},"readyCount":{"mandarin":"已保存的解释","henan":"存好的解释","cantonese":"已儲存嘅解釋","teochew":"存好个解说"},"helperProcess":{"mandarin":"制作流程","henan":"咋制作","cantonese":"製作步驟","teochew":"整个步数"},"welcome":{"mandarin":"把家人的话，讲到心里。","henan":"把家人的话，讲到心里头。","cantonese":"將家人嘅話，講到心裡。","teochew":"将厝内人个话，呾到心肝底。"},"welcomeSub":{"mandarin":"字大一点，读慢一点，彼此就近一点。","henan":"字大点儿，读慢点儿，咱就离得近点儿。","cantonese":"字大啲，讀慢啲，彼此就近啲。","teochew":"字大一屑，念慢一屑，大家就近一屑。"},"start":{"mandarin":"开始体验","henan":"咱开始吧","cantonese":"開始體驗","teochew":"开始来睇"},"demoAccount":{"mandarin":"演示账号 · 相亲相爱一家人","henan":"演示账号 · 相亲相爱一家人","cantonese":"演示帳號 · 相親相愛一家人","teochew":"演示账号 · 胶己人一家"},"autoLogin":{"mandarin":"账号已准备好，点击即可自动登录。","henan":"账号备好了，点一下就能进。","cantonese":"帳號準備好喇，撳一下就可以入去。","teochew":"账号备好了，点一下就入去。"},"demoOnly":{"mandarin":"演示体验，无需手机号和密码。","henan":"这是演示体验，不用填手机号和密码。","cantonese":"演示體驗，唔使電話號碼同密碼。","teochew":"演示来睇，免电话号，免密码。"},"stepOne":{"mandarin":"先认识一下您","henan":"先认识认识您","cantonese":"先認識一下你","teochew":"先识汝一下"},"roleQuestion":{"mandarin":"您是哪位家人？","henan":"您是哪位家人？","cantonese":"你係邊位家人？","teochew":"汝是厝内底一个？"},"roleSelf":{"mandarin":"我是老人","henan":"我是老人","cantonese":"我係長者","teochew":"我是老大人"},"roleSelfSub":{"mandarin":"孩子的新鲜事，我也想多懂一点。","henan":"孩子的新鲜事，俺也想多懂点儿。","cantonese":"孩子嘅新鮮事，我都想了解多啲。","teochew":"孥仔个新事，我也想知多一屑。"},"roleHelper":{"mandarin":"我是子女","henan":"我是子女","cantonese":"我係子女","teochew":"我是后生"},"roleHelperSub":{"mandarin":"把我想说的话，变成他们熟悉的样子。","henan":"把俺想说的话，变成他们熟悉的样子。","cantonese":"將我想講嘅話，變成佢哋熟悉嘅樣子。","teochew":"将我想呾个话，变做阿爸阿妈睇会明个样。"},"stepTwo":{"mandarin":"再了解一点","henan":"再了解点儿","cantonese":"再了解多啲","teochew":"再知多一屑"},"experienceQuestion":{"mandarin":"以前用过家乡话吗？","henan":"以前用过家乡话没？","cantonese":"之前用過家乡话未？","teochew":"以前用过家乡话无？"},"first":{"mandarin":"第一次用","henan":"头一回用","cantonese":"第一次用","teochew":"头一回用"},"firstSub":{"mandarin":"慢慢熟悉，先试一小步。","henan":"慢慢熟悉，先试一小步。","cantonese":"慢慢熟習，先試一小步。","teochew":"慢慢行，先试一屑仔。"},"used":{"mandarin":"我已经用过","henan":"俺已经用过","cantonese":"我已經用過","teochew":"我用过了"},"usedSub":{"mandarin":"回到熟悉的地方，继续看、继续听。","henan":"回到熟悉的地方，接着看、接着听。","cantonese":"返去熟悉嘅地方，繼續睇、繼續聽。","teochew":"转去熟个所在，继续睇、继续听。"},"back":{"mandarin":"返回","henan":"往回走","cantonese":"返回","teochew":"转去"},"home":{"mandarin":"首页","henan":"首页","cantonese":"首頁","teochew":"头页"},"history":{"mandarin":"以前看过的","henan":"以前看过的","cantonese":"之前睇過嘅","teochew":"以前睇过个"},"helperHistory":{"mandarin":"我的作品","henan":"俺的作品","cantonese":"我嘅作品","teochew":"我个作品"},"settings":{"mandarin":"字和声音","henan":"字和声音","cantonese":"字同聲音","teochew":"字共声音"},"help":{"mandarin":"怎么用","henan":"咋用","cantonese":"點樣用","teochew":"怎呢用"},"readTitle":{"mandarin":"读标题","henan":"念念标题","cantonese":"讀標題","teochew":"念标题"},"readParagraph":{"mandarin":"读这一段","henan":"念念这一段","cantonese":"讀呢一段","teochew":"念只一段"},"read":{"mandarin":"读给我听","henan":"念给俺听","cantonese":"讀畀我聽","teochew":"念分我听"},"play":{"mandarin":"继续读","henan":"接着念","cantonese":"繼續讀","teochew":"继续念"},"pause":{"mandarin":"先停一下","henan":"先停一下","cantonese":"停一停先","teochew":"歇一下"},"again":{"mandarin":"再读一遍","henan":"再念一遍","cantonese":"再讀一次","teochew":"再念一回"},"normal":{"mandarin":"照常读","henan":"照常念","cantonese":"照常讀","teochew":"照常念"},"slow":{"mandarin":"读慢一点","henan":"念慢点儿","cantonese":"讀慢啲","teochew":"念慢一屑"},"slower":{"mandarin":"再读慢一点","henan":"再念慢点儿","cantonese":"再讀慢啲","teochew":"再念慢一屑"},"preparing":{"mandarin":"正在准备声音…","henan":"正准备声音哩…","cantonese":"準備緊聲音…","teochew":"声音备紧…"},"ready":{"mandarin":"声音准备好了","henan":"声音备好了","cantonese":"聲音準備好喇","teochew":"声音备好了"},"playing":{"mandarin":"正在读给您听","henan":"正念给您听哩","cantonese":"讀緊畀你聽","teochew":"念分汝听"},"ended":{"mandarin":"读完了，还能再听","henan":"念完了，还能再听","cantonese":"讀完喇，仲可以再聽","teochew":"念了了，还会使再听"},"titleSpeak":{"mandarin":"这页说什么","henan":"这页说啥","cantonese":"呢頁講乜嘢","teochew":"只页呾乜个"},"voiceInfo":{"mandarin":"选你听得最顺的那种话，译文和朗读都用它。","henan":"挑您听着最得劲的那种话，翻出来、念出来都按这个。","cantonese":"揀你聽得最順嘅話，譯文同朗讀都用佢。","teochew":"择你听了最顺个话，译文佮朗读都用伊。"},"font":{"mandarin":"字的大小","henan":"字有多大","cantonese":"字嘅大小","teochew":"字个大细"},"font1":{"mandarin":"大字","henan":"大字","cantonese":"大字","teochew":"大字"},"font2":{"mandarin":"更大","henan":"更大","cantonese":"更大","teochew":"再大"},"font3":{"mandarin":"特大","henan":"特大","cantonese":"特大","teochew":"特大"},"font4":{"mandarin":"最大","henan":"最大","cantonese":"最大","teochew":"最大"},"fontPreview":{"mandarin":"孩子的新鲜事，我也看得清。","henan":"孩子的新鲜事，俺也看得清。","cantonese":"孩子嘅新鮮事，我都睇得清。","teochew":"孥仔个新事，我也睇会清。"},"language":{"mandarin":"用熟悉的话","henan":"用熟悉的话","cantonese":"用熟悉嘅話","teochew":"用熟个话"},"mandarin":{"mandarin":"普通话","henan":"普通话","cantonese":"普通話","teochew":"普通话"},"henan":{"mandarin":"河南话","henan":"河南话","cantonese":"河南話","teochew":"河南话"},"elderGreeting":{"mandarin":"家人的话，慢慢就懂了。","henan":"家人的话，慢慢就懂了。","cantonese":"家人嘅話，慢慢就明喇。","teochew":"厝内人个话，慢慢就会明。"},"elderTitle":{"mandarin":"今天想看懂哪段话？","henan":"今儿想看懂哪段话？","cantonese":"今日想睇明邊段話？","teochew":"今日想睇明底段话？"},"elderIntro":{"mandarin":"选张截图，我来给您讲明白。","henan":"选张截图，俺来给您讲明白。","cantonese":"揀張截圖，我幫你講清楚。","teochew":"拣一张图，我分汝呾清楚。"},"selectPicture":{"mandarin":"选张图，帮我读懂","henan":"选张图，帮俺讲讲","cantonese":"揀張圖，幫我睇明","teochew":"拣张图，分我睇明"},"pictures":{"mandarin":"微信 · 短信 · 朋友圈","henan":"微信 · 短信 · 朋友圈","cantonese":"微信 · 短訊 · 朋友圈","teochew":"微信 · 短信 · 朋友圈"},"selectPictureSub":{"mandarin":"字放大，再慢慢听","henan":"字放大，再慢慢听","cantonese":"放大啲字，再慢慢聽","teochew":"字放大一屑，再慢慢听"},"oldSub":{"mandarin":"看过的话，都留着","henan":"看过的话，都留着","cantonese":"睇過嘅話，都留低","teochew":"睇过个话，都留落来"},"private":{"mandarin":"记录留在这里，不会自动发给家人。","henan":"记录留在这儿，不会自动发给家人。","cantonese":"記錄留喺呢度，唔會自動發畀家人。","teochew":"记录留在只块，无会家己发分厝内人。"},"helperGreeting":{"mandarin":"把关心，放进看得懂的话里。","henan":"把关心，放进看得懂的话里。","cantonese":"將關心，放入睇得明嘅話裡。","teochew":"将关心，放入睇会明个话内。"},"helperTitle":{"mandarin":"给长辈做一份好懂的解释","henan":"给长辈做一份好懂的解释","cantonese":"幫長輩整理容易明白嘅解釋","teochew":"帮老大人整容易明个解说"},"helperIntro":{"mandarin":"从已有消息开始，核对后做成大字语音视频。","henan":"从原来的消息开始，核对后做成大字语音视频。","cantonese":"由已有訊息開始，核對之後保存大字解釋。","teochew":"对已经有个消息起手，对好了存大字解说。"},"create":{"mandarin":"开始制作","henan":"开始做","cantonese":"開始製作","teochew":"起手做"},"helperStep1":{"mandarin":"选原消息","henan":"选原消息","cantonese":"揀原訊息","teochew":"拣原消息"},"helperStep2":{"mandarin":"核对解释","henan":"核对解释","cantonese":"核對解釋","teochew":"对解说"},"helperStep3":{"mandarin":"保存视频","henan":"存下视频","cantonese":"儲存影片","teochew":"存影片"},"demoVideo":{"mandarin":"先看看做好的视频","henan":"先瞧瞧做好的视频","cantonese":"示例影片","teochew":"示例影片"},"demoVideoSub":{"mandarin":"一盒饺子，把想念讲明白","henan":"一盒饺子，把想念讲明白","cantonese":"一盒餃子，講清楚一份掛念","teochew":"一盒饺，呾清一份挂心"},"demoVideoCaption":{"mandarin":"虚构朋友圈案例 · 小艺旁白 · 大字解说","henan":"虚构朋友圈案例 · 小艺旁白 · 大字讲解","cantonese":"虛構朋友圈案例 · 大字講解","teochew":"虚构朋友圈例 · 大字解说"},"watch":{"mandarin":"播放示例","henan":"放给俺看看","cantonese":"播放示例","teochew":"放示例"},"saveVideo":{"mandarin":"保存视频","henan":"存下视频","cantonese":"儲存影片","teochew":"存影片"},"videoTitle":{"mandarin":"一盒饺子，孩子想家了","henan":"一盒饺子，孩子想家了","cantonese":"一盒餃子，孩子掛住屋企","teochew":"一盒饺，孥仔想厝了"},"all":{"mandarin":"全部","henan":"全都看","cantonese":"全部","teochew":"全部"},"wechat":{"mandarin":"微信","henan":"微信","cantonese":"微信","teochew":"微信"},"sms":{"mandarin":"短信","henan":"短信","cantonese":"短訊","teochew":"短信"},"moments":{"mandarin":"朋友圈","henan":"朋友圈","cantonese":"朋友圈","teochew":"朋友圈"},"auto":{"mandarin":"自动判断","henan":"自动看看","cantonese":"自動判斷","teochew":"家己判断"},"unknown":{"mandarin":"截图","henan":"截图","cantonese":"截圖","teochew":"图"},"recordsNote":{"mandarin":"仅存在此设备的浏览器里。共用浏览器的人也能查看。","henan":"只存到这台设备的浏览器里。共用浏览器的人也能瞧见。","cantonese":"只會存在呢部裝置嘅瀏覽器。同用一個瀏覽器嘅人都睇到。","teochew":"记录只存在只台机个浏览器，共用一个浏览器个人都睇着。"},"search":{"mandarin":"搜名字、取件码、说过的话","henan":"搜名字、取件码、说过的话","cantonese":"搵名字、拎件碼、講過嘅話","teochew":"寻名字、取件码、呾过个话"},"noRecords":{"mandarin":"还没找到记录","henan":"还没找着记录","cantonese":"仲未搵到記錄","teochew":"寻无记录"},"trySearch":{"mandarin":"换个词试试，或者选一张截图。","henan":"换个词试试，或者选张截图。","cantonese":"試下第二個詞，或者揀一張截圖。","teochew":"换别个词试一下，抑是拣一张图。"},"remove":{"mandarin":"移除","henan":"挪走","cantonese":"移除","teochew":"挪走"},"removed":{"mandarin":"已移除，可以撤销。","henan":"挪走了，还能找回来。","cantonese":"已經移除，可以復原。","teochew":"挪走了，会使还原。"},"undo":{"mandarin":"撤销移除","henan":"把它找回来","cantonese":"復原記錄","teochew":"还原记录"},"restored":{"mandarin":"记录已恢复。","henan":"记录找回来了。","cantonese":"記錄已經復原。","teochew":"记录还原了。"},"saved":{"mandarin":"已存到记录里，以后还能找到。","henan":"存到记录里了，以后还能找着。","cantonese":"已經存入記錄，以後仲搵得返。","teochew":"存入记录了，以后还寻得着。"},"uploadTitle":{"mandarin":"这张图，帮我读懂","henan":"这张图，帮俺讲讲","cantonese":"呢張圖，幫我睇明","teochew":"只张图，分我睇明"},"helperUploadTitle":{"mandarin":"选一张要讲明白的截图","henan":"选张要讲明白的截图","cantonese":"揀一張想講清楚嘅截圖","teochew":"拣一张着呾清楚个图"},"uploadIntro":{"mandarin":"一次选一到三张。选错了，重新选就好。","henan":"一回选一到三张。选错了，重选就中。","cantonese":"一次揀一至三張。揀錯咗，再揀就得。","teochew":"一回拣一到三张。拣错了，重新拣就好。"},"chooseAlbum":{"mandarin":"从相册选截图","henan":"从相册选截图","cantonese":"喺相簿揀截圖","teochew":"对相册拣图"},"rechoose":{"mandarin":"重新选择截图","henan":"重新选张截图","cantonese":"重新揀截圖","teochew":"重新拣图"},"imageKinds":{"mandarin":"聊天、短信、朋友圈都可以","henan":"聊天、短信、朋友圈都中","cantonese":"聊天、短訊、朋友圈都得","teochew":"聊天、短信、朋友圈都会使"},"sourceQuestion":{"mandarin":"这是什么截图？","henan":"这是啥截图？","cantonese":"呢張係咩截圖？","teochew":"只是乜个图？"},"analyze":{"mandarin":"帮我讲明白","henan":"帮俺讲明白","cantonese":"幫我講清楚","teochew":"分我呾清楚"},"analyzing":{"mandarin":"正在看图，稍等一下…","henan":"正看图哩，稍等一下…","cantonese":"睇緊張圖，等一等…","teochew":"睇图紧，等一下…"},"uploadPrivacy":{"mandarin":"点击后，截图会交给 AI 解读。看不清的地方会说明，不猜语音条里的内容。","henan":"点过以后，截图会交给 AI 讲解。看不清的地方会说出来，不猜语音条里说了啥。","cantonese":"撳咗之後，截圖會交畀 AI 解讀。睇唔清嘅地方會講明，唔會估語音訊息嘅內容。","teochew":"点了以后，图会交分 AI 解说。睇无清个所在会呾明，无会估语音条内呾乜个。"},"tryDemo":{"mandarin":"先试试演示案例","henan":"先试试演示例子","cantonese":"先試下演示案例","teochew":"先试演示例"},"readPage":{"mandarin":"慢慢看，就明白了","henan":"慢慢看，就明白了","cantonese":"慢慢睇，就會明","teochew":"慢慢睇，就会明"},"thisSays":{"mandarin":"这段话，说的是","henan":"这段话，说的是","cantonese":"呢段話講嘅係","teochew":"只段话，呾个是"},"terms":{"mandarin":"这些词，原来是这个意思","henan":"这些词儿，原来是这意思","cantonese":"呢啲詞，原來係咁解","teochew":"只几个词，原来是只个意思"},"uncertain":{"mandarin":"还有这些没说清","henan":"还有这些没说清","cantonese":"仲有呢啲未講清楚","teochew":"还有只几项无呾清"},"original":{"mandarin":"看看原来的话","henan":"瞧瞧原来的话","cantonese":"睇返原本嘅話","teochew":"睇原本个话"},"originalNote":{"mandarin":"原话保留原样，方便对照。","henan":"原话原样留着，方便对照。","cantonese":"原話保留原樣，方便對照。","teochew":"原话照原样留，好对照。"},"sample":{"mandarin":"虚构演示案例","henan":"虚构演示例子","cantonese":"虛構演示案例","teochew":"虚构演示例"},"prepared":{"mandarin":"解释已提前准备","henan":"解释先备好了","cantonese":"解釋已經準備好","teochew":"解说早早备好"},"ai":{"mandarin":"AI 辅助解读","henan":"AI 帮着讲解","cantonese":"AI 輔助解讀","teochew":"AI 帮手解说"},"editOriginal":{"mandarin":"识别有误？核对原话","henan":"看错字了？核对原话","cantonese":"認錯字？核對原話","teochew":"识错字？对原话"},"checkOriginal":{"mandarin":"把原话核对一下","henan":"把原话核对一下","cantonese":"核對一下原話","teochew":"将原话对一下"},"speaker":{"mandarin":"谁说的","henan":"谁说的","cantonese":"邊個講嘅","teochew":"乜人呾个"},"sourceText":{"mandarin":"原话","henan":"原话","cantonese":"原話","teochew":"原话"},"reinterpret":{"mandarin":"按这些原话重新解释","henan":"照这些原话再讲讲","cantonese":"按原話再解釋","teochew":"照只几句原话再解说"},"cancel":{"mandarin":"取消","henan":"算了","cantonese":"取消","teochew":"免了"},"saveRecord":{"mandarin":"保存到我的记录","henan":"存到俺的记录","cantonese":"存入我嘅記錄","teochew":"存入我个记录"},"export":{"mandarin":"大字长图与有声视频","henan":"大字长图和有声视频","cantonese":"大字長圖同有聲影片","teochew":"大字长图共有声影片"},"exportIntro":{"mandarin":"一页一件事。保存后，从微信发给长辈。","henan":"一页一件事。存好以后，从微信发给长辈。","cantonese":"一頁講一件事。存好之後，用微信發畀長輩。","teochew":"一页一项事。存好了，对微信发分老大人。"},"exportText":{"mandarin":"给长辈看的解释","henan":"给长辈看的解释","cantonese":"畀長輩睇嘅解釋","teochew":"分老大人睇个解说"},"exportHint":{"mandarin":"保留人物、时间、金额和“不做什么”，不确定的内容也要说清。","henan":"人名、时间、金额和“不干啥”都得留着，没弄清的也得说清。","cantonese":"保留人物、時間、金額同「唔做乜嘢」，未確定嘅事都要講清楚。","teochew":"人、时间、钱数共「毋做乜个」都着留落来，无确定个也着呾清。"},"check":{"mandarin":"我已核对人物、时间、金额和“要／不要”。","henan":"俺核对过人名、时间、金额，还有“要／不要”了。","cantonese":"我核對咗人物、時間、金額同「要／唔要」。","teochew":"人、时间、钱数共「着／毋着」我对过了。"},"makeVideo":{"mandarin":"生成大字解说视频","henan":"做成大字讲解视频","cantonese":"製作大字講解影片","teochew":"整大字解说影片"},"making":{"mandarin":"正在逐页配音、制作视频…","henan":"正一页一页配音、做视频哩…","cantonese":"逐頁配音同製作影片中…","teochew":"一页一页配音、整影片紧…"},"videoDone":{"mandarin":"视频做好了","henan":"视频做好了","cantonese":"影片做好喇","teochew":"影片整好了"},"saveImage":{"mandarin":"保存当前大字图片","henan":"存下这页大字图片","cantonese":"儲存呢頁大字圖片","teochew":"存只页大字图"},"videoSend":{"mandarin":"保存后，在微信里发给长辈。","henan":"存好以后，在微信里发给长辈。","cantonese":"存好之後，用微信發畀長輩。","teochew":"存好了，在微信内发分老大人。"},"prev":{"mandarin":"上一页","henan":"上一页","cantonese":"上一頁","teochew":"上一页"},"next":{"mandarin":"下一页","henan":"下一页","cantonese":"下一頁","teochew":"下一页"},"page":{"mandarin":"页","henan":"页","cantonese":"頁","teochew":"页"},"tutorialPending":{"mandarin":"Demo：已记住首次使用，详细操作引导稍后补齐。","henan":"Demo：记住您是头一回用了，详细操作指引稍后补齐。","cantonese":"已記住第一次使用。","teochew":"头一回用，已经记落来。"},"demoTools":{"mandarin":"演示工具","henan":"演示工具","cantonese":"演示工具","teochew":"演示家伙"},"changeRole":{"mandarin":"Demo · 重选身份","henan":"Demo · 重选身份","cantonese":"Demo · 重新揀身份","teochew":"Demo · 重拣身份"},"reopenLogin":{"mandarin":"重看开屏","henan":"重看开屏","cantonese":"重睇開場","teochew":"重睇开场"},"accountShort":{"mandarin":"演示账号","henan":"演示账号","cantonese":"演示帳號","teochew":"演示账号"},"elderMode":{"mandarin":"老人版","henan":"老人版","cantonese":"長者版","teochew":"老大人版"},"helperMode":{"mandarin":"子女版","henan":"子女版","cantonese":"子女版","teochew":"后生版"},"done":{"mandarin":"设置好了","henan":"设好了","cantonese":"設定好喇","teochew":"设好了"},"helpDeferred":{"mandarin":"详细教程将在产品定稿后补齐，会在实际操作位置带着您一步一步完成。","henan":"详细教程等产品定好后补齐，会在实际操作的地方，带您一步一步来。","cantonese":"使用指引會一步一步帶你完成。","teochew":"使用指引会一步一步带汝做了。"},"homeBack":{"mandarin":"回到首页","henan":"回到首页","cantonese":"返首頁","teochew":"转去头页"},"keepOld":{"mandarin":"保留的旧版","henan":"保留的旧版","cantonese":"保留嘅舊版","teochew":"留落个旧版"},"errorPrefix":{"mandarin":"这次没有完成，请再试一次。","henan":"这回没弄成，请再试一回。","cantonese":"今次未完成，請再試一次。","teochew":"只回无做成，着再试一回。"},"translating":{"mandarin":"正在换成您熟悉的话…","henan":"正换成您熟悉的话哩…","cantonese":"換緊你熟悉嘅話…","teochew":"换做汝熟个话紧…"},"voiceUnavailable":{"mandarin":"河南话声音暂未接通，不会改用普通话代替。","henan":"河南话声音还没接通，不会拿普通话来顶替。","cantonese":"聲音暫時用唔到，請稍後再試。","teochew":"声音暂时用无着，等一下再试。"},"voiceHenan":{"mandarin":"河南话旁白","henan":"河南话旁白","cantonese":"河南話旁白","teochew":"河南话旁白"},"voiceMandarin":{"mandarin":"小艺 · 温柔旁白","henan":"小艺 · 温柔旁白","cantonese":"小藝 · 溫柔旁白","teochew":"小艺 · 温柔旁白"},"speechNotice":{"mandarin":"点击朗读后，文字会交给在线语音服务。","henan":"点朗读后，文字会交给在线语音服务。","cantonese":"撳朗讀之後，文字會交畀在線語音服務。","teochew":"点念了以后，字会交分在线语音服务。"},"videoOrdinary":{"mandarin":"已备好普通话示例","henan":"普通话例子已经备好了","cantonese":"已準備普通話示例","teochew":"普通话示例备好了"},"noAutomaticLogin":{"mandarin":"无需输入密码","henan":"不用填密码","cantonese":"唔使輸入密碼","teochew":"免输密码"},"titleHint":{"mandarin":"点小喇叭，也能听标题。","henan":"点小喇叭，也能听标题。","cantonese":"撳小喇叭，都可以聽標題。","teochew":"点小喇叭，标题也听会着。"},"heroLine":{"mandarin":"把家乡话，说成听得懂的话。","henan":"把家乡话，说成能听懂的话。","cantonese":"將鄉下話，講成聽得明嘅話。","teochew":"将家己个话，呾成听有个话。"},"homeTitle":{"mandarin":"家乡话，翻成普通话","henan":"家乡话，翻成普通话","cantonese":"鄉下話，翻成普通話","teochew":"家己话，翻做普通话"},"startTranslate":{"mandarin":"开始翻译","henan":"开始翻","cantonese":"開始翻譯","teochew":"开始翻"},"backHome":{"mandarin":"回到首页","henan":"回首页","cantonese":"返首頁","teochew":"倒去首页"},"homeAct1":{"mandarin":"我要把家乡话转成普通话","henan":"俺要把家乡话转成普通话","cantonese":"我想將鄉下話轉成普通話","teochew":"我欲将家己话转做普通话"},"homeAct1Sub":{"mandarin":"打字，或者点一下麦克风说出来","henan":"打字，要不点下麦克风说出来","cantonese":"打字，或者撳一下咪講出嚟","teochew":"拍字，抑是撳一下麦克风呾出来"},"homeAct2":{"mandarin":"先看看词库里有什么","henan":"先瞅瞅词库里头有啥","cantonese":"先睇吓詞庫入面有乜","teochew":"先看看词库内底有乜"},"homeAct2Sub":{"mandarin":"三种方言的常用词，可以收藏","henan":"三种方言的常用词，能收藏","cantonese":"三種方言嘅常用詞，可以收藏","teochew":"三种方言个常用词，会使收藏"},"translateHint":{"mandarin":"打字，或者点一下麦克风开口说都行。词库里没有的词，会去查，查不到就如实告诉您。","henan":"打字，要不点下麦克风张嘴说都中。词库里没有的词，会去查，查不着就照实给您说。","cantonese":"打字，或者撳一下咪開口講都得。詞庫冇嘅詞會去查，查唔到就照實話你知。","teochew":"拍字，抑是撳一下麦克风开嘴呾都会使。词库无个词会去查，查无着就照实共你呾。"},"alsoLibrary":{"mandarin":"也可以先翻翻词库","henan":"也能先翻翻词库","cantonese":"都可以先揭吓詞庫","teochew":"也会使先翻翻词库"},"alsoLibrarySub":{"mandarin":"三种方言的常用词都在里面，不用联网。常用的可以收藏起来。","henan":"三种方言的常用词都在里头，不用联网。常用的能收藏起来。","cantonese":"三種方言嘅常用詞都喺入面，唔使上網。常用嘅可以收藏起身。","teochew":"三种方言个常用词都在内底，免上网。常用个会使收藏起来。"},"openLibrary":{"mandarin":"打开本地词库","henan":"打开本地词库","cantonese":"打開本機詞庫","teochew":"拍开本地词库"},"libEyebrow":{"mandarin":"本地词库 · 不用联网也能查","henan":"本地词库 · 不联网也能查","cantonese":"本機詞庫 · 唔上網都查得","teochew":"本地词库 · 免上网也会查"},"libTitle":{"mandarin":"词库里有什么","henan":"词库里头有啥","cantonese":"詞庫入面有乜","teochew":"词库内底有乜"},"libSearchLabel":{"mandarin":"搜词条或意思","henan":"搜词条或者意思","cantonese":"搵詞條或者意思","teochew":"揣词条抑是意思"},"libAll":{"mandarin":"全部","henan":"全部","cantonese":"全部","teochew":"全部"},"libFavNote":{"mandarin":"收藏只存在这台设备的浏览器里，换台机器或清了浏览器数据就没了。","henan":"收藏光存在这台设备的浏览器里头，换台机器或者清了浏览器数据就没了。","cantonese":"收藏淨係存喺呢部機嘅瀏覽器度，換機或者清咗瀏覽器資料就冇咗。","teochew":"收藏只存在只台设备个浏览器内，换台机抑是清了浏览器资料就无了。"},"rateTitle":{"mandarin":"朗读快慢","henan":"念得快慢","cantonese":"朗讀快慢","teochew":"读个快慢"},"rateNote":{"mandarin":"选好以后，念出来的快慢就按这个来。","henan":"选好咧，念出来的快慢就按这个来。","cantonese":"揀好之後，讀出嚟嘅快慢就跟呢個。","teochew":"择好了后，读出来个快慢就照只个。"},"trResult":{"mandarin":"翻译结果","henan":"翻出来的意思","cantonese":"翻譯結果","teochew":"翻出来个意思"},"trLooking":{"mandarin":"正在查","henan":"正查着哩","cantonese":"查緊","teochew":"当块查"},"trLookingNote":{"mandarin":"本地词库里没有这个词，正在上网找资料…","henan":"本地词库里头没这个词，正上网找资料哩…","cantonese":"本機詞庫冇呢個詞，上緊網搵資料…","teochew":"本地词库内无只个词，当块上网揣资料…"},"trOnlineNote":{"mandarin":"这些解释是从网上的资料里找出来的，各地用法不一样。拿不准时，问问说话的人最稳妥。","henan":"这些解释是从网上资料里头找出来的，各地用法不一样。拿不准咧，问问说话的人最保险。","cantonese":"呢啲解釋係喺網上資料搵返嚟嘅，各地用法唔同。拿唔準就問吓講嘢嗰個人最穩陣。","teochew":"只撮解释是对网顶资料内揣出来个，各所在用法无仝。掠无准个时，问问呾话个人上稳。"},"trNotFound":{"mandarin":"没查到","henan":"没查着","cantonese":"查唔到","teochew":"查无着"},"trCantLookup":{"mandarin":"暂时查不了","henan":"暂时查不成","cantonese":"暫時查唔到","teochew":"暂时查𣍐成"},"trNoBackend":{"mandarin":"查不了","henan":"查不成","cantonese":"查唔到","teochew":"查𣍐成"},"trNoBackendNote":{"mandarin":"后端没有启动，本地词库里也没这个词，暂时给不出解释。","henan":"后端没启动，本地词库里头也没这个词，暂时给不出解释。","cantonese":"後端未啟動，本機詞庫都冇呢個詞，暫時畀唔到解釋。","teochew":"后端无启动，本地词库内也无只个词，暂时乞𣍐出解释。"},"trHonest":{"mandarin":"这句没有把握，宁可不翻，也不编一个像样的意思。","henan":"这句没把握，宁肯不翻，也不胡编一个像样的意思。","cantonese":"呢句冇把握，寧願唔翻，都唔會作個似模似樣嘅意思出嚟。","teochew":"只句无把握，宁可莫翻，也莫编一个成样个意思。"},"trWordByWord":{"mandarin":"这是逐词替换，不是地道的整句说法。语序和语气还得靠本地人把关。","henan":"这是一个词一个词换的，不是地道的整句说法。语序跟语气还得靠本地人把关。","cantonese":"呢個係逐個詞換，唔係地道嘅成句講法。語序同語氣仲要靠本地人把關。","teochew":"只个是一个词一个词换，呣是地道个归句呾法。语序佮语气亦着靠本地人把关。"},"trDetectUnsure":{"mandarin":"不过几种方言的得分很接近，判断不一定准，可以自己点上面的方言试试。","henan":"不过几种方言的得分挨得近，判断不一定准，能自个儿点上头的方言试试。","cantonese":"不過幾種方言嘅分數好接近，判斷未必準，可以自己撳上面嘅方言試吓。","teochew":"不过几种方言个分数真倚，判断无一定准，会使家己撳顶头个方言试看。"},"trPartial":{"mandarin":"只认出部分词，整句意思可能不准，最好再问问说话的人。","henan":"光认出一部分词，整句意思可能不准，最好再问问说话的人。","cantonese":"淨係認得部分詞，成句意思可能唔準，最好再問吓講嘢嗰個人。","teochew":"只认出一部分词，归句意思可能无准，上好复问问呾话个人。"},"jyutpingLabel":{"mandarin":"粤拼 ","henan":"粤拼 ","cantonese":"粵拼 ","teochew":"粤拼 "},"srcLabel":{"mandarin":"来源：","henan":"来源：","cantonese":"來源：","teochew":"来源："},"localLib":{"mandarin":"本地库","henan":"本地库","cantonese":"本機庫","teochew":"本地库"},"srcNoteToMandarin":{"mandarin":"「」里是普通话意思，没标的部分本地库没有收录。","henan":"「」里头是普通话意思，没标的那部分本地库没收。","cantonese":"「」入面係普通話意思，冇標嗰啲本機庫未收。","teochew":"「」内底是普通话意思，无标个部分本地库无收。"},"libCount1":{"mandarin":"一共 ","henan":"统共 ","cantonese":"總共 ","teochew":"拢总 "},"libCount2":{"mandarin":" 个词","henan":" 个词","cantonese":" 個詞","teochew":" 个词"},"libFav1":{"mandarin":"，收藏了 ","henan":"，收藏了 ","cantonese":"，收藏咗 ","teochew":"，收藏了 "},"libFav2":{"mandarin":" 个","henan":" 个","cantonese":" 個","teochew":" 个"},"libCountTail":{"mandarin":"。点星星收藏，常用的就排在前面。","henan":"。点星星收藏，常用的就排前头。","cantonese":"。撳星星收藏，常用嘅就排喺前面。","teochew":"。撳星收藏，常用个就排在头前。"},"libMore1":{"mandarin":"还有 ","henan":"还有 ","cantonese":"仲有 ","teochew":"还有 "},"libMore2":{"mandarin":" 个没显示，搜一下更快找到。","henan":" 个没显示，搜一下儿更快找着。","cantonese":" 個未顯示，搵一搵快啲揾到。","teochew":" 个无显示，揣一下较紧揣着。"},"dirToMandarin":{"mandarin":"方言 → 普通话","henan":"方言 → 普通话","cantonese":"方言 → 普通話","teochew":"方言 → 普通话"},"dirToDialect":{"mandarin":"普通话 → 方言","henan":"普通话 → 方言","cantonese":"普通話 → 方言","teochew":"普通话 → 方言"},"autoDetect":{"mandarin":"自动识别","henan":"自动认","cantonese":"自動識別","teochew":"家己认"},"autoDetectHint":{"mandarin":"不确定是哪种方言也没关系，直接写，我来认。","henan":"拿不准是哪种方言也不要紧，只管写，俺来认。","cantonese":"唔肯定係邊種方言都冇所謂，照寫，我嚟認。","teochew":"无确定是底种方言也无要紧，直接写，我来认。"},"clearInput":{"mandarin":"清空","henan":"清空","cantonese":"清空","teochew":"清空"},"asrNote":{"mandarin":"语音识别由浏览器提供，需要麦克风授权和联网。","henan":"语音识别是浏览器给的，得开麦克风权限，还得联网。","cantonese":"語音識別由瀏覽器提供，要畀咪權限同埋上網。","teochew":"语音识别是浏览器提供个，着开麦克风权限佮上网。"},"asrUnsupported":{"mandarin":"这个浏览器不支持语音输入，可以直接打字。","henan":"这个浏览器不支持说话输入，直接打字就中。","cantonese":"呢個瀏覽器唔支援語音輸入，可以直接打字。","teochew":"只个浏览器无支持语音输入，会使直接拍字。"},"asrFail":{"mandarin":"这次没听清。点一下按钮，等它显示「正在听」再说话。","henan":"这回没听清。点下按钮，等它显示「正听着哩」再说。","cantonese":"今次聽唔清。撳一下掣，等佢顯示「聽緊」先至講。","teochew":"只摆听无清。撳一下钮，等伊显示「当块听」正呾话。"},"emptyInput":{"mandarin":"还没有输入内容。写一句话，或者点一下麦克风开口说。","henan":"还没输内容哩。写句话，要不点下麦克风张嘴说。","cantonese":"重未輸入內容。寫句嘢，或者撳一下咪開口講。","teochew":"猶未输入内容。写一句话，抑是撳一下麦克风开嘴呾。"},"ttsUnsupported":{"mandarin":"这个浏览器不能朗读，文字还是能看的。","henan":"这个浏览器念不成，字还是能看的。","cantonese":"呢個瀏覽器讀唔到，字一樣睇得。","teochew":"只个浏览器读𣍐出，字猶原看会着。"},"noCantoneseVoice":{"mandarin":"　这台机器没有粤语嗓音，先用普通话读。","henan":"　这台机器没粤语嗓子，先拿普通话念。","cantonese":"　呢部機冇粵語聲，暫時用普通話讀。","teochew":"　只台机无粤语声，先用普通话读。"},"mandarinArrow":{"mandarin":"普通话 → ","henan":"普通话 → ","cantonese":"普通話 → ","teochew":"普通话 → "},"arrowMandarin":{"mandarin":" → 普通话","henan":" → 普通话","cantonese":" → 普通話","teochew":" → 普通话"},"srcNoteToDialect1":{"mandarin":"「」里是","henan":"「」里头是","cantonese":"「」入面係","teochew":"「」内底是"},"srcNoteToDialect2":{"mandarin":"的说法，没标的部分本地库没有收录。","henan":"的说法，没标的那部分本地库没收。","cantonese":"嘅講法，冇標嗰啲本機庫未收。","teochew":"个呾法，无标个部分本地库无收。"},"noDialectWord1":{"mandarin":"这句话里没有本地库收录的词，暂时换不出","henan":"这句话里头没本地库收的词，暂时换不出","cantonese":"呢句嘢冇本機庫收嘅詞，暫時換唔出","teochew":"只句话内无本地库收个词，暂时换𣍐出"},"noDialectWord2":{"mandarin":"的说法。","henan":"的说法。","cantonese":"嘅講法。","teochew":"个呾法。"},"detected1":{"mandarin":"认出来了：这句像","henan":"认出来咧：这句像","cantonese":"認到喇：呢句似","teochew":"认出来了：只句成"},"detected2":{"mandarin":"，认出 ","henan":"，认出 ","cantonese":"，認到 ","teochew":"，认出 "},"detected3":{"mandarin":" 个词。","henan":" 个词。","cantonese":" 個詞。","teochew":" 个词。"},"detectNone1":{"mandarin":"三种方言里都没认出词来，没法判断是哪一种。下面按","henan":"三种方言里头都没认出词，没法儿断是哪种。底下按","cantonese":"三種方言都認唔到詞，冇辦法判斷係邊種。下面按","teochew":"三种方言内拢无认出词，无法度判断是底种。下底照"},"detectNone2":{"mandarin":"试着查。","henan":"试着查。","cantonese":"試吓查。","teochew":"试看查。"},"better1":{"mandarin":"这句话看着更像","henan":"这句话瞅着更像","cantonese":"呢句嘢睇落更似","teochew":"只句话看着较成"},"better2":{"mandarin":"，在那边能认出 ","henan":"，在那头能认出 ","cantonese":"，喺嗰邊認得到 ","teochew":"，在许爿会认出 "},"better3":{"mandarin":" 个词。","henan":" 个词。","cantonese":" 個詞。","teochew":" 个词。"},"switchTo1":{"mandarin":"改用","henan":"改用","cantonese":"改用","teochew":"改用"},"switchTo2":{"mandarin":"再翻一次","henan":"再翻一回","cantonese":"再翻一次","teochew":"复翻一摆"},"senseIdx1":{"mandarin":"第 ","henan":"第 ","cantonese":"第 ","teochew":"第 "},"senseIdx2":{"mandarin":" 种意思","henan":" 种意思","cantonese":" 種意思","teochew":" 种意思"},"refsSummary1":{"mandarin":"看看是从哪儿查到的（","henan":"瞅瞅是打哪儿查着的（","cantonese":"睇吓係喺邊度查到（","teochew":"看看是对底块查着个（"},"refsSummary2":{"mandarin":" 条）","henan":" 条）","cantonese":" 條）","teochew":" 条）"},"hitWhole":{"mandarin":"本地库 · 整句命中","henan":"本地库 · 整句对上","cantonese":"本機庫 · 成句命中","teochew":"本地库 · 归句着"},"hitPart1":{"mandarin":"本地库 · 命中 ","henan":"本地库 · 对上 ","cantonese":"本機庫 · 命中 ","teochew":"本地库 · 着 "},"hitPart2":{"mandarin":" 个词条","henan":" 个词条","cantonese":" 個詞條","teochew":" 个词条"},"notInBase":{"mandarin":"基础词库里没有，下面另查","henan":"基础词库里头没有，底下另查","cantonese":"基礎詞庫冇，下面另外查","teochew":"基础词库内无，下底另外查"},"readMandarin":{"mandarin":"念这句普通话","henan":"念这句普通话","cantonese":"讀呢句普通話","teochew":"读只句普通话"},"jpSrcLabel":{"mandarin":"字音据","henan":"字音据","cantonese":"字音據","teochew":"字音据"},"explainLib":{"mandarin":"词库里的解释","henan":"词库里头的解释","cantonese":"詞庫入面嘅解釋","teochew":"词库内个解释"},"explainOnline":{"mandarin":"查到的解释","henan":"查着的解释","cantonese":"查到嘅解釋","teochew":"查着个解释"},"storedTag":{"mandarin":"已收录 · ","henan":"已收了 · ","cantonese":"已收錄 · ","teochew":"已收录 · "},"learnedFrom":{"mandarin":" 学到","henan":" 学来的","cantonese":" 學到","teochew":" 学着"},"baseLibName":{"mandarin":"本地词库","henan":"本地词库","cantonese":"本機詞庫","teochew":"本地词库"},"justFoundStored":{"mandarin":"刚查到 · 已存进词库","henan":"刚查着 · 已存进词库","cantonese":"啱查到 · 已經存入詞庫","teochew":"拄查着 · 已存入词库"},"justFound":{"mandarin":"刚查到","henan":"刚查着","cantonese":"啱查到","teochew":"拄查着"},"favShort":{"mandarin":"收藏 ","henan":"收藏 ","cantonese":"收藏 ","teochew":"收藏 "},"totalShort1":{"mandarin":"共 ","henan":"统共 ","cantonese":"總共 ","teochew":"拢总 "},"totalShort2":{"mandarin":" 词","henan":" 词","cantonese":" 詞","teochew":" 词"},"appTagline":{"mandarin":"方言转普通话","henan":"方言转普通话","cantonese":"方言轉普通話","teochew":"方言转普通话"},"trHeadToM":{"mandarin":"听不懂的话，翻成普通话","henan":"听不懂的话，翻成普通话","cantonese":"聽唔明嘅話，翻成普通話","teochew":"听无识个话，翻做普通话"},"trHeadToD":{"mandarin":"想说的话，翻成家乡话","henan":"想说的话，翻成家乡话","cantonese":"想講嘅話，翻成鄉下話","teochew":"欲呾个话，翻做家己话"},"trLeadToM":{"mandarin":"把长辈说的话打进去，或者点一下麦克风开口说。","henan":"把老人说的话打进去，要不点下麦克风张嘴说。","cantonese":"將長輩講嘅話打入去，或者撳一下咪開口講。","teochew":"将大人呾个话拍入去，抑是撳一下麦克风开嘴呾。"},"trLeadToD":{"mandarin":"用普通话写一句，看看家乡话怎么说。","henan":"拿普通话写一句，瞅瞅家乡话咋说。","cantonese":"用普通話寫一句，睇吓鄉下話點講。","teochew":"用普通话写一句，看看家己话呢呾。"},"egPrefix":{"mandarin":"例如：","henan":"比方说：","cantonese":"例如：","teochew":"譬如："},"egMandarin":{"mandarin":"例如：他昨天回家了","henan":"比方说：他昨儿个回家了","cantonese":"例如：佢尋日返屋企喇","teochew":"譬如：伊昨昏转厝了"},"trInputLabelToM":{"mandarin":"输入要翻译的方言句子","henan":"输要翻的方言句子","cantonese":"輸入要翻譯嘅方言句子","teochew":"输入欲翻个方言句"},"trInputLabelToD":{"mandarin":"输入要翻译的普通话句子","henan":"输要翻的普通话句子","cantonese":"輸入要翻譯嘅普通話句子","teochew":"输入欲翻个普通话句"},"heard":{"mandarin":"听到：","henan":"听着：","cantonese":"聽到：","teochew":"听着："},"listening":{"mandarin":"正在听，请说话…","henan":"正听着哩，您说…","cantonese":"聽緊，請講…","teochew":"当块听，请呾…"},"micDoneHint":{"mandarin":"说完请再点一下","henan":"说完了再点一下","cantonese":"講完請再撳一下","teochew":"呾了请复撳一下"},"micListening":{"mandarin":"正在听…点一下结束","henan":"正听着哩…点一下停","cantonese":"聽緊…撳一下結束","teochew":"当块听…撳一下煞"},"micSpeakDialect":{"mandarin":"开口说家乡话","henan":"张嘴说家乡话","cantonese":"開口講鄉下話","teochew":"开嘴呾家己话"},"micSpeakPrefix":{"mandarin":"开口说","henan":"张嘴说","cantonese":"開口講","teochew":"开嘴呾"},"micSpeakMandarin":{"mandarin":"开口说普通话","henan":"张嘴说普通话","cantonese":"開口講普通話","teochew":"开嘴呾普通话"},"micNoPerm":{"mandarin":"麦克风没有获得授权。请在浏览器地址栏的权限设置里允许麦克风，再试一次。","henan":"麦克风没给权限。在浏览器地址栏的权限设置里头允许麦克风，再试一回。","cantonese":"咪未獲授權。請喺瀏覽器網址欄嘅權限設定度允許用咪，再試過。","teochew":"麦克风无得授权。请在浏览器地址栏个权限设定内允准麦克风，复试一摆。"},"micNoSound":{"mandarin":"没有听到声音。请靠近麦克风，再说一次。","henan":"没听着声儿。往麦克风跟前凑凑，再说一回。","cantonese":"聽唔到聲。請行近啲個咪，再講多次。","teochew":"无听着声。请倚近麦克风，复呾一摆。"},"micNoDevice":{"mandarin":"没有找到可用的麦克风。请检查设备是否接好。","henan":"没找着能用的麦克风。瞅瞅设备接好没。","cantonese":"搵唔到可以用嘅咪。請檢查device接好咗未。","teochew":"揣无会用个麦克风。请检查设备接好未。"},"micNoNet":{"mandarin":"语音识别需要联网，这次连接失败了。可以先打字。","henan":"说话识别得联网，这回没连上。先打字也中。","cantonese":"語音識別要上網，今次連唔到。可以先打字。","teochew":"语音识别着上网，只摆连无着。会使先拍字。"},"micFail1":{"mandarin":"语音识别没有成功（","henan":"说话识别没成（","cantonese":"語音識別唔成功（","teochew":"语音识别无成（"},"micFail2":{"mandarin":"）。可以先打字。","henan":"）。先打字也中。","cantonese":"）。可以先打字。","teochew":"）。会使先拍字。"},"micStartFail1":{"mandarin":"启动语音输入失败（","henan":"开说话输入没开成（","cantonese":"啟動語音輸入失敗（","teochew":"启动语音输入无成（"},"micStartFail2":{"mandarin":"）。","henan":"）。","cantonese":"）。","teochew":"）。"},"closeNotice":{"mandarin":"关掉提示","henan":"关了提示","cantonese":"閂咗提示","teochew":"关掉提示"},"trBtnToM":{"mandarin":"翻译成普通话","henan":"翻成普通话","cantonese":"翻成普通話","teochew":"翻做普通话"},"trBtnToD":{"mandarin":"翻译成","henan":"翻成","cantonese":"翻成","teochew":"翻做"},"hitOut1":{"mandarin":"本地库 · 换出 ","henan":"本地库 · 换出 ","cantonese":"本機庫 · 換出 ","teochew":"本地库 · 换出 "},"hitOut2":{"mandarin":" 个词","henan":" 个词","cantonese":" 個詞","teochew":" 个词"},"noDialectSay":{"mandarin":"本地库里没有对应的说法","henan":"本地库里头没对应的说法","cantonese":"本機庫冇對應嘅講法","teochew":"本地库内无对应个呾法"},"sayIn1":{"mandarin":"在","henan":"在","cantonese":"喺","teochew":"在"},"sayIn2":{"mandarin":"里说「","henan":"里头说「","cantonese":"度講「","teochew":"内呾「"},"sayIn3":{"mandarin":"」","henan":"」","cantonese":"」","teochew":"」"},"jpSrcSep":{"mandarin":" · 字音据","henan":" · 字音据","cantonese":" · 字音據","teochew":" · 字音据"},"onlineNoTrust":{"mandarin":"网上也没找到能采信的解释。别猜，直接问问说这句话的人。","henan":"网上也没找着能信的解释。别瞎猜，直接问问说这话的人。","cantonese":"網上都搵唔到可信嘅解釋。唔好估，直接問吓講呢句嘢嗰個人。","teochew":"网顶也揣无会信个解释。莫猜，直接问呾只句话个人。"},"quotaOut":{"mandarin":"今天的检索用量已经用完了。","henan":"今儿个的检索用量使完了。","cantonese":"今日嘅檢索用量用晒喇。","teochew":"今旦个检索用量用了了。"},"rateLimited":{"mandarin":"查得太频繁，接口暂时限流了，过一会儿再试。","henan":"查得太勤，接口暂时限流了，过会儿再试。","cantonese":"查得太密，介面暫時限流咗，陣間再試。","teochew":"查了傷频，接口暂时限流了，等下复试。"},"noOnlineCfg":{"mandarin":"这台机器没有配置联网查词。","henan":"这台机器没配联网查词。","cantonese":"呢部機未設定上網查詞。","teochew":"只台机无配置上网查词。"},"searchFailed":{"mandarin":"这次检索没有成功。","henan":"这回检索没成。","cantonese":"今次檢索唔成功。","teochew":"只摆检索无成。"},"norInLocal":{"mandarin":"本地词库里也没这个词，所以暂时给不出解释。","henan":"本地词库里头也没这个词，所以暂时给不出解释。","cantonese":"本機詞庫都冇呢個詞，所以暫時畀唔到解釋。","teochew":"本地库内也无只个词，所以暂时乞𣍐出解释。"},"homeLeadHelper":{"mandarin":"长辈说的家乡话，这里帮您转成普通话。","henan":"老人说的家乡话，这儿帮您转成普通话。","cantonese":"長輩講嘅鄉下話，呢度幫你轉成普通話。","teochew":"大人呾个家己话，只块帮你转做普通话。"},"homeLeadSelf":{"mandarin":"您说家乡话，这里帮您换成普通话。","henan":"您说家乡话，这儿帮您换成普通话。","cantonese":"你講鄉下話，呢度幫你換成普通話。","teochew":"你呾家己话，只块帮你换做普通话。"},"useLangPrefix":{"mandarin":"用","henan":"拿","cantonese":"用","teochew":"用"},"appTitleShort":{"mandarin":"家乡话翻译","henan":"家乡话翻译","cantonese":"鄉下話翻譯","teochew":"家己话翻译"},"favNoStore":{"mandarin":"这台机器不让保存收藏（可能开了无痕模式），这次的收藏关掉页面就没了。","henan":"这台机器不让存收藏（兴许开了无痕模式），这回的收藏关了页面就没了。","cantonese":"呢部機唔畀儲收藏（可能開咗無痕模式），今次嘅收藏閂咗頁面就冇咗。","teochew":"只台机无乞存收藏（可能开了无痕模式），只摆个收藏关掉页就无了。"},"libSearchPh":{"mandarin":"搜方言词，或搜普通话意思","henan":"搜方言词，要不搜普通话意思","cantonese":"搵方言詞，或者搵普通話意思","teochew":"揣方言词，抑是揣普通话意思"},"favOnlyCount":{"mandarin":"只看收藏 ","henan":"光看收藏 ","cantonese":"淨睇收藏 ","teochew":"只看收藏 "},"favOnly":{"mandarin":"只看收藏","henan":"光看收藏","cantonese":"淨睇收藏","teochew":"只看收藏"},"noFavYet":{"mandarin":"还没有收藏的词。","henan":"还没收藏的词哩。","cantonese":"重未有收藏嘅詞。","teochew":"猶未有收藏个词。"},"noFavHint":{"mandarin":"在词条右边点一下星星就能收藏。","henan":"在词条右边点下星星就能收藏。","cantonese":"喺詞條右邊撳一下星星就收藏到。","teochew":"在词条正爿撳一下星就会收藏。"},"noMatch":{"mandarin":"没找到这个词。","henan":"没找着这个词。","cantonese":"搵唔到呢個詞。","teochew":"揣无着只个词。"},"noMatchHint":{"mandarin":"换个词试试，或者到翻译页直接查——查不到会去网上找。","henan":"换个词试试，要不到翻译页直接查——查不着会上网找。","cantonese":"換個詞試吓，或者去翻譯頁直接查——查唔到會上網搵。","teochew":"换个词试看，抑是去翻译页直接查——查无着会上网揣。"},"readMeaning1":{"mandarin":"念「","henan":"念「","cantonese":"讀「","teochew":"读「"},"readMeaning2":{"mandarin":"」的意思","henan":"」的意思","cantonese":"」嘅意思","teochew":"」个意思"},"unfavCount":{"mandarin":"取消收藏 ","henan":"取消收藏 ","cantonese":"取消收藏 ","teochew":"取消收藏 "},"favCount":{"mandarin":"收藏 ","henan":"收藏 ","cantonese":"收藏 ","teochew":"收藏 "},"unfav":{"mandarin":"取消收藏","henan":"取消收藏","cantonese":"取消收藏","teochew":"取消收藏"},"fav":{"mandarin":"收藏","henan":"收藏","cantonese":"收藏","teochew":"收藏"},"altHero":{"mandarin":"奶奶和孙女坐在窗边一起看手机","henan":"奶奶跟孙女坐窗跟前一块儿看手机","cantonese":"嫲嫲同孫女坐喺窗邊一齊睇電話","teochew":"阿嫲佮孙女坐在窗边做伙看手机"},"altElder":{"mandarin":"戴老花镜的长辈捧着手机","henan":"戴老花镜的老人捧着手机","cantonese":"戴老花鏡嘅長輩捧住電話","teochew":"戴老花镜个大人捧手机"},"altHelper":{"mandarin":"年轻人拿着手机耐心讲解","henan":"年轻人拿着手机耐心讲","cantonese":"後生仔攞住電話耐心講解","teochew":"后生囝提手机耐心解说"},"languageQuestion":{"mandarin":"您常说哪种话？","henan":"您常说哪种话？","cantonese":"你平時講邊種話？","teochew":"你定定呾底种话？"},"loginLangHint":{"mandarin":"先选您看得惯的话","henan":"先挑您看着顺眼的话","cantonese":"先揀你睇得慣嘅話","teochew":"先择你看了惯个话"},"skipMain":{"mandarin":"跳到主要内容","henan":"跳到主要内容","cantonese":"跳到主要內容","teochew":"跳到主要内容"},"appBrand":{"mandarin":"家乡话","henan":"家乡话","cantonese":"家鄉話","teochew":"家乡话"},"panelAria":{"mandarin":"显示与声音设置","henan":"显示跟声音设置","cantonese":"顯示同聲音設定","teochew":"显示佮声音设置"},"flowTitle":{"mandarin":"页面流程","henan":"页面流程","cantonese":"頁面流程","teochew":"页面流程"},"stepThree":{"mandarin":"最后一步","henan":"最后一步","cantonese":"最後一步","teochew":"最后一步"},"adviceMulti":{"mandarin":"这个词有好几种说法，具体是哪个意思，得看说话时的前后文。","henan":"这个词有好几种说法，具体是啥意思，得看说话时的前后文。","cantonese":"呢個詞有好幾種講法，具體係咩意思，要睇講嘢嘅前後文。","teochew":"只个词有好几种呾法，具体是乜个意思，着看呾话时个前后文。"},"adviceUnverified":{"mandarin":"只有一篇资料提到这个说法，还不能确定，最好再问问说话的人。","henan":"光有一篇资料提过这说法，还不一定准，最好再问问说话的人。","cantonese":"得一篇資料提過呢個講法，仲未確定，最好再問吓講嘢嗰個人。","teochew":"只一篇资料提着只个呾法，犹未确定，上好复问问呾话个人。"},"adviceContrib":{"mandarin":"这是用户补充的新词，尚未经多人核实，拿不准时请以说话人本意为准。","henan":"这是大伙儿补充的新词，还没经过多人核实，拿不准时以说话人本意为准。","cantonese":"呢個係用戶補充嘅新詞，仲未經多人核實，拿唔準請以講嘢嗰個人本意為準。","teochew":"只个是用户补充个新词，犹未经多人核实，掠无准个时请照呾话人本意为准。"},"ttsNeural":{"mandarin":"神经嗓音","henan":"神经嗓音","cantonese":"神經嗓音","teochew":"神经嗓音"},"ttsQwen":{"mandarin":"千问语音大模型","henan":"千问语音大模型","cantonese":"千問語音大模型","teochew":"千问语音大模型"},"ttsFailedRetry":{"mandarin":"这次没读出声，再点一次试试。","henan":"这回没念出声儿，再点一下试试。","cantonese":"今次讀唔出聲，再撳多一次試吓。","teochew":"只摆读无出声，复撳一摆试看。"},"ttsVoiceMissing":{"mandarin":"这个声音没装上，已经换一个声音重念。","henan":"这嗓子没装上，已经换个声音重念咧。","cantonese":"呢把聲未裝好，已經換過另一把聲重讀。","teochew":"只把声无装好，已经换别把声重读。"},"asrWarnLow":{"mandarin":"浏览器没有潮州话语种，只能按普通话来听，口音重时容易识别错。识别完请先核对原话，再点翻译。","henan":"浏览器没潮州话语种，只能按普通话听，口音重了容易认错。认完先核对原话，再点翻译。","cantonese":"瀏覽器冇潮州話語種，只能按普通話聽，口音重容易認錯。認完請先核對原話再翻譯。","teochew":"浏览器无潮州话语种，只得照普通话听，口音重容易识错。识了请先对原话正点翻译。"},"asrWarnMid":{"mandarin":"方言口音可能识别不准。识别完请先核对上面的原话，没问题再点翻译。","henan":"方言口音兴许认不准。认完先瞅瞅上头的原话，对劲了再点翻译。","cantonese":"方言口音可能認唔準。認完請先核對上面嘅原話，冇問題先撳翻譯。","teochew":"方言口音可能识无准。识了请先对顶头个原话，无问题正撳翻译。"},"asrInsecure":{"mandarin":"语音输入需要安全连接（https 或 localhost）。","henan":"说话输入得用安全连接（https 或者 localhost）。","cantonese":"語音輸入需要安全連線（https 或 localhost）。","teochew":"语音输入着安全连接（https 抑是 localhost）。"},"asrCheckReady":{"mandarin":"听清并填入输入框了。请先核对一下上面的原话，没问题再点「翻译」。","henan":"听清填进框里头咧。您先核对一下上头的原话，没错再点「翻译」。","cantonese":"聽清並填入咗輸入框。請先核對一下上面嘅原話，冇錯再撳「翻譯」。","teochew":"听清填入框内了。请先对一下顶头个原话，无错正撳「翻译」。"},"asrMicLocalePrefix":{"mandarin":"当前麦克风按 ","henan":"眼下麦克风按 ","cantonese":"目前個咪按 ","teochew":"只阵麦克风照 "},"asrMicLocaleSuffix":{"mandarin":" 识别。","henan":" 认字。","cantonese":" 識別。","teochew":" 识别。"},"readDialect":{"mandarin":"念这句家乡话","henan":"念这句家乡话","cantonese":"讀呢句鄉下話","teochew":"读只句家己话"},"readSense":{"mandarin":"念这条解释","henan":"念这条解释","cantonese":"讀呢條解釋","teochew":"读只条解释"},"dialectVoiceNote":{"mandarin":"提示：河南话目前以温柔普通话音色朗读；粤语与潮州话在启用千问语音大模型时自动匹配粤语 / 闽南近亲音色。","henan":"提个醒：河南话眼下拿温柔普通话念；开了千问语音大模型后，粤语跟潮州话会配上粤语 / 闽南近亲嗓子。","cantonese":"提示：河南話目前用溫柔普通話朗讀；啟用千問語音大模型時，粵語同潮州話會自動配粵語 / 閩南近親音色。","teochew":"提醒：河南话只阵用温柔普通话读；开了千问语音大模型后，粤语佮潮州话会自动配粤语 / 闽南近亲声。"},"artHenanAlt":{"mandarin":"中原乡村的农家小院和老槐树","henan":"中原村里的农家小院跟老槐树","cantonese":"中原鄉村嘅農家小院同老槐樹","teochew":"中原乡村个农家小院佮老槐树"},"artCantoneseAlt":{"mandarin":"香港老街的唐楼和凉茶铺","henan":"香港老街的唐楼跟凉茶铺","cantonese":"香港老街嘅唐樓同涼茶舖","teochew":"香港老街个唐楼佮凉茶铺"},"artTeochewAlt":{"mandarin":"潮汕老厝的天井和功夫茶","henan":"潮汕老厝的天井跟功夫茶","cantonese":"潮汕老厝嘅天井同工夫茶","teochew":"潮汕老厝个天井佮工夫茶"},"demoLookupTitle":{"mandarin":"这个词没收录","henan":"这词儿没收进来","cantonese":"呢個詞未收錄","teochew":"只个词无收录"},"demoLookupNote":{"mandarin":"演示版只带了本地词库（134 个词），没法联网查新词。","henan":"演示版光带了本地词库（134 个词），没法儿上网查新词。","cantonese":"演示版淨係帶咗本機詞庫（134 個詞），冇得上網查新詞。","teochew":"演示版只带了本地词库（134 个词），无法度上网查新词。"},"demoLookupHint":{"mandarin":"你可以直接点下面「帮它添进词库」手动补录，或启动后端体验联网查词与千问语音。","henan":"你能点下头「帮它添进词库」直接补上，要不启动后端试联网查词跟千问语音。","cantonese":"你可以直接撳下面「幫佢添入詞庫」手動補錄，或者啟動後端試上網查詞同千問語音。","teochew":"你会使点下底「帮伊添入词库」补落来，抑是启动后端试上网查词佮千问语音。"},"foot1":{"mandarin":"潮州话用词与称谓参考知乎知识库检索结果：《潮汕方言语法：人称代词》《潮汕话很有趣：一文看懂潮汕方言（日常篇）》及相关问答。","henan":"潮州话用词跟称呼参考知乎知识库检索结果：《潮汕方言语法：人称代词》《潮汕话很有趣：一文看懂潮汕方言（日常篇）》及相关问答。","cantonese":"潮州話用詞同稱謂參考知乎知識庫檢索結果：《潮汕方言语法：人称代词》《潮汕话很有趣：一文看懂潮汕方言（日常篇）》及相關問答。","teochew":"潮州话用词佮称呼参考知乎知识库检索结果：《潮汕方言语法：人称代词》《潮汕话很有趣：一文看懂潮汕方言（日常篇）》佮相关问答。"},"foot2":{"mandarin":"粤语字音据 rime-cantonese 词表（CC-BY-4.0，粤语计算语言学基础建设组）与香港中文大学《粤语审音配词字库》校正；两处都查不到可靠读音的字词，宁可不标，也不按字面拼一个。","henan":"粤语字音据 rime-cantonese 词表（CC-BY-4.0，粤语计算语言学基础建设组）跟香港中文大学《粤语审音配词字库》校正；两头都查不着靠谱读音的字词，宁肯不标，也不硬拼。","cantonese":"粵語字音據 rime-cantonese 詞表（CC-BY-4.0，粵語計算語言學基礎建設組）同香港中文大學《粵語審音配詞字庫》校正；兩處都查唔到可靠讀音嘅字詞，寧願唔標，都唔按字面硬拼。","teochew":"粤语字音据 rime-cantonese 词表（CC-BY-4.0，粤语计算语言学基础建设组）佮香港中文大学《粤语审音配词字库》校正；两块拢查无可靠读音个字词，宁可莫标，也莫照字面硬拼。"},"foot3":{"mandarin":"方言释义来自公开资料整理与用户共创，各地用法常有差异；重要的事情，请以说话人的本意为准。","henan":"方言释义是从公开资料整理加上大伙儿共创的，各地用法常不一样；要紧的事儿，以说话人的本意为准。","cantonese":"方言釋義嚟自公開資料整理同用戶共創，各地用法常有差異；重要嘅事，請以講嘢嗰個人嘅本意為準。","teochew":"方言释义对公开资料整理佮用户共创来，各所在用法常无仝；要紧个事，请照呾话人个本意为准。"},"addWordInvalidTerm":{"mandarin":"请输入有效的方言词，不能只填标点或空格。","henan":"得填个正经的方言词，光有标点跟空格不中。","cantonese":"請輸入有效嘅方言詞，唔可以淨係填標點或空格。","teochew":"请输入有效个方言词，唔通只填标点抑是空格。"},"communityStorageError":{"mandarin":"没能保存到浏览器，输入内容还在。请允许本地存储后重试。","henan":"没能存进浏览器，填的内容还在。让浏览器能保存了再试试。","cantonese":"未能儲存到瀏覽器，輸入內容仲喺度。請容許本機儲存後再試。","teochew":"存唔入浏览器，填写个内容还在。请允许本机储存了再试。"},"feedbackNav":{"mandarin":"添词与反馈","henan":"添词跟反馈","cantonese":"添詞同反饋","teochew":"添词佮反馈"},"feedbackEyebrow":{"mandarin":"乡音共创 · 一起把词库越做越好","henan":"乡音共创 · 一块儿把词库越做越好","cantonese":"鄉音共創 · 一齊將詞庫越做越好","teochew":"乡音共创 · 做伙将词库越整越好"},"feedbackTitle":{"mandarin":"帮词库添词，或反馈问题","henan":"帮词库添个词，或者提提问题","cantonese":"幫詞庫添詞，或者反饋問題","teochew":"帮词库添词，抑是反馈问题"},"feedbackLead":{"mandarin":"家里长辈常说但词库里没有的词，可以直接添进来立刻生效；遇到翻错、语音生硬或界面问题，也可以随手记一笔。","henan":"家里老人常说可词库里头没有的词，直接添进来立马能用；碰着翻错、声音生硬或者页面毛病，随手记一笔。","cantonese":"屋企長輩常講但詞庫冇嘅詞，可以直接添入嚟即刻用得；遇到翻錯、語音生硬或者介面問題，都可以隨手記低。","teochew":"厝内大人定定呾但词库无个词，会使直接添入来马上生效；遇着翻错、语音生硬抑是界面问题，也欢迎记一笔。"},"tabAddWord":{"mandarin":"帮词库添词","henan":"帮词库添词","cantonese":"幫詞庫添詞","teochew":"帮词库添词"},"tabReportBug":{"mandarin":"反馈 Bug / 建议","henan":"反馈 Bug / 建议","cantonese":"反饋 Bug / 建議","teochew":"反馈 Bug / 建议"},"addWordLang":{"mandarin":"属于哪种方言","henan":"属于哪种方言","cantonese":"屬於邊種方言","teochew":"属于底种方言"},"addWordTerm":{"mandarin":"方言词","henan":"方言词","cantonese":"方言詞","teochew":"方言词"},"addWordTermPh":{"mandarin":"例如：中、老鳖依、唔该、转厝","henan":"比方说：中、老鳖依、夜黑家","cantonese":"例如：唔該、琴日、睇醫生","teochew":"譬如：转厝、胶己人、底时"},"addWordMean":{"mandarin":"普通话意思","henan":"普通话意思","cantonese":"普通話意思","teochew":"普通话意思"},"addWordMeanPh":{"mandarin":"例如：行、小气、谢谢、回家","henan":"比方说：行、小气、昨天晚上","cantonese":"例如：謝謝、昨天、看病","teochew":"譬如：回家、自己人、什么时候"},"addWordNote":{"mandarin":"用法说明（选填）","henan":"咋用（可不填）","cantonese":"用法說明（選填）","teochew":"用法说明（选填）"},"addWordNotePh":{"mandarin":"例如：长辈平时在什么场合会说这个词","henan":"比方说：老人啥时候常说这词儿","cantonese":"例如：長輩平時喺咩場合會講呢個詞","teochew":"譬如：大人平时在乜个场合会呾只个词"},"addWordSubmit":{"mandarin":"添加到词库","henan":"添进词库","cantonese":"加入到詞庫","teochew":"添入词库"},"addWordNeed":{"mandarin":"请先填好「方言词」和「普通话意思」。","henan":"先把「方言词」跟「普通话意思」填好。","cantonese":"請先填好「方言詞」同「普通話意思」。","teochew":"请先填好「方言词」佮「普通话意思」。"},"addWordDup":{"mandarin":"词库里已经有这个词了，不用重复添加。","henan":"词库里头已经有这词儿咧，不用重添。","cantonese":"詞庫入面已經有呢個詞喇，唔使重複加。","teochew":"词库内已经有只个词了，免重复添。"},"addWordOk":{"mandarin":"已保存并立刻生效！为遵守「不冒充定论」原则，已标为「用户补充 · 待核实」。","henan":"存好咧，立马就能用！按规矩标成了「用户补充 · 待核实」。","cantonese":"已儲存並即刻生效！為守住誠實原則，已標明「用戶補充 · 待核實」。","teochew":"已存好并马上生效！照原则标做「用户补充 · 待核实」。"},"addWordOkLocal":{"mandarin":"当前未连后端，已存进本机浏览器并立刻生效（标为「用户补充 · 待核实」）。","henan":"眼下没连后端，先存到本机浏览器里头，立马能用（标为「用户补充 · 待核实」）。","cantonese":"而家未連後端，已存喺本機瀏覽器並即刻生效（標為「用戶補充 · 待核實」）。","teochew":"只阵无连后端，已存本机浏览器马上生效（标做「用户补充 · 待核实」）。"},"contribListTitle":{"mandarin":"大家刚添的词","henan":"大伙儿刚添的词","cantonese":"大家啱添嘅詞","teochew":"大家拄添个词"},"contribEmpty":{"mandarin":"还没有用户新添的词，欢迎补充第一个家乡词。","henan":"还没人添新词哩，欢迎补上头一个家乡词。","cantonese":"重未有用戶新添嘅詞，歡迎補充第一個家鄉詞。","teochew":"犹未有用户新添个词，欢迎补充头一个家乡词。"},"contribBadge":{"mandarin":"用户补充 · 待核实","henan":"用户补充 · 待核实","cantonese":"用戶補充 · 待核實","teochew":"用户补充 · 待核实"},"contribTry":{"mandarin":"去翻译试试","henan":"去翻翻试试","cantonese":"去翻譯試吓","teochew":"去翻译试看"},"bugKindLabel":{"mandarin":"问题类型","henan":"毛病类型","cantonese":"問題類型","teochew":"问题类型"},"bugKindBug":{"mandarin":"界面出错 / 卡顿","henan":"页面出错 / 卡顿","cantonese":"介面出錯 / 窒機","teochew":"界面出错 / 卡顿"},"bugKindWord":{"mandarin":"翻译不准 / 漏词","henan":"翻得不对 / 漏词","cantonese":"翻譯唔準 / 漏詞","teochew":"翻无准 / 漏词"},"bugKindVoice":{"mandarin":"语音生硬 / 读错","henan":"声音生硬 / 念错","cantonese":"語音生硬 / 讀錯","teochew":"语音生硬 / 读错"},"bugKindOther":{"mandarin":"其他建议","henan":"别的建议","cantonese":"其他建議","teochew":"别个建议"},"bugDescLabel":{"mandarin":"具体情况","henan":"具体啥情况","cantonese":"具體情況","teochew":"具体情况"},"bugDescPh":{"mandarin":"说说哪句话翻得不对、哪个按钮点不动，或希望怎么改进…","henan":"说说哪句话翻得不对、哪个按钮点不动，要不盼着咋改…","cantonese":"講吓邊句話翻得唔啱、邊個掣撳唔郁，或者希望點樣改善…","teochew":"呾看底句话翻无着、底个钮撳无动，抑是希望怎呢改…"},"bugContextPrefix":{"mandarin":"将附带当前语境：","henan":"会带上眼下语境：","cantonese":"會附帶目前語境：","teochew":"会附带只阵语境："},"bugSubmit":{"mandarin":"提交反馈","henan":"提交反馈","cantonese":"提交反饋","teochew":"提交反馈"},"bugNeed":{"mandarin":"请至少写 2 个字说明遇到的问题。","henan":"起码写俩字说说碰着啥问题。","cantonese":"請至少寫兩個字講明遇到咩問題。","teochew":"请起码写二字说明遇着乜个问题。"},"bugOk":{"mandarin":"反馈已记录，谢谢帮我们打磨家乡话！","henan":"反馈记下来咧，谢谢帮咱把家乡话做得更顺手！","cantonese":"反饋已經記低，多謝幫我哋打磨家鄉話！","teochew":"反馈记落来了，多谢帮阮打磨家乡话！"},"bugOkLocal":{"mandarin":"未连后端，反馈已暂存在本机浏览器，可随时导出 JSON 发给开发者。","henan":"没连后端，反馈先存到本机浏览器里头，随时能导出来发给开发者。","cantonese":"未連後端，反饋已暫存本機瀏覽器，可隨時匯出 JSON 發畀開發者。","teochew":"无连后端，反馈已暂存本机浏览器，随时会使导出 JSON 发分开发者。"},"bugRecentTitle":{"mandarin":"最近提交的反馈","henan":"最近提的反馈","cantonese":"最近提交嘅反饋","teochew":"最近交个反馈"},"bugExport":{"mandarin":"导出添词与反馈记录（JSON）","henan":"导出添词跟反馈记录（JSON）","cantonese":"匯出添詞同反饋記錄（JSON）","teochew":"导出添词佮反馈记录（JSON）"},"libAddBtn":{"mandarin":"词库里没有？去添一个词","henan":"词库里头没有？去添个词","cantonese":"詞庫冇？去添一個詞","teochew":"词库无？去添一个词"},"trAddWordBtn":{"mandarin":"我知道意思，帮它添进词库","henan":"俺知道意思，帮它添进词库","cantonese":"我知意思，幫佢添入詞庫","teochew":"我知意思，帮伊添入词库"},"trReportBtn":{"mandarin":"翻得不对或声音生硬？点此反馈","henan":"翻得不对或声音生硬？点这儿反馈","cantonese":"翻得唔啱或聲太生硬？撳呢度反饋","teochew":"翻无着抑是声生硬？撳只块反馈"},"libTryTranslate":{"mandarin":"点词条直接去翻译","henan":"点词条直接去翻","cantonese":"撳詞條直接去翻譯","teochew":"撳词条直接去翻译"},"homeFeedbackTitle":{"mandarin":"一起完善家乡话","henan":"一块儿完善家乡话","cantonese":"一齊完善家鄉話","teochew":"做伙完善家乡话"},"homeFeedbackSub":{"mandarin":"给词库补充家里常说的词，或反馈翻译、语音和界面问题。","henan":"给词库补上家里常说的词，要不反馈翻译、声音跟页面问题。","cantonese":"幫詞庫補充屋企常講嘅詞，或者反饋翻譯、語音同介面問題。","teochew":"分词库补上厝内常呾个词，抑是反馈翻译、语音佮界面问题。"},"homeFeedbackBtn":{"mandarin":"去添词或反馈 Bug","henan":"去添词或反馈 Bug","cantonese":"去添詞或反饋 Bug","teochew":"去添词或反馈 Bug"},"ttsEngineQwen":{"mandarin":"已接通千问语音大模型（普通话 / 粤语 / 闽南近亲自然音色）","henan":"已接通千问语音大模型（普通话 / 粤语 / 闽南近亲自然嗓子）","cantonese":"已接通千問語音大模型（普通話 / 粵語 / 閩南近親自然音色）","teochew":"已接通千问语音大模型（普通话 / 粤语 / 闽南近亲自然声）"},"ttsEngineEdge":{"mandarin":"当前为神经嗓音（启动后端时配 DASHSCOPE_API_KEY 即可升级千问大模型语音）","henan":"眼下是神经嗓音（起后端时配好 DASHSCOPE_API_KEY 就能升到千问大模型语音）","cantonese":"目前為神經嗓音（啟動後端時設定 DASHSCOPE_API_KEY 即升級千問大模型語音）","teochew":"只阵是神经嗓音（起后端时配 DASHSCOPE_API_KEY 就升级千问大模型语音）"},"ttsEngineDemo":{"mandarin":"离线演示版：已内嵌 45 条千问方言/样例原声 + 109 条词库语音（其余文本由浏览器朗读兜底）","henan":"离线演示版：里头包了 45 条千问方言/样例原声 + 109 条词库声音（别的字句浏览器兜底念）","cantonese":"離線演示版：已內嵌 45 條千問方言/範例原聲 + 109 條詞庫語音（其餘文本由瀏覽器朗讀兜底）","teochew":"离线演示版：已内嵌 45 条千问方言/样例原声 + 109 条词库语音（别个字句浏览器兜底念）"},"listenDialect":{"mandarin":"听方言","henan":"听方言","cantonese":"聽方言","teochew":"听方言"},"readDialectWord1":{"mandarin":"用方言念「","henan":"拿方言念「","cantonese":"用方言讀「","teochew":"用方言读「"},"readDialectWord2":{"mandarin":"」","henan":"」","cantonese":"」","teochew":"」"}}}</script>
+<script id="app-data" type="application/json">{"languages":[{"id":"mandarin","label":"普通话"},{"id":"henan","label":"河南话"},{"id":"cantonese","label":"粵語（香港）"},{"id":"teochew","label":"潮州话"}],"fontSizes":[28,34,40,48],"rates":[1,0.75,0.5],"ui":{"switchRole":{"mandarin":"切换身份","henan":"换个身份","cantonese":"切換身份","teochew":"换身份"},"currentRole":{"mandarin":"当前身份","henan":"这会儿的身份","cantonese":"而家嘅身份","teochew":"只阵个身份"},"helperWorkspace":{"mandarin":"给家人的理解工作台","henan":"给家人的理解工作台","cantonese":"幫家人睇明白嘅工作台","teochew":"分厝内人睇会明个工作台"},"helperHeadline":{"mandarin":"把日常消息，变成爸妈看得懂的话。","henan":"把日常消息，变成爸妈看得懂的话。","cantonese":"將日常訊息，變成爸媽睇得明嘅話。","teochew":"将平日个消息，变做阿爸阿妈睇会明个话。"},"helperLead":{"mandarin":"一张截图，一份大字解释，一段可以反复听的视频。","henan":"一张截图，一份大字解释，一段可以反复听的视频。","cantonese":"一張截圖，一份大字解釋，仲可以慢慢聽。","teochew":"一张图，一份大字解说，一段会使重重听个影片。"},"newProject":{"mandarin":"制作一份新解释","henan":"做一份新解释","cantonese":"整理一份新解釋","teochew":"整一份新解说"},"importShot":{"mandarin":"导入消息截图","henan":"选一张消息截图","cantonese":"匯入訊息截圖","teochew":"入一张消息图"},"importDetail":{"mandarin":"支持微信聊天、朋友圈与短信，最多 3 张。","henan":"微信聊天、朋友圈、短信都中，最多 3 张。","cantonese":"支援微信、朋友圈同短訊，最多3張。","teochew":"微信聊天、朋友圈、短信都会使，最多 3 张。"},"helperLibrary":{"mandarin":"我的解释库","henan":"俺的解释库","cantonese":"我嘅解釋庫","teochew":"我个解说库"},"helperRecent":{"mandarin":"最近整理","henan":"最近整理","cantonese":"最近整理","teochew":"最近整个"},"viewAll":{"mandarin":"查看全部","henan":"全部瞧瞧","cantonese":"睇晒全部","teochew":"全部睇"},"helperPreview":{"mandarin":"成片预览","henan":"视频预览","cantonese":"影片預覽","teochew":"成片先睇"},"helperPreviewSub":{"mandarin":"先看一个完成的示例，了解长辈收到的样子。","henan":"先看看做好的例子，瞧瞧长辈收到啥样。","cantonese":"先睇一個做好咗嘅示例。粵語影片稍後製作。","teochew":"先睇一个整好个例，知老大人收着是乜个样。"},"readyCount":{"mandarin":"已保存的解释","henan":"存好的解释","cantonese":"已儲存嘅解釋","teochew":"存好个解说"},"helperProcess":{"mandarin":"制作流程","henan":"咋制作","cantonese":"製作步驟","teochew":"整个步数"},"welcome":{"mandarin":"把家人的话，讲到心里。","henan":"把家人的话，讲到心里头。","cantonese":"將家人嘅話，講到心裡。","teochew":"将厝内人个话，呾到心肝底。"},"welcomeSub":{"mandarin":"字大一点，读慢一点，彼此就近一点。","henan":"字大点儿，读慢点儿，咱就离得近点儿。","cantonese":"字大啲，讀慢啲，彼此就近啲。","teochew":"字大一屑，念慢一屑，大家就近一屑。"},"start":{"mandarin":"开始体验","henan":"咱开始吧","cantonese":"開始體驗","teochew":"开始来睇"},"demoAccount":{"mandarin":"演示账号 · 相亲相爱一家人","henan":"演示账号 · 相亲相爱一家人","cantonese":"演示帳號 · 相親相愛一家人","teochew":"演示账号 · 胶己人一家"},"autoLogin":{"mandarin":"账号已准备好，点击即可自动登录。","henan":"账号备好了，点一下就能进。","cantonese":"帳號準備好喇，撳一下就可以入去。","teochew":"账号备好了，点一下就入去。"},"demoOnly":{"mandarin":"演示体验，无需手机号和密码。","henan":"这是演示体验，不用填手机号和密码。","cantonese":"演示體驗，唔使電話號碼同密碼。","teochew":"演示来睇，免电话号，免密码。"},"stepOne":{"mandarin":"先认识一下您","henan":"先认识认识您","cantonese":"先認識一下你","teochew":"先识汝一下"},"roleQuestion":{"mandarin":"您是哪位家人？","henan":"您是哪位家人？","cantonese":"你係邊位家人？","teochew":"汝是厝内底一个？"},"roleSelf":{"mandarin":"我是老人","henan":"我是老人","cantonese":"我係長者","teochew":"我是老大人"},"roleSelfSub":{"mandarin":"孩子的新鲜事，我也想多懂一点。","henan":"孩子的新鲜事，俺也想多懂点儿。","cantonese":"孩子嘅新鮮事，我都想了解多啲。","teochew":"孥仔个新事，我也想知多一屑。"},"roleHelper":{"mandarin":"我是子女","henan":"我是子女","cantonese":"我係子女","teochew":"我是后生"},"roleHelperSub":{"mandarin":"把我想说的话，变成他们熟悉的样子。","henan":"把俺想说的话，变成他们熟悉的样子。","cantonese":"將我想講嘅話，變成佢哋熟悉嘅樣子。","teochew":"将我想呾个话，变做阿爸阿妈睇会明个样。"},"stepTwo":{"mandarin":"再了解一点","henan":"再了解点儿","cantonese":"再了解多啲","teochew":"再知多一屑"},"experienceQuestion":{"mandarin":"以前用过家乡话吗？","henan":"以前用过家乡话没？","cantonese":"之前用過家乡话未？","teochew":"以前用过家乡话无？"},"first":{"mandarin":"第一次用","henan":"头一回用","cantonese":"第一次用","teochew":"头一回用"},"firstSub":{"mandarin":"慢慢熟悉，先试一小步。","henan":"慢慢熟悉，先试一小步。","cantonese":"慢慢熟習，先試一小步。","teochew":"慢慢行，先试一屑仔。"},"used":{"mandarin":"我已经用过","henan":"俺已经用过","cantonese":"我已經用過","teochew":"我用过了"},"usedSub":{"mandarin":"回到熟悉的地方，继续看、继续听。","henan":"回到熟悉的地方，接着看、接着听。","cantonese":"返去熟悉嘅地方，繼續睇、繼續聽。","teochew":"转去熟个所在，继续睇、继续听。"},"back":{"mandarin":"返回","henan":"往回走","cantonese":"返回","teochew":"转去"},"home":{"mandarin":"首页","henan":"首页","cantonese":"首頁","teochew":"头页"},"history":{"mandarin":"以前看过的","henan":"以前看过的","cantonese":"之前睇過嘅","teochew":"以前睇过个"},"helperHistory":{"mandarin":"我的作品","henan":"俺的作品","cantonese":"我嘅作品","teochew":"我个作品"},"settings":{"mandarin":"字和声音","henan":"字和声音","cantonese":"字同聲音","teochew":"字共声音"},"help":{"mandarin":"怎么用","henan":"咋用","cantonese":"點樣用","teochew":"怎呢用"},"readTitle":{"mandarin":"读标题","henan":"念念标题","cantonese":"讀標題","teochew":"念标题"},"readParagraph":{"mandarin":"读这一段","henan":"念念这一段","cantonese":"讀呢一段","teochew":"念只一段"},"read":{"mandarin":"读给我听","henan":"念给俺听","cantonese":"讀畀我聽","teochew":"念分我听"},"play":{"mandarin":"继续读","henan":"接着念","cantonese":"繼續讀","teochew":"继续念"},"pause":{"mandarin":"先停一下","henan":"先停一下","cantonese":"停一停先","teochew":"歇一下"},"again":{"mandarin":"再读一遍","henan":"再念一遍","cantonese":"再讀一次","teochew":"再念一回"},"normal":{"mandarin":"照常读","henan":"照常念","cantonese":"照常讀","teochew":"照常念"},"slow":{"mandarin":"读慢一点","henan":"念慢点儿","cantonese":"讀慢啲","teochew":"念慢一屑"},"slower":{"mandarin":"再读慢一点","henan":"再念慢点儿","cantonese":"再讀慢啲","teochew":"再念慢一屑"},"preparing":{"mandarin":"正在准备声音…","henan":"正准备声音哩…","cantonese":"準備緊聲音…","teochew":"声音备紧…"},"ready":{"mandarin":"声音准备好了","henan":"声音备好了","cantonese":"聲音準備好喇","teochew":"声音备好了"},"playing":{"mandarin":"正在读给您听","henan":"正念给您听哩","cantonese":"讀緊畀你聽","teochew":"念分汝听"},"ended":{"mandarin":"读完了，还能再听","henan":"念完了，还能再听","cantonese":"讀完喇，仲可以再聽","teochew":"念了了，还会使再听"},"titleSpeak":{"mandarin":"这页说什么","henan":"这页说啥","cantonese":"呢頁講乜嘢","teochew":"只页呾乜个"},"voiceInfo":{"mandarin":"选你听得最顺的那种话，译文和朗读都用它。","henan":"挑您听着最得劲的那种话，翻出来、念出来都按这个。","cantonese":"揀你聽得最順嘅話，譯文同朗讀都用佢。","teochew":"择你听了最顺个话，译文佮朗读都用伊。"},"font":{"mandarin":"字的大小","henan":"字有多大","cantonese":"字嘅大小","teochew":"字个大细"},"font1":{"mandarin":"大字","henan":"大字","cantonese":"大字","teochew":"大字"},"font2":{"mandarin":"更大","henan":"更大","cantonese":"更大","teochew":"再大"},"font3":{"mandarin":"特大","henan":"特大","cantonese":"特大","teochew":"特大"},"font4":{"mandarin":"最大","henan":"最大","cantonese":"最大","teochew":"最大"},"fontPreview":{"mandarin":"孩子的新鲜事，我也看得清。","henan":"孩子的新鲜事，俺也看得清。","cantonese":"孩子嘅新鮮事，我都睇得清。","teochew":"孥仔个新事，我也睇会清。"},"language":{"mandarin":"用熟悉的话","henan":"用熟悉的话","cantonese":"用熟悉嘅話","teochew":"用熟个话"},"mandarin":{"mandarin":"普通话","henan":"普通话","cantonese":"普通話","teochew":"普通话"},"henan":{"mandarin":"河南话","henan":"河南话","cantonese":"河南話","teochew":"河南话"},"elderGreeting":{"mandarin":"家人的话，慢慢就懂了。","henan":"家人的话，慢慢就懂了。","cantonese":"家人嘅話，慢慢就明喇。","teochew":"厝内人个话，慢慢就会明。"},"elderTitle":{"mandarin":"今天想看懂哪段话？","henan":"今儿想看懂哪段话？","cantonese":"今日想睇明邊段話？","teochew":"今日想睇明底段话？"},"elderIntro":{"mandarin":"选张截图，我来给您讲明白。","henan":"选张截图，俺来给您讲明白。","cantonese":"揀張截圖，我幫你講清楚。","teochew":"拣一张图，我分汝呾清楚。"},"selectPicture":{"mandarin":"选张图，帮我读懂","henan":"选张图，帮俺讲讲","cantonese":"揀張圖，幫我睇明","teochew":"拣张图，分我睇明"},"pictures":{"mandarin":"微信 · 短信 · 朋友圈","henan":"微信 · 短信 · 朋友圈","cantonese":"微信 · 短訊 · 朋友圈","teochew":"微信 · 短信 · 朋友圈"},"selectPictureSub":{"mandarin":"字放大，再慢慢听","henan":"字放大，再慢慢听","cantonese":"放大啲字，再慢慢聽","teochew":"字放大一屑，再慢慢听"},"oldSub":{"mandarin":"看过的话，都留着","henan":"看过的话，都留着","cantonese":"睇過嘅話，都留低","teochew":"睇过个话，都留落来"},"private":{"mandarin":"记录留在这里，不会自动发给家人。","henan":"记录留在这儿，不会自动发给家人。","cantonese":"記錄留喺呢度，唔會自動發畀家人。","teochew":"记录留在只块，无会家己发分厝内人。"},"helperGreeting":{"mandarin":"把关心，放进看得懂的话里。","henan":"把关心，放进看得懂的话里。","cantonese":"將關心，放入睇得明嘅話裡。","teochew":"将关心，放入睇会明个话内。"},"helperTitle":{"mandarin":"给长辈做一份好懂的解释","henan":"给长辈做一份好懂的解释","cantonese":"幫長輩整理容易明白嘅解釋","teochew":"帮老大人整容易明个解说"},"helperIntro":{"mandarin":"从已有消息开始，核对后做成大字语音视频。","henan":"从原来的消息开始，核对后做成大字语音视频。","cantonese":"由已有訊息開始，核對之後保存大字解釋。","teochew":"对已经有个消息起手，对好了存大字解说。"},"create":{"mandarin":"开始制作","henan":"开始做","cantonese":"開始製作","teochew":"起手做"},"helperStep1":{"mandarin":"选原消息","henan":"选原消息","cantonese":"揀原訊息","teochew":"拣原消息"},"helperStep2":{"mandarin":"核对解释","henan":"核对解释","cantonese":"核對解釋","teochew":"对解说"},"helperStep3":{"mandarin":"保存视频","henan":"存下视频","cantonese":"儲存影片","teochew":"存影片"},"demoVideo":{"mandarin":"先看看做好的视频","henan":"先瞧瞧做好的视频","cantonese":"示例影片","teochew":"示例影片"},"demoVideoSub":{"mandarin":"一盒饺子，把想念讲明白","henan":"一盒饺子，把想念讲明白","cantonese":"一盒餃子，講清楚一份掛念","teochew":"一盒饺，呾清一份挂心"},"demoVideoCaption":{"mandarin":"虚构朋友圈案例 · 小艺旁白 · 大字解说","henan":"虚构朋友圈案例 · 小艺旁白 · 大字讲解","cantonese":"虛構朋友圈案例 · 大字講解","teochew":"虚构朋友圈例 · 大字解说"},"watch":{"mandarin":"播放示例","henan":"放给俺看看","cantonese":"播放示例","teochew":"放示例"},"saveVideo":{"mandarin":"保存视频","henan":"存下视频","cantonese":"儲存影片","teochew":"存影片"},"videoTitle":{"mandarin":"一盒饺子，孩子想家了","henan":"一盒饺子，孩子想家了","cantonese":"一盒餃子，孩子掛住屋企","teochew":"一盒饺，孥仔想厝了"},"all":{"mandarin":"全部","henan":"全都看","cantonese":"全部","teochew":"全部"},"wechat":{"mandarin":"微信","henan":"微信","cantonese":"微信","teochew":"微信"},"sms":{"mandarin":"短信","henan":"短信","cantonese":"短訊","teochew":"短信"},"moments":{"mandarin":"朋友圈","henan":"朋友圈","cantonese":"朋友圈","teochew":"朋友圈"},"auto":{"mandarin":"自动判断","henan":"自动看看","cantonese":"自動判斷","teochew":"家己判断"},"unknown":{"mandarin":"截图","henan":"截图","cantonese":"截圖","teochew":"图"},"recordsNote":{"mandarin":"仅存在此设备的浏览器里。共用浏览器的人也能查看。","henan":"只存到这台设备的浏览器里。共用浏览器的人也能瞧见。","cantonese":"只會存在呢部裝置嘅瀏覽器。同用一個瀏覽器嘅人都睇到。","teochew":"记录只存在只台机个浏览器，共用一个浏览器个人都睇着。"},"search":{"mandarin":"搜名字、取件码、说过的话","henan":"搜名字、取件码、说过的话","cantonese":"搵名字、拎件碼、講過嘅話","teochew":"寻名字、取件码、呾过个话"},"noRecords":{"mandarin":"还没找到记录","henan":"还没找着记录","cantonese":"仲未搵到記錄","teochew":"寻无记录"},"trySearch":{"mandarin":"换个词试试，或者选一张截图。","henan":"换个词试试，或者选张截图。","cantonese":"試下第二個詞，或者揀一張截圖。","teochew":"换别个词试一下，抑是拣一张图。"},"remove":{"mandarin":"移除","henan":"挪走","cantonese":"移除","teochew":"挪走"},"removed":{"mandarin":"已移除，可以撤销。","henan":"挪走了，还能找回来。","cantonese":"已經移除，可以復原。","teochew":"挪走了，会使还原。"},"undo":{"mandarin":"撤销移除","henan":"把它找回来","cantonese":"復原記錄","teochew":"还原记录"},"restored":{"mandarin":"记录已恢复。","henan":"记录找回来了。","cantonese":"記錄已經復原。","teochew":"记录还原了。"},"saved":{"mandarin":"已存到记录里，以后还能找到。","henan":"存到记录里了，以后还能找着。","cantonese":"已經存入記錄，以後仲搵得返。","teochew":"存入记录了，以后还寻得着。"},"uploadTitle":{"mandarin":"这张图，帮我读懂","henan":"这张图，帮俺讲讲","cantonese":"呢張圖，幫我睇明","teochew":"只张图，分我睇明"},"helperUploadTitle":{"mandarin":"选一张要讲明白的截图","henan":"选张要讲明白的截图","cantonese":"揀一張想講清楚嘅截圖","teochew":"拣一张着呾清楚个图"},"uploadIntro":{"mandarin":"一次选一到三张。选错了，重新选就好。","henan":"一回选一到三张。选错了，重选就中。","cantonese":"一次揀一至三張。揀錯咗，再揀就得。","teochew":"一回拣一到三张。拣错了，重新拣就好。"},"chooseAlbum":{"mandarin":"从相册选截图","henan":"从相册选截图","cantonese":"喺相簿揀截圖","teochew":"对相册拣图"},"rechoose":{"mandarin":"重新选择截图","henan":"重新选张截图","cantonese":"重新揀截圖","teochew":"重新拣图"},"imageKinds":{"mandarin":"聊天、短信、朋友圈都可以","henan":"聊天、短信、朋友圈都中","cantonese":"聊天、短訊、朋友圈都得","teochew":"聊天、短信、朋友圈都会使"},"sourceQuestion":{"mandarin":"这是什么截图？","henan":"这是啥截图？","cantonese":"呢張係咩截圖？","teochew":"只是乜个图？"},"analyze":{"mandarin":"帮我讲明白","henan":"帮俺讲明白","cantonese":"幫我講清楚","teochew":"分我呾清楚"},"analyzing":{"mandarin":"正在看图，稍等一下…","henan":"正看图哩，稍等一下…","cantonese":"睇緊張圖，等一等…","teochew":"睇图紧，等一下…"},"uploadPrivacy":{"mandarin":"点击后，截图会交给 AI 解读。看不清的地方会说明，不猜语音条里的内容。","henan":"点过以后，截图会交给 AI 讲解。看不清的地方会说出来，不猜语音条里说了啥。","cantonese":"撳咗之後，截圖會交畀 AI 解讀。睇唔清嘅地方會講明，唔會估語音訊息嘅內容。","teochew":"点了以后，图会交分 AI 解说。睇无清个所在会呾明，无会估语音条内呾乜个。"},"tryDemo":{"mandarin":"先试试演示案例","henan":"先试试演示例子","cantonese":"先試下演示案例","teochew":"先试演示例"},"readPage":{"mandarin":"慢慢看，就明白了","henan":"慢慢看，就明白了","cantonese":"慢慢睇，就會明","teochew":"慢慢睇，就会明"},"thisSays":{"mandarin":"这段话，说的是","henan":"这段话，说的是","cantonese":"呢段話講嘅係","teochew":"只段话，呾个是"},"terms":{"mandarin":"这些词，原来是这个意思","henan":"这些词儿，原来是这意思","cantonese":"呢啲詞，原來係咁解","teochew":"只几个词，原来是只个意思"},"uncertain":{"mandarin":"还有这些没说清","henan":"还有这些没说清","cantonese":"仲有呢啲未講清楚","teochew":"还有只几项无呾清"},"original":{"mandarin":"看看原来的话","henan":"瞧瞧原来的话","cantonese":"睇返原本嘅話","teochew":"睇原本个话"},"originalNote":{"mandarin":"原话保留原样，方便对照。","henan":"原话原样留着，方便对照。","cantonese":"原話保留原樣，方便對照。","teochew":"原话照原样留，好对照。"},"sample":{"mandarin":"虚构演示案例","henan":"虚构演示例子","cantonese":"虛構演示案例","teochew":"虚构演示例"},"prepared":{"mandarin":"解释已提前准备","henan":"解释先备好了","cantonese":"解釋已經準備好","teochew":"解说早早备好"},"ai":{"mandarin":"AI 辅助解读","henan":"AI 帮着讲解","cantonese":"AI 輔助解讀","teochew":"AI 帮手解说"},"editOriginal":{"mandarin":"识别有误？核对原话","henan":"看错字了？核对原话","cantonese":"認錯字？核對原話","teochew":"识错字？对原话"},"checkOriginal":{"mandarin":"把原话核对一下","henan":"把原话核对一下","cantonese":"核對一下原話","teochew":"将原话对一下"},"speaker":{"mandarin":"谁说的","henan":"谁说的","cantonese":"邊個講嘅","teochew":"乜人呾个"},"sourceText":{"mandarin":"原话","henan":"原话","cantonese":"原話","teochew":"原话"},"reinterpret":{"mandarin":"按这些原话重新解释","henan":"照这些原话再讲讲","cantonese":"按原話再解釋","teochew":"照只几句原话再解说"},"cancel":{"mandarin":"取消","henan":"算了","cantonese":"取消","teochew":"免了"},"saveRecord":{"mandarin":"保存到我的记录","henan":"存到俺的记录","cantonese":"存入我嘅記錄","teochew":"存入我个记录"},"export":{"mandarin":"大字长图与有声视频","henan":"大字长图和有声视频","cantonese":"大字長圖同有聲影片","teochew":"大字长图共有声影片"},"exportIntro":{"mandarin":"一页一件事。保存后，从微信发给长辈。","henan":"一页一件事。存好以后，从微信发给长辈。","cantonese":"一頁講一件事。存好之後，用微信發畀長輩。","teochew":"一页一项事。存好了，对微信发分老大人。"},"exportText":{"mandarin":"给长辈看的解释","henan":"给长辈看的解释","cantonese":"畀長輩睇嘅解釋","teochew":"分老大人睇个解说"},"exportHint":{"mandarin":"保留人物、时间、金额和“不做什么”，不确定的内容也要说清。","henan":"人名、时间、金额和“不干啥”都得留着，没弄清的也得说清。","cantonese":"保留人物、時間、金額同「唔做乜嘢」，未確定嘅事都要講清楚。","teochew":"人、时间、钱数共「毋做乜个」都着留落来，无确定个也着呾清。"},"check":{"mandarin":"我已核对人物、时间、金额和“要／不要”。","henan":"俺核对过人名、时间、金额，还有“要／不要”了。","cantonese":"我核對咗人物、時間、金額同「要／唔要」。","teochew":"人、时间、钱数共「着／毋着」我对过了。"},"makeVideo":{"mandarin":"生成大字解说视频","henan":"做成大字讲解视频","cantonese":"製作大字講解影片","teochew":"整大字解说影片"},"making":{"mandarin":"正在逐页配音、制作视频…","henan":"正一页一页配音、做视频哩…","cantonese":"逐頁配音同製作影片中…","teochew":"一页一页配音、整影片紧…"},"videoDone":{"mandarin":"视频做好了","henan":"视频做好了","cantonese":"影片做好喇","teochew":"影片整好了"},"saveImage":{"mandarin":"保存当前大字图片","henan":"存下这页大字图片","cantonese":"儲存呢頁大字圖片","teochew":"存只页大字图"},"videoSend":{"mandarin":"保存后，在微信里发给长辈。","henan":"存好以后，在微信里发给长辈。","cantonese":"存好之後，用微信發畀長輩。","teochew":"存好了，在微信内发分老大人。"},"prev":{"mandarin":"上一页","henan":"上一页","cantonese":"上一頁","teochew":"上一页"},"next":{"mandarin":"下一页","henan":"下一页","cantonese":"下一頁","teochew":"下一页"},"page":{"mandarin":"页","henan":"页","cantonese":"頁","teochew":"页"},"tutorialPending":{"mandarin":"Demo：已记住首次使用，详细操作引导稍后补齐。","henan":"Demo：记住您是头一回用了，详细操作指引稍后补齐。","cantonese":"已記住第一次使用。","teochew":"头一回用，已经记落来。"},"demoTools":{"mandarin":"演示工具","henan":"演示工具","cantonese":"演示工具","teochew":"演示家伙"},"changeRole":{"mandarin":"Demo · 重选身份","henan":"Demo · 重选身份","cantonese":"Demo · 重新揀身份","teochew":"Demo · 重拣身份"},"reopenLogin":{"mandarin":"重看开屏","henan":"重看开屏","cantonese":"重睇開場","teochew":"重睇开场"},"accountShort":{"mandarin":"演示账号","henan":"演示账号","cantonese":"演示帳號","teochew":"演示账号"},"elderMode":{"mandarin":"老人版","henan":"老人版","cantonese":"長者版","teochew":"老大人版"},"helperMode":{"mandarin":"子女版","henan":"子女版","cantonese":"子女版","teochew":"后生版"},"done":{"mandarin":"设置好了","henan":"设好了","cantonese":"設定好喇","teochew":"设好了"},"helpDeferred":{"mandarin":"详细教程将在产品定稿后补齐，会在实际操作位置带着您一步一步完成。","henan":"详细教程等产品定好后补齐，会在实际操作的地方，带您一步一步来。","cantonese":"使用指引會一步一步帶你完成。","teochew":"使用指引会一步一步带汝做了。"},"homeBack":{"mandarin":"回到首页","henan":"回到首页","cantonese":"返首頁","teochew":"转去头页"},"keepOld":{"mandarin":"保留的旧版","henan":"保留的旧版","cantonese":"保留嘅舊版","teochew":"留落个旧版"},"errorPrefix":{"mandarin":"这次没有完成，请再试一次。","henan":"这回没弄成，请再试一回。","cantonese":"今次未完成，請再試一次。","teochew":"只回无做成，着再试一回。"},"translating":{"mandarin":"正在换成您熟悉的话…","henan":"正换成您熟悉的话哩…","cantonese":"換緊你熟悉嘅話…","teochew":"换做汝熟个话紧…"},"voiceUnavailable":{"mandarin":"河南话声音暂未接通，不会改用普通话代替。","henan":"河南话声音还没接通，不会拿普通话来顶替。","cantonese":"聲音暫時用唔到，請稍後再試。","teochew":"声音暂时用无着，等一下再试。"},"voiceHenan":{"mandarin":"河南话旁白","henan":"河南话旁白","cantonese":"河南話旁白","teochew":"河南话旁白"},"voiceMandarin":{"mandarin":"小艺 · 温柔旁白","henan":"小艺 · 温柔旁白","cantonese":"小藝 · 溫柔旁白","teochew":"小艺 · 温柔旁白"},"speechNotice":{"mandarin":"点击朗读后，文字会交给在线语音服务。","henan":"点朗读后，文字会交给在线语音服务。","cantonese":"撳朗讀之後，文字會交畀在線語音服務。","teochew":"点念了以后，字会交分在线语音服务。"},"videoOrdinary":{"mandarin":"已备好普通话示例","henan":"普通话例子已经备好了","cantonese":"已準備普通話示例","teochew":"普通话示例备好了"},"noAutomaticLogin":{"mandarin":"无需输入密码","henan":"不用填密码","cantonese":"唔使輸入密碼","teochew":"免输密码"},"titleHint":{"mandarin":"点小喇叭，也能听标题。","henan":"点小喇叭，也能听标题。","cantonese":"撳小喇叭，都可以聽標題。","teochew":"点小喇叭，标题也听会着。"},"heroLine":{"mandarin":"把家乡话，说成听得懂的话。","henan":"把家乡话，说成能听懂的话。","cantonese":"將鄉下話，講成聽得明嘅話。","teochew":"将家己个话，呾成听有个话。"},"homeTitle":{"mandarin":"家乡话，翻成普通话","henan":"家乡话，翻成普通话","cantonese":"鄉下話，翻成普通話","teochew":"家己话，翻做普通话"},"startTranslate":{"mandarin":"开始翻译","henan":"开始翻","cantonese":"開始翻譯","teochew":"开始翻"},"backHome":{"mandarin":"回到首页","henan":"回首页","cantonese":"返首頁","teochew":"倒去首页"},"homeAct1":{"mandarin":"我要把家乡话转成普通话","henan":"俺要把家乡话转成普通话","cantonese":"我想將鄉下話轉成普通話","teochew":"我欲将家己话转做普通话"},"homeAct1Sub":{"mandarin":"打字，或者点一下麦克风说出来","henan":"打字，要不点下麦克风说出来","cantonese":"打字，或者撳一下咪講出嚟","teochew":"拍字，抑是撳一下麦克风呾出来"},"homeAct2":{"mandarin":"先看看词库里有什么","henan":"先瞅瞅词库里头有啥","cantonese":"先睇吓詞庫入面有乜","teochew":"先看看词库内底有乜"},"homeAct2Sub":{"mandarin":"三种方言的常用词，可以收藏","henan":"三种方言的常用词，能收藏","cantonese":"三種方言嘅常用詞，可以收藏","teochew":"三种方言个常用词，会使收藏"},"translateHint":{"mandarin":"打字，或者点一下麦克风开口说都行。词库里没有的词，会去查，查不到就如实告诉您。","henan":"打字，要不点下麦克风张嘴说都中。词库里没有的词，会去查，查不着就照实给您说。","cantonese":"打字，或者撳一下咪開口講都得。詞庫冇嘅詞會去查，查唔到就照實話你知。","teochew":"拍字，抑是撳一下麦克风开嘴呾都会使。词库无个词会去查，查无着就照实共你呾。"},"alsoLibrary":{"mandarin":"也可以先翻翻词库","henan":"也能先翻翻词库","cantonese":"都可以先揭吓詞庫","teochew":"也会使先翻翻词库"},"alsoLibrarySub":{"mandarin":"三种方言的常用词都在里面，不用联网。常用的可以收藏起来。","henan":"三种方言的常用词都在里头，不用联网。常用的能收藏起来。","cantonese":"三種方言嘅常用詞都喺入面，唔使上網。常用嘅可以收藏起身。","teochew":"三种方言个常用词都在内底，免上网。常用个会使收藏起来。"},"openLibrary":{"mandarin":"打开本地词库","henan":"打开本地词库","cantonese":"打開本機詞庫","teochew":"拍开本地词库"},"libEyebrow":{"mandarin":"本地词库 · 不用联网也能查","henan":"本地词库 · 不联网也能查","cantonese":"本機詞庫 · 唔上網都查得","teochew":"本地词库 · 免上网也会查"},"libTitle":{"mandarin":"词库里有什么","henan":"词库里头有啥","cantonese":"詞庫入面有乜","teochew":"词库内底有乜"},"libSearchLabel":{"mandarin":"搜词条或意思","henan":"搜词条或者意思","cantonese":"搵詞條或者意思","teochew":"揣词条抑是意思"},"libAll":{"mandarin":"全部","henan":"全部","cantonese":"全部","teochew":"全部"},"libFavNote":{"mandarin":"收藏只存在这台设备的浏览器里，换台机器或清了浏览器数据就没了。","henan":"收藏光存在这台设备的浏览器里头，换台机器或者清了浏览器数据就没了。","cantonese":"收藏淨係存喺呢部機嘅瀏覽器度，換機或者清咗瀏覽器資料就冇咗。","teochew":"收藏只存在只台设备个浏览器内，换台机抑是清了浏览器资料就无了。"},"rateTitle":{"mandarin":"朗读快慢","henan":"念得快慢","cantonese":"朗讀快慢","teochew":"读个快慢"},"rateNote":{"mandarin":"选好以后，念出来的快慢就按这个来。","henan":"选好咧，念出来的快慢就按这个来。","cantonese":"揀好之後，讀出嚟嘅快慢就跟呢個。","teochew":"择好了后，读出来个快慢就照只个。"},"trResult":{"mandarin":"翻译结果","henan":"翻出来的意思","cantonese":"翻譯結果","teochew":"翻出来个意思"},"trLooking":{"mandarin":"正在查","henan":"正查着哩","cantonese":"查緊","teochew":"当块查"},"trLookingNote":{"mandarin":"本地词库里没有这个词，正在上网找资料…","henan":"本地词库里头没这个词，正上网找资料哩…","cantonese":"本機詞庫冇呢個詞，上緊網搵資料…","teochew":"本地词库内无只个词，当块上网揣资料…"},"trOnlineNote":{"mandarin":"这些解释是从网上的资料里找出来的，各地用法不一样。拿不准时，问问说话的人最稳妥。","henan":"这些解释是从网上资料里头找出来的，各地用法不一样。拿不准咧，问问说话的人最保险。","cantonese":"呢啲解釋係喺網上資料搵返嚟嘅，各地用法唔同。拿唔準就問吓講嘢嗰個人最穩陣。","teochew":"只撮解释是对网顶资料内揣出来个，各所在用法无仝。掠无准个时，问问呾话个人上稳。"},"trNotFound":{"mandarin":"没查到","henan":"没查着","cantonese":"查唔到","teochew":"查无着"},"trCantLookup":{"mandarin":"暂时查不了","henan":"暂时查不成","cantonese":"暫時查唔到","teochew":"暂时查𣍐成"},"trNoBackend":{"mandarin":"查不了","henan":"查不成","cantonese":"查唔到","teochew":"查𣍐成"},"trNoBackendNote":{"mandarin":"后端没有启动，本地词库里也没这个词，暂时给不出解释。","henan":"后端没启动，本地词库里头也没这个词，暂时给不出解释。","cantonese":"後端未啟動，本機詞庫都冇呢個詞，暫時畀唔到解釋。","teochew":"后端无启动，本地词库内也无只个词，暂时乞𣍐出解释。"},"trHonest":{"mandarin":"这句没有把握，宁可不翻，也不编一个像样的意思。","henan":"这句没把握，宁肯不翻，也不胡编一个像样的意思。","cantonese":"呢句冇把握，寧願唔翻，都唔會作個似模似樣嘅意思出嚟。","teochew":"只句无把握，宁可莫翻，也莫编一个成样个意思。"},"trWordByWord":{"mandarin":"这是逐词替换，不是地道的整句说法。语序和语气还得靠本地人把关。","henan":"这是一个词一个词换的，不是地道的整句说法。语序跟语气还得靠本地人把关。","cantonese":"呢個係逐個詞換，唔係地道嘅成句講法。語序同語氣仲要靠本地人把關。","teochew":"只个是一个词一个词换，呣是地道个归句呾法。语序佮语气亦着靠本地人把关。"},"trDetectUnsure":{"mandarin":"不过几种方言的得分很接近，判断不一定准，可以自己点上面的方言试试。","henan":"不过几种方言的得分挨得近，判断不一定准，能自个儿点上头的方言试试。","cantonese":"不過幾種方言嘅分數好接近，判斷未必準，可以自己撳上面嘅方言試吓。","teochew":"不过几种方言个分数真倚，判断无一定准，会使家己撳顶头个方言试看。"},"trPartial":{"mandarin":"只认出部分词，整句意思可能不准，最好再问问说话的人。","henan":"光认出一部分词，整句意思可能不准，最好再问问说话的人。","cantonese":"淨係認得部分詞，成句意思可能唔準，最好再問吓講嘢嗰個人。","teochew":"只认出一部分词，归句意思可能无准，上好复问问呾话个人。"},"jyutpingLabel":{"mandarin":"粤拼 ","henan":"粤拼 ","cantonese":"粵拼 ","teochew":"粤拼 "},"srcLabel":{"mandarin":"来源：","henan":"来源：","cantonese":"來源：","teochew":"来源："},"localLib":{"mandarin":"本地库","henan":"本地库","cantonese":"本機庫","teochew":"本地库"},"srcNoteToMandarin":{"mandarin":"「」里是普通话意思，没标的部分本地库没有收录。","henan":"「」里头是普通话意思，没标的那部分本地库没收。","cantonese":"「」入面係普通話意思，冇標嗰啲本機庫未收。","teochew":"「」内底是普通话意思，无标个部分本地库无收。"},"libCount1":{"mandarin":"一共 ","henan":"统共 ","cantonese":"總共 ","teochew":"拢总 "},"libCount2":{"mandarin":" 个词","henan":" 个词","cantonese":" 個詞","teochew":" 个词"},"libFav1":{"mandarin":"，收藏了 ","henan":"，收藏了 ","cantonese":"，收藏咗 ","teochew":"，收藏了 "},"libFav2":{"mandarin":" 个","henan":" 个","cantonese":" 個","teochew":" 个"},"libCountTail":{"mandarin":"。点星星收藏，常用的就排在前面。","henan":"。点星星收藏，常用的就排前头。","cantonese":"。撳星星收藏，常用嘅就排喺前面。","teochew":"。撳星收藏，常用个就排在头前。"},"libMore1":{"mandarin":"还有 ","henan":"还有 ","cantonese":"仲有 ","teochew":"还有 "},"libMore2":{"mandarin":" 个没显示，搜一下更快找到。","henan":" 个没显示，搜一下儿更快找着。","cantonese":" 個未顯示，搵一搵快啲揾到。","teochew":" 个无显示，揣一下较紧揣着。"},"dirToMandarin":{"mandarin":"方言 → 普通话","henan":"方言 → 普通话","cantonese":"方言 → 普通話","teochew":"方言 → 普通话"},"dirToDialect":{"mandarin":"普通话 → 方言","henan":"普通话 → 方言","cantonese":"普通話 → 方言","teochew":"普通话 → 方言"},"autoDetect":{"mandarin":"自动识别","henan":"自动认","cantonese":"自動識別","teochew":"家己认"},"autoDetectHint":{"mandarin":"不确定是哪种方言也没关系，直接写，我来认。","henan":"拿不准是哪种方言也不要紧，只管写，俺来认。","cantonese":"唔肯定係邊種方言都冇所謂，照寫，我嚟認。","teochew":"无确定是底种方言也无要紧，直接写，我来认。"},"clearInput":{"mandarin":"清空","henan":"清空","cantonese":"清空","teochew":"清空"},"asrNote":{"mandarin":"语音识别由浏览器提供，需要麦克风授权和联网。","henan":"语音识别是浏览器给的，得开麦克风权限，还得联网。","cantonese":"語音識別由瀏覽器提供，要畀咪權限同埋上網。","teochew":"语音识别是浏览器提供个，着开麦克风权限佮上网。"},"asrUnsupported":{"mandarin":"这个浏览器不支持语音输入，可以直接打字。","henan":"这个浏览器不支持说话输入，直接打字就中。","cantonese":"呢個瀏覽器唔支援語音輸入，可以直接打字。","teochew":"只个浏览器无支持语音输入，会使直接拍字。"},"asrFail":{"mandarin":"这次没听清。点一下按钮，等它显示「正在听」再说话。","henan":"这回没听清。点下按钮，等它显示「正听着哩」再说。","cantonese":"今次聽唔清。撳一下掣，等佢顯示「聽緊」先至講。","teochew":"只摆听无清。撳一下钮，等伊显示「当块听」正呾话。"},"emptyInput":{"mandarin":"还没有输入内容。写一句话，或者点一下麦克风开口说。","henan":"还没输内容哩。写句话，要不点下麦克风张嘴说。","cantonese":"重未輸入內容。寫句嘢，或者撳一下咪開口講。","teochew":"猶未输入内容。写一句话，抑是撳一下麦克风开嘴呾。"},"ttsUnsupported":{"mandarin":"这个浏览器不能朗读，文字还是能看的。","henan":"这个浏览器念不成，字还是能看的。","cantonese":"呢個瀏覽器讀唔到，字一樣睇得。","teochew":"只个浏览器读𣍐出，字猶原看会着。"},"noCantoneseVoice":{"mandarin":"　这台机器没有粤语嗓音，先用普通话读。","henan":"　这台机器没粤语嗓子，先拿普通话念。","cantonese":"　呢部機冇粵語聲，暫時用普通話讀。","teochew":"　只台机无粤语声，先用普通话读。"},"mandarinArrow":{"mandarin":"普通话 → ","henan":"普通话 → ","cantonese":"普通話 → ","teochew":"普通话 → "},"arrowMandarin":{"mandarin":" → 普通话","henan":" → 普通话","cantonese":" → 普通話","teochew":" → 普通话"},"srcNoteToDialect1":{"mandarin":"「」里是","henan":"「」里头是","cantonese":"「」入面係","teochew":"「」内底是"},"srcNoteToDialect2":{"mandarin":"的说法，没标的部分本地库没有收录。","henan":"的说法，没标的那部分本地库没收。","cantonese":"嘅講法，冇標嗰啲本機庫未收。","teochew":"个呾法，无标个部分本地库无收。"},"noDialectWord1":{"mandarin":"这句话里没有本地库收录的词，暂时换不出","henan":"这句话里头没本地库收的词，暂时换不出","cantonese":"呢句嘢冇本機庫收嘅詞，暫時換唔出","teochew":"只句话内无本地库收个词，暂时换𣍐出"},"noDialectWord2":{"mandarin":"的说法。","henan":"的说法。","cantonese":"嘅講法。","teochew":"个呾法。"},"detected1":{"mandarin":"认出来了：这句像","henan":"认出来咧：这句像","cantonese":"認到喇：呢句似","teochew":"认出来了：只句成"},"detected2":{"mandarin":"，认出 ","henan":"，认出 ","cantonese":"，認到 ","teochew":"，认出 "},"detected3":{"mandarin":" 个词。","henan":" 个词。","cantonese":" 個詞。","teochew":" 个词。"},"detectNone1":{"mandarin":"三种方言里都没认出词来，没法判断是哪一种。下面按","henan":"三种方言里头都没认出词，没法儿断是哪种。底下按","cantonese":"三種方言都認唔到詞，冇辦法判斷係邊種。下面按","teochew":"三种方言内拢无认出词，无法度判断是底种。下底照"},"detectNone2":{"mandarin":"试着查。","henan":"试着查。","cantonese":"試吓查。","teochew":"试看查。"},"better1":{"mandarin":"这句话看着更像","henan":"这句话瞅着更像","cantonese":"呢句嘢睇落更似","teochew":"只句话看着较成"},"better2":{"mandarin":"，在那边能认出 ","henan":"，在那头能认出 ","cantonese":"，喺嗰邊認得到 ","teochew":"，在许爿会认出 "},"better3":{"mandarin":" 个词。","henan":" 个词。","cantonese":" 個詞。","teochew":" 个词。"},"switchTo1":{"mandarin":"改用","henan":"改用","cantonese":"改用","teochew":"改用"},"switchTo2":{"mandarin":"再翻一次","henan":"再翻一回","cantonese":"再翻一次","teochew":"复翻一摆"},"senseIdx1":{"mandarin":"第 ","henan":"第 ","cantonese":"第 ","teochew":"第 "},"senseIdx2":{"mandarin":" 种意思","henan":" 种意思","cantonese":" 種意思","teochew":" 种意思"},"refsSummary1":{"mandarin":"看看是从哪儿查到的（","henan":"瞅瞅是打哪儿查着的（","cantonese":"睇吓係喺邊度查到（","teochew":"看看是对底块查着个（"},"refsSummary2":{"mandarin":" 条）","henan":" 条）","cantonese":" 條）","teochew":" 条）"},"hitWhole":{"mandarin":"本地库 · 整句命中","henan":"本地库 · 整句对上","cantonese":"本機庫 · 成句命中","teochew":"本地库 · 归句着"},"hitPart1":{"mandarin":"本地库 · 命中 ","henan":"本地库 · 对上 ","cantonese":"本機庫 · 命中 ","teochew":"本地库 · 着 "},"hitPart2":{"mandarin":" 个词条","henan":" 个词条","cantonese":" 個詞條","teochew":" 个词条"},"notInBase":{"mandarin":"基础词库里没有，下面另查","henan":"基础词库里头没有，底下另查","cantonese":"基礎詞庫冇，下面另外查","teochew":"基础词库内无，下底另外查"},"readMandarin":{"mandarin":"念这句普通话","henan":"念这句普通话","cantonese":"讀呢句普通話","teochew":"读只句普通话"},"jpSrcLabel":{"mandarin":"字音据","henan":"字音据","cantonese":"字音據","teochew":"字音据"},"explainLib":{"mandarin":"词库里的解释","henan":"词库里头的解释","cantonese":"詞庫入面嘅解釋","teochew":"词库内个解释"},"explainOnline":{"mandarin":"查到的解释","henan":"查着的解释","cantonese":"查到嘅解釋","teochew":"查着个解释"},"storedTag":{"mandarin":"已收录 · ","henan":"已收了 · ","cantonese":"已收錄 · ","teochew":"已收录 · "},"learnedFrom":{"mandarin":" 学到","henan":" 学来的","cantonese":" 學到","teochew":" 学着"},"baseLibName":{"mandarin":"本地词库","henan":"本地词库","cantonese":"本機詞庫","teochew":"本地词库"},"justFoundStored":{"mandarin":"刚查到 · 已存进词库","henan":"刚查着 · 已存进词库","cantonese":"啱查到 · 已經存入詞庫","teochew":"拄查着 · 已存入词库"},"justFound":{"mandarin":"刚查到","henan":"刚查着","cantonese":"啱查到","teochew":"拄查着"},"favShort":{"mandarin":"收藏 ","henan":"收藏 ","cantonese":"收藏 ","teochew":"收藏 "},"totalShort1":{"mandarin":"共 ","henan":"统共 ","cantonese":"總共 ","teochew":"拢总 "},"totalShort2":{"mandarin":" 词","henan":" 词","cantonese":" 詞","teochew":" 词"},"appTagline":{"mandarin":"方言转普通话","henan":"方言转普通话","cantonese":"方言轉普通話","teochew":"方言转普通话"},"trHeadToM":{"mandarin":"听不懂的话，翻成普通话","henan":"听不懂的话，翻成普通话","cantonese":"聽唔明嘅話，翻成普通話","teochew":"听无识个话，翻做普通话"},"trHeadToD":{"mandarin":"想说的话，翻成家乡话","henan":"想说的话，翻成家乡话","cantonese":"想講嘅話，翻成鄉下話","teochew":"欲呾个话，翻做家己话"},"trLeadToM":{"mandarin":"把长辈说的话打进去，或者点一下麦克风开口说。","henan":"把老人说的话打进去，要不点下麦克风张嘴说。","cantonese":"將長輩講嘅話打入去，或者撳一下咪開口講。","teochew":"将大人呾个话拍入去，抑是撳一下麦克风开嘴呾。"},"trLeadToD":{"mandarin":"用普通话写一句，看看家乡话怎么说。","henan":"拿普通话写一句，瞅瞅家乡话咋说。","cantonese":"用普通話寫一句，睇吓鄉下話點講。","teochew":"用普通话写一句，看看家己话呢呾。"},"egPrefix":{"mandarin":"例如：","henan":"比方说：","cantonese":"例如：","teochew":"譬如："},"egMandarin":{"mandarin":"例如：他昨天回家了","henan":"比方说：他昨儿个回家了","cantonese":"例如：佢尋日返屋企喇","teochew":"譬如：伊昨昏转厝了"},"trInputLabelToM":{"mandarin":"输入要翻译的方言句子","henan":"输要翻的方言句子","cantonese":"輸入要翻譯嘅方言句子","teochew":"输入欲翻个方言句"},"trInputLabelToD":{"mandarin":"输入要翻译的普通话句子","henan":"输要翻的普通话句子","cantonese":"輸入要翻譯嘅普通話句子","teochew":"输入欲翻个普通话句"},"heard":{"mandarin":"听到：","henan":"听着：","cantonese":"聽到：","teochew":"听着："},"listening":{"mandarin":"正在听，请说话…","henan":"正听着哩，您说…","cantonese":"聽緊，請講…","teochew":"当块听，请呾…"},"micDoneHint":{"mandarin":"说完请再点一下","henan":"说完了再点一下","cantonese":"講完請再撳一下","teochew":"呾了请复撳一下"},"micListening":{"mandarin":"正在听…点一下结束","henan":"正听着哩…点一下停","cantonese":"聽緊…撳一下結束","teochew":"当块听…撳一下煞"},"micSpeakDialect":{"mandarin":"开口说家乡话","henan":"张嘴说家乡话","cantonese":"開口講鄉下話","teochew":"开嘴呾家己话"},"micSpeakPrefix":{"mandarin":"开口说","henan":"张嘴说","cantonese":"開口講","teochew":"开嘴呾"},"micSpeakMandarin":{"mandarin":"开口说普通话","henan":"张嘴说普通话","cantonese":"開口講普通話","teochew":"开嘴呾普通话"},"micNoPerm":{"mandarin":"麦克风没有获得授权。请在浏览器地址栏的权限设置里允许麦克风，再试一次。","henan":"麦克风没给权限。在浏览器地址栏的权限设置里头允许麦克风，再试一回。","cantonese":"咪未獲授權。請喺瀏覽器網址欄嘅權限設定度允許用咪，再試過。","teochew":"麦克风无得授权。请在浏览器地址栏个权限设定内允准麦克风，复试一摆。"},"micNoSound":{"mandarin":"没有听到声音。请靠近麦克风，再说一次。","henan":"没听着声儿。往麦克风跟前凑凑，再说一回。","cantonese":"聽唔到聲。請行近啲個咪，再講多次。","teochew":"无听着声。请倚近麦克风，复呾一摆。"},"micNoDevice":{"mandarin":"没有找到可用的麦克风。请检查设备是否接好。","henan":"没找着能用的麦克风。瞅瞅设备接好没。","cantonese":"搵唔到可以用嘅咪。請檢查device接好咗未。","teochew":"揣无会用个麦克风。请检查设备接好未。"},"micNoNet":{"mandarin":"语音识别需要联网，这次连接失败了。可以先打字。","henan":"说话识别得联网，这回没连上。先打字也中。","cantonese":"語音識別要上網，今次連唔到。可以先打字。","teochew":"语音识别着上网，只摆连无着。会使先拍字。"},"micFail1":{"mandarin":"语音识别没有成功（","henan":"说话识别没成（","cantonese":"語音識別唔成功（","teochew":"语音识别无成（"},"micFail2":{"mandarin":"）。可以先打字。","henan":"）。先打字也中。","cantonese":"）。可以先打字。","teochew":"）。会使先拍字。"},"micStartFail1":{"mandarin":"启动语音输入失败（","henan":"开说话输入没开成（","cantonese":"啟動語音輸入失敗（","teochew":"启动语音输入无成（"},"micStartFail2":{"mandarin":"）。","henan":"）。","cantonese":"）。","teochew":"）。"},"closeNotice":{"mandarin":"关掉提示","henan":"关了提示","cantonese":"閂咗提示","teochew":"关掉提示"},"trBtnToM":{"mandarin":"翻译成普通话","henan":"翻成普通话","cantonese":"翻成普通話","teochew":"翻做普通话"},"trBtnToD":{"mandarin":"翻译成","henan":"翻成","cantonese":"翻成","teochew":"翻做"},"hitOut1":{"mandarin":"本地库 · 换出 ","henan":"本地库 · 换出 ","cantonese":"本機庫 · 換出 ","teochew":"本地库 · 换出 "},"hitOut2":{"mandarin":" 个词","henan":" 个词","cantonese":" 個詞","teochew":" 个词"},"noDialectSay":{"mandarin":"本地库里没有对应的说法","henan":"本地库里头没对应的说法","cantonese":"本機庫冇對應嘅講法","teochew":"本地库内无对应个呾法"},"sayIn1":{"mandarin":"在","henan":"在","cantonese":"喺","teochew":"在"},"sayIn2":{"mandarin":"里说「","henan":"里头说「","cantonese":"度講「","teochew":"内呾「"},"sayIn3":{"mandarin":"」","henan":"」","cantonese":"」","teochew":"」"},"jpSrcSep":{"mandarin":" · 字音据","henan":" · 字音据","cantonese":" · 字音據","teochew":" · 字音据"},"onlineNoTrust":{"mandarin":"网上也没找到能采信的解释。别猜，直接问问说这句话的人。","henan":"网上也没找着能信的解释。别瞎猜，直接问问说这话的人。","cantonese":"網上都搵唔到可信嘅解釋。唔好估，直接問吓講呢句嘢嗰個人。","teochew":"网顶也揣无会信个解释。莫猜，直接问呾只句话个人。"},"quotaOut":{"mandarin":"今天的检索用量已经用完了。","henan":"今儿个的检索用量使完了。","cantonese":"今日嘅檢索用量用晒喇。","teochew":"今旦个检索用量用了了。"},"rateLimited":{"mandarin":"查得太频繁，接口暂时限流了，过一会儿再试。","henan":"查得太勤，接口暂时限流了，过会儿再试。","cantonese":"查得太密，介面暫時限流咗，陣間再試。","teochew":"查了傷频，接口暂时限流了，等下复试。"},"noOnlineCfg":{"mandarin":"这台机器没有配置联网查词。","henan":"这台机器没配联网查词。","cantonese":"呢部機未設定上網查詞。","teochew":"只台机无配置上网查词。"},"searchFailed":{"mandarin":"这次检索没有成功。","henan":"这回检索没成。","cantonese":"今次檢索唔成功。","teochew":"只摆检索无成。"},"norInLocal":{"mandarin":"本地词库里也没这个词，所以暂时给不出解释。","henan":"本地词库里头也没这个词，所以暂时给不出解释。","cantonese":"本機詞庫都冇呢個詞，所以暫時畀唔到解釋。","teochew":"本地库内也无只个词，所以暂时乞𣍐出解释。"},"homeLeadHelper":{"mandarin":"长辈说的家乡话，这里帮您转成普通话。","henan":"老人说的家乡话，这儿帮您转成普通话。","cantonese":"長輩講嘅鄉下話，呢度幫你轉成普通話。","teochew":"大人呾个家己话，只块帮你转做普通话。"},"homeLeadSelf":{"mandarin":"您说家乡话，这里帮您换成普通话。","henan":"您说家乡话，这儿帮您换成普通话。","cantonese":"你講鄉下話，呢度幫你換成普通話。","teochew":"你呾家己话，只块帮你换做普通话。"},"useLangPrefix":{"mandarin":"用","henan":"拿","cantonese":"用","teochew":"用"},"appTitleShort":{"mandarin":"家乡话翻译","henan":"家乡话翻译","cantonese":"鄉下話翻譯","teochew":"家己话翻译"},"favNoStore":{"mandarin":"这台机器不让保存收藏（可能开了无痕模式），这次的收藏关掉页面就没了。","henan":"这台机器不让存收藏（兴许开了无痕模式），这回的收藏关了页面就没了。","cantonese":"呢部機唔畀儲收藏（可能開咗無痕模式），今次嘅收藏閂咗頁面就冇咗。","teochew":"只台机无乞存收藏（可能开了无痕模式），只摆个收藏关掉页就无了。"},"libSearchPh":{"mandarin":"搜方言词，或搜普通话意思","henan":"搜方言词，要不搜普通话意思","cantonese":"搵方言詞，或者搵普通話意思","teochew":"揣方言词，抑是揣普通话意思"},"favOnlyCount":{"mandarin":"只看收藏 ","henan":"光看收藏 ","cantonese":"淨睇收藏 ","teochew":"只看收藏 "},"favOnly":{"mandarin":"只看收藏","henan":"光看收藏","cantonese":"淨睇收藏","teochew":"只看收藏"},"noFavYet":{"mandarin":"还没有收藏的词。","henan":"还没收藏的词哩。","cantonese":"重未有收藏嘅詞。","teochew":"猶未有收藏个词。"},"noFavHint":{"mandarin":"在词条右边点一下星星就能收藏。","henan":"在词条右边点下星星就能收藏。","cantonese":"喺詞條右邊撳一下星星就收藏到。","teochew":"在词条正爿撳一下星就会收藏。"},"noMatch":{"mandarin":"没找到这个词。","henan":"没找着这个词。","cantonese":"搵唔到呢個詞。","teochew":"揣无着只个词。"},"noMatchHint":{"mandarin":"换个词试试，或者到翻译页直接查——查不到会去网上找。","henan":"换个词试试，要不到翻译页直接查——查不着会上网找。","cantonese":"換個詞試吓，或者去翻譯頁直接查——查唔到會上網搵。","teochew":"换个词试看，抑是去翻译页直接查——查无着会上网揣。"},"readMeaning1":{"mandarin":"念「","henan":"念「","cantonese":"讀「","teochew":"读「"},"readMeaning2":{"mandarin":"」的意思","henan":"」的意思","cantonese":"」嘅意思","teochew":"」个意思"},"unfavCount":{"mandarin":"取消收藏 ","henan":"取消收藏 ","cantonese":"取消收藏 ","teochew":"取消收藏 "},"favCount":{"mandarin":"收藏 ","henan":"收藏 ","cantonese":"收藏 ","teochew":"收藏 "},"unfav":{"mandarin":"取消收藏","henan":"取消收藏","cantonese":"取消收藏","teochew":"取消收藏"},"fav":{"mandarin":"收藏","henan":"收藏","cantonese":"收藏","teochew":"收藏"},"altHero":{"mandarin":"奶奶和孙女坐在窗边一起看手机","henan":"奶奶跟孙女坐窗跟前一块儿看手机","cantonese":"嫲嫲同孫女坐喺窗邊一齊睇電話","teochew":"阿嫲佮孙女坐在窗边做伙看手机"},"altElder":{"mandarin":"戴老花镜的长辈捧着手机","henan":"戴老花镜的老人捧着手机","cantonese":"戴老花鏡嘅長輩捧住電話","teochew":"戴老花镜个大人捧手机"},"altHelper":{"mandarin":"年轻人拿着手机耐心讲解","henan":"年轻人拿着手机耐心讲","cantonese":"後生仔攞住電話耐心講解","teochew":"后生囝提手机耐心解说"},"languageQuestion":{"mandarin":"您常说哪种话？","henan":"您常说哪种话？","cantonese":"你平時講邊種話？","teochew":"你定定呾底种话？"},"loginLangHint":{"mandarin":"先选您看得惯的话","henan":"先挑您看着顺眼的话","cantonese":"先揀你睇得慣嘅話","teochew":"先择你看了惯个话"},"skipMain":{"mandarin":"跳到主要内容","henan":"跳到主要内容","cantonese":"跳到主要內容","teochew":"跳到主要内容"},"appBrand":{"mandarin":"家乡话","henan":"家乡话","cantonese":"家鄉話","teochew":"家乡话"},"panelAria":{"mandarin":"显示与声音设置","henan":"显示跟声音设置","cantonese":"顯示同聲音設定","teochew":"显示佮声音设置"},"flowTitle":{"mandarin":"页面流程","henan":"页面流程","cantonese":"頁面流程","teochew":"页面流程"},"stepThree":{"mandarin":"最后一步","henan":"最后一步","cantonese":"最後一步","teochew":"最后一步"},"adviceMulti":{"mandarin":"这个词有好几种说法，具体是哪个意思，得看说话时的前后文。","henan":"这个词有好几种说法，具体是啥意思，得看说话时的前后文。","cantonese":"呢個詞有好幾種講法，具體係咩意思，要睇講嘢嘅前後文。","teochew":"只个词有好几种呾法，具体是乜个意思，着看呾话时个前后文。"},"adviceUnverified":{"mandarin":"只有一篇资料提到这个说法，还不能确定，最好再问问说话的人。","henan":"光有一篇资料提过这说法，还不一定准，最好再问问说话的人。","cantonese":"得一篇資料提過呢個講法，仲未確定，最好再問吓講嘢嗰個人。","teochew":"只一篇资料提着只个呾法，犹未确定，上好复问问呾话个人。"},"adviceContrib":{"mandarin":"这是用户补充的新词，尚未经多人核实，拿不准时请以说话人本意为准。","henan":"这是大伙儿补充的新词，还没经过多人核实，拿不准时以说话人本意为准。","cantonese":"呢個係用戶補充嘅新詞，仲未經多人核實，拿唔準請以講嘢嗰個人本意為準。","teochew":"只个是用户补充个新词，犹未经多人核实，掠无准个时请照呾话人本意为准。"},"ttsNeural":{"mandarin":"神经嗓音","henan":"神经嗓音","cantonese":"神經嗓音","teochew":"神经嗓音"},"ttsQwen":{"mandarin":"千问语音大模型","henan":"千问语音大模型","cantonese":"千問語音大模型","teochew":"千问语音大模型"},"ttsFailedRetry":{"mandarin":"这次没读出声，再点一次试试。","henan":"这回没念出声儿，再点一下试试。","cantonese":"今次讀唔出聲，再撳多一次試吓。","teochew":"只摆读无出声，复撳一摆试看。"},"ttsVoiceMissing":{"mandarin":"这个声音没装上，已经换一个声音重念。","henan":"这嗓子没装上，已经换个声音重念咧。","cantonese":"呢把聲未裝好，已經換過另一把聲重讀。","teochew":"只把声无装好，已经换别把声重读。"},"asrWarnLow":{"mandarin":"浏览器没有潮州话语种，只能按普通话来听，口音重时容易识别错。识别完请先核对原话，再点翻译。","henan":"浏览器没潮州话语种，只能按普通话听，口音重了容易认错。认完先核对原话，再点翻译。","cantonese":"瀏覽器冇潮州話語種，只能按普通話聽，口音重容易認錯。認完請先核對原話再翻譯。","teochew":"浏览器无潮州话语种，只得照普通话听，口音重容易识错。识了请先对原话正点翻译。"},"asrWarnMid":{"mandarin":"方言口音可能识别不准。识别完请先核对上面的原话，没问题再点翻译。","henan":"方言口音兴许认不准。认完先瞅瞅上头的原话，对劲了再点翻译。","cantonese":"方言口音可能認唔準。認完請先核對上面嘅原話，冇問題先撳翻譯。","teochew":"方言口音可能识无准。识了请先对顶头个原话，无问题正撳翻译。"},"asrInsecure":{"mandarin":"语音输入需要安全连接（https 或 localhost）。","henan":"说话输入得用安全连接（https 或者 localhost）。","cantonese":"語音輸入需要安全連線（https 或 localhost）。","teochew":"语音输入着安全连接（https 抑是 localhost）。"},"asrCheckReady":{"mandarin":"听清并填入输入框了。请先核对一下上面的原话，没问题再点「翻译」。","henan":"听清填进框里头咧。您先核对一下上头的原话，没错再点「翻译」。","cantonese":"聽清並填入咗輸入框。請先核對一下上面嘅原話，冇錯再撳「翻譯」。","teochew":"听清填入框内了。请先对一下顶头个原话，无错正撳「翻译」。"},"asrMicLocalePrefix":{"mandarin":"当前麦克风按 ","henan":"眼下麦克风按 ","cantonese":"目前個咪按 ","teochew":"只阵麦克风照 "},"asrMicLocaleSuffix":{"mandarin":" 识别。","henan":" 认字。","cantonese":" 識別。","teochew":" 识别。"},"readDialect":{"mandarin":"念这句家乡话","henan":"念这句家乡话","cantonese":"讀呢句鄉下話","teochew":"读只句家己话"},"readSense":{"mandarin":"念这条解释","henan":"念这条解释","cantonese":"讀呢條解釋","teochew":"读只条解释"},"dialectVoiceNote":{"mandarin":"提示：河南话目前以温柔普通话音色朗读；粤语与潮州话在启用千问语音大模型时自动匹配粤语 / 闽南近亲音色。","henan":"提个醒：河南话眼下拿温柔普通话念；开了千问语音大模型后，粤语跟潮州话会配上粤语 / 闽南近亲嗓子。","cantonese":"提示：河南話目前用溫柔普通話朗讀；啟用千問語音大模型時，粵語同潮州話會自動配粵語 / 閩南近親音色。","teochew":"提醒：河南话只阵用温柔普通话读；开了千问语音大模型后，粤语佮潮州话会自动配粤语 / 闽南近亲声。"},"artHenanAlt":{"mandarin":"中原乡村的农家小院和老槐树","henan":"中原村里的农家小院跟老槐树","cantonese":"中原鄉村嘅農家小院同老槐樹","teochew":"中原乡村个农家小院佮老槐树"},"artCantoneseAlt":{"mandarin":"香港老街的唐楼和凉茶铺","henan":"香港老街的唐楼跟凉茶铺","cantonese":"香港老街嘅唐樓同涼茶舖","teochew":"香港老街个唐楼佮凉茶铺"},"artTeochewAlt":{"mandarin":"潮汕老厝的天井和功夫茶","henan":"潮汕老厝的天井跟功夫茶","cantonese":"潮汕老厝嘅天井同工夫茶","teochew":"潮汕老厝个天井佮工夫茶"},"demoLookupTitle":{"mandarin":"这个词没收录","henan":"这词儿没收进来","cantonese":"呢個詞未收錄","teochew":"只个词无收录"},"demoLookupNote":{"mandarin":"演示版只带了本地词库（134 个词），没法联网查新词。","henan":"演示版光带了本地词库（134 个词），没法儿上网查新词。","cantonese":"演示版淨係帶咗本機詞庫（134 個詞），冇得上網查新詞。","teochew":"演示版只带了本地词库（134 个词），无法度上网查新词。"},"demoLookupHint":{"mandarin":"你可以直接点下面「帮它添进词库」手动补录，或启动后端体验联网查词与千问语音。","henan":"你能点下头「帮它添进词库」直接补上，要不启动后端试联网查词跟千问语音。","cantonese":"你可以直接撳下面「幫佢添入詞庫」手動補錄，或者啟動後端試上網查詞同千問語音。","teochew":"你会使点下底「帮伊添入词库」补落来，抑是启动后端试上网查词佮千问语音。"},"foot1":{"mandarin":"潮州话用词与称谓参考知乎知识库检索结果：《潮汕方言语法：人称代词》《潮汕话很有趣：一文看懂潮汕方言（日常篇）》及相关问答。","henan":"潮州话用词跟称呼参考知乎知识库检索结果：《潮汕方言语法：人称代词》《潮汕话很有趣：一文看懂潮汕方言（日常篇）》及相关问答。","cantonese":"潮州話用詞同稱謂參考知乎知識庫檢索結果：《潮汕方言语法：人称代词》《潮汕话很有趣：一文看懂潮汕方言（日常篇）》及相關問答。","teochew":"潮州话用词佮称呼参考知乎知识库检索结果：《潮汕方言语法：人称代词》《潮汕话很有趣：一文看懂潮汕方言（日常篇）》佮相关问答。"},"foot2":{"mandarin":"粤语字音据 rime-cantonese 词表（CC-BY-4.0，粤语计算语言学基础建设组）与香港中文大学《粤语审音配词字库》校正；两处都查不到可靠读音的字词，宁可不标，也不按字面拼一个。","henan":"粤语字音据 rime-cantonese 词表（CC-BY-4.0，粤语计算语言学基础建设组）跟香港中文大学《粤语审音配词字库》校正；两头都查不着靠谱读音的字词，宁肯不标，也不硬拼。","cantonese":"粵語字音據 rime-cantonese 詞表（CC-BY-4.0，粵語計算語言學基礎建設組）同香港中文大學《粵語審音配詞字庫》校正；兩處都查唔到可靠讀音嘅字詞，寧願唔標，都唔按字面硬拼。","teochew":"粤语字音据 rime-cantonese 词表（CC-BY-4.0，粤语计算语言学基础建设组）佮香港中文大学《粤语审音配词字库》校正；两块拢查无可靠读音个字词，宁可莫标，也莫照字面硬拼。"},"foot3":{"mandarin":"方言释义来自公开资料整理与用户共创，各地用法常有差异；重要的事情，请以说话人的本意为准。","henan":"方言释义是从公开资料整理加上大伙儿共创的，各地用法常不一样；要紧的事儿，以说话人的本意为准。","cantonese":"方言釋義嚟自公開資料整理同用戶共創，各地用法常有差異；重要嘅事，請以講嘢嗰個人嘅本意為準。","teochew":"方言释义对公开资料整理佮用户共创来，各所在用法常无仝；要紧个事，请照呾话人个本意为准。"},"addWordInvalidTerm":{"mandarin":"请输入有效的方言词，不能只填标点或空格。","henan":"得填个正经的方言词，光有标点跟空格不中。","cantonese":"請輸入有效嘅方言詞，唔可以淨係填標點或空格。","teochew":"请输入有效个方言词，唔通只填标点抑是空格。"},"communityStorageError":{"mandarin":"没能保存到浏览器，输入内容还在。请允许本地存储后重试。","henan":"没能存进浏览器，填的内容还在。让浏览器能保存了再试试。","cantonese":"未能儲存到瀏覽器，輸入內容仲喺度。請容許本機儲存後再試。","teochew":"存唔入浏览器，填写个内容还在。请允许本机储存了再试。"},"feedbackNav":{"mandarin":"添词与反馈","henan":"添词跟反馈","cantonese":"添詞同反饋","teochew":"添词佮反馈"},"feedbackEyebrow":{"mandarin":"乡音共创 · 一起把词库越做越好","henan":"乡音共创 · 一块儿把词库越做越好","cantonese":"鄉音共創 · 一齊將詞庫越做越好","teochew":"乡音共创 · 做伙将词库越整越好"},"feedbackTitle":{"mandarin":"帮词库添词，或反馈问题","henan":"帮词库添个词，或者提提问题","cantonese":"幫詞庫添詞，或者反饋問題","teochew":"帮词库添词，抑是反馈问题"},"feedbackLead":{"mandarin":"家里长辈常说但词库里没有的词，可以直接添进来立刻生效；遇到翻错、语音生硬或界面问题，也可以随手记一笔。","henan":"家里老人常说可词库里头没有的词，直接添进来立马能用；碰着翻错、声音生硬或者页面毛病，随手记一笔。","cantonese":"屋企長輩常講但詞庫冇嘅詞，可以直接添入嚟即刻用得；遇到翻錯、語音生硬或者介面問題，都可以隨手記低。","teochew":"厝内大人定定呾但词库无个词，会使直接添入来马上生效；遇着翻错、语音生硬抑是界面问题，也欢迎记一笔。"},"tabAddWord":{"mandarin":"帮词库添词","henan":"帮词库添词","cantonese":"幫詞庫添詞","teochew":"帮词库添词"},"tabReportBug":{"mandarin":"反馈 Bug / 建议","henan":"反馈 Bug / 建议","cantonese":"反饋 Bug / 建議","teochew":"反馈 Bug / 建议"},"addWordLang":{"mandarin":"属于哪种方言","henan":"属于哪种方言","cantonese":"屬於邊種方言","teochew":"属于底种方言"},"addWordTerm":{"mandarin":"方言词","henan":"方言词","cantonese":"方言詞","teochew":"方言词"},"addWordTermPh":{"mandarin":"例如：中、老鳖依、唔该、转厝","henan":"比方说：中、老鳖依、夜黑家","cantonese":"例如：唔該、琴日、睇醫生","teochew":"譬如：转厝、胶己人、底时"},"addWordMean":{"mandarin":"普通话意思","henan":"普通话意思","cantonese":"普通話意思","teochew":"普通话意思"},"addWordMeanPh":{"mandarin":"例如：行、小气、谢谢、回家","henan":"比方说：行、小气、昨天晚上","cantonese":"例如：謝謝、昨天、看病","teochew":"譬如：回家、自己人、什么时候"},"addWordNote":{"mandarin":"用法说明（选填）","henan":"咋用（可不填）","cantonese":"用法說明（選填）","teochew":"用法说明（选填）"},"addWordNotePh":{"mandarin":"例如：长辈平时在什么场合会说这个词","henan":"比方说：老人啥时候常说这词儿","cantonese":"例如：長輩平時喺咩場合會講呢個詞","teochew":"譬如：大人平时在乜个场合会呾只个词"},"addWordSubmit":{"mandarin":"添加到词库","henan":"添进词库","cantonese":"加入到詞庫","teochew":"添入词库"},"addWordNeed":{"mandarin":"请先填好「方言词」和「普通话意思」。","henan":"先把「方言词」跟「普通话意思」填好。","cantonese":"請先填好「方言詞」同「普通話意思」。","teochew":"请先填好「方言词」佮「普通话意思」。"},"addWordDup":{"mandarin":"词库里已经有这个词了，不用重复添加。","henan":"词库里头已经有这词儿咧，不用重添。","cantonese":"詞庫入面已經有呢個詞喇，唔使重複加。","teochew":"词库内已经有只个词了，免重复添。"},"addWordOk":{"mandarin":"已保存并立刻生效！为遵守「不冒充定论」原则，已标为「用户补充 · 待核实」。","henan":"存好咧，立马就能用！按规矩标成了「用户补充 · 待核实」。","cantonese":"已儲存並即刻生效！為守住誠實原則，已標明「用戶補充 · 待核實」。","teochew":"已存好并马上生效！照原则标做「用户补充 · 待核实」。"},"addWordOkLocal":{"mandarin":"当前未连后端，已存进本机浏览器并立刻生效（标为「用户补充 · 待核实」）。","henan":"眼下没连后端，先存到本机浏览器里头，立马能用（标为「用户补充 · 待核实」）。","cantonese":"而家未連後端，已存喺本機瀏覽器並即刻生效（標為「用戶補充 · 待核實」）。","teochew":"只阵无连后端，已存本机浏览器马上生效（标做「用户补充 · 待核实」）。"},"contribListTitle":{"mandarin":"大家刚添的词","henan":"大伙儿刚添的词","cantonese":"大家啱添嘅詞","teochew":"大家拄添个词"},"contribEmpty":{"mandarin":"还没有用户新添的词，欢迎补充第一个家乡词。","henan":"还没人添新词哩，欢迎补上头一个家乡词。","cantonese":"重未有用戶新添嘅詞，歡迎補充第一個家鄉詞。","teochew":"犹未有用户新添个词，欢迎补充头一个家乡词。"},"contribBadge":{"mandarin":"用户补充 · 待核实","henan":"用户补充 · 待核实","cantonese":"用戶補充 · 待核實","teochew":"用户补充 · 待核实"},"contribTry":{"mandarin":"去翻译试试","henan":"去翻翻试试","cantonese":"去翻譯試吓","teochew":"去翻译试看"},"bugKindLabel":{"mandarin":"问题类型","henan":"毛病类型","cantonese":"問題類型","teochew":"问题类型"},"bugKindBug":{"mandarin":"界面出错 / 卡顿","henan":"页面出错 / 卡顿","cantonese":"介面出錯 / 窒機","teochew":"界面出错 / 卡顿"},"bugKindWord":{"mandarin":"翻译不准 / 漏词","henan":"翻得不对 / 漏词","cantonese":"翻譯唔準 / 漏詞","teochew":"翻无准 / 漏词"},"bugKindVoice":{"mandarin":"语音生硬 / 读错","henan":"声音生硬 / 念错","cantonese":"語音生硬 / 讀錯","teochew":"语音生硬 / 读错"},"bugKindOther":{"mandarin":"其他建议","henan":"别的建议","cantonese":"其他建議","teochew":"别个建议"},"bugDescLabel":{"mandarin":"具体情况","henan":"具体啥情况","cantonese":"具體情況","teochew":"具体情况"},"bugDescPh":{"mandarin":"说说哪句话翻得不对、哪个按钮点不动，或希望怎么改进…","henan":"说说哪句话翻得不对、哪个按钮点不动，要不盼着咋改…","cantonese":"講吓邊句話翻得唔啱、邊個掣撳唔郁，或者希望點樣改善…","teochew":"呾看底句话翻无着、底个钮撳无动，抑是希望怎呢改…"},"bugContextPrefix":{"mandarin":"将附带当前语境：","henan":"会带上眼下语境：","cantonese":"會附帶目前語境：","teochew":"会附带只阵语境："},"bugSubmit":{"mandarin":"提交反馈","henan":"提交反馈","cantonese":"提交反饋","teochew":"提交反馈"},"bugNeed":{"mandarin":"请至少写 2 个字说明遇到的问题。","henan":"起码写俩字说说碰着啥问题。","cantonese":"請至少寫兩個字講明遇到咩問題。","teochew":"请起码写二字说明遇着乜个问题。"},"bugOk":{"mandarin":"反馈已记录，谢谢帮我们打磨家乡话！","henan":"反馈记下来咧，谢谢帮咱把家乡话做得更顺手！","cantonese":"反饋已經記低，多謝幫我哋打磨家鄉話！","teochew":"反馈记落来了，多谢帮阮打磨家乡话！"},"bugOkLocal":{"mandarin":"未连后端，反馈已暂存在本机浏览器，可随时导出 JSON 发给开发者。","henan":"没连后端，反馈先存到本机浏览器里头，随时能导出来发给开发者。","cantonese":"未連後端，反饋已暫存本機瀏覽器，可隨時匯出 JSON 發畀開發者。","teochew":"无连后端，反馈已暂存本机浏览器，随时会使导出 JSON 发分开发者。"},"bugRecentTitle":{"mandarin":"最近提交的反馈","henan":"最近提的反馈","cantonese":"最近提交嘅反饋","teochew":"最近交个反馈"},"bugExport":{"mandarin":"导出添词与反馈记录（JSON）","henan":"导出添词跟反馈记录（JSON）","cantonese":"匯出添詞同反饋記錄（JSON）","teochew":"导出添词佮反馈记录（JSON）"},"libAddBtn":{"mandarin":"词库里没有？去添一个词","henan":"词库里头没有？去添个词","cantonese":"詞庫冇？去添一個詞","teochew":"词库无？去添一个词"},"trAddWordBtn":{"mandarin":"我知道意思，帮它添进词库","henan":"俺知道意思，帮它添进词库","cantonese":"我知意思，幫佢添入詞庫","teochew":"我知意思，帮伊添入词库"},"trReportBtn":{"mandarin":"翻得不对或声音生硬？点此反馈","henan":"翻得不对或声音生硬？点这儿反馈","cantonese":"翻得唔啱或聲太生硬？撳呢度反饋","teochew":"翻无着抑是声生硬？撳只块反馈"},"libTryTranslate":{"mandarin":"点词条直接去翻译","henan":"点词条直接去翻","cantonese":"撳詞條直接去翻譯","teochew":"撳词条直接去翻译"},"homeFeedbackTitle":{"mandarin":"一起完善家乡话","henan":"一块儿完善家乡话","cantonese":"一齊完善家鄉話","teochew":"做伙完善家乡话"},"homeFeedbackSub":{"mandarin":"给词库补充家里常说的词，或反馈翻译、语音和界面问题。","henan":"给词库补上家里常说的词，要不反馈翻译、声音跟页面问题。","cantonese":"幫詞庫補充屋企常講嘅詞，或者反饋翻譯、語音同介面問題。","teochew":"分词库补上厝内常呾个词，抑是反馈翻译、语音佮界面问题。"},"homeFeedbackBtn":{"mandarin":"去添词或反馈 Bug","henan":"去添词或反馈 Bug","cantonese":"去添詞或反饋 Bug","teochew":"去添词或反馈 Bug"},"ttsEngineQwen":{"mandarin":"已接通千问语音大模型（普通话 / 粤语 / 闽南近亲自然音色）","henan":"已接通千问语音大模型（普通话 / 粤语 / 闽南近亲自然嗓子）","cantonese":"已接通千問語音大模型（普通話 / 粵語 / 閩南近親自然音色）","teochew":"已接通千问语音大模型（普通话 / 粤语 / 闽南近亲自然声）"},"ttsEngineEdge":{"mandarin":"当前为神经嗓音（启动后端时配 DASHSCOPE_API_KEY 即可升级千问大模型语音）","henan":"眼下是神经嗓音（起后端时配好 DASHSCOPE_API_KEY 就能升到千问大模型语音）","cantonese":"目前為神經嗓音（啟動後端時設定 DASHSCOPE_API_KEY 即升級千問大模型語音）","teochew":"只阵是神经嗓音（起后端时配 DASHSCOPE_API_KEY 就升级千问大模型语音）"},"ttsEngineDemo":{"mandarin":"离线演示版：已内嵌 45 条千问方言/样例原声 + 109 条词库语音（其余文本由浏览器朗读兜底）","henan":"离线演示版：里头包了 45 条千问方言/样例原声 + 109 条词库声音（别的字句浏览器兜底念）","cantonese":"離線演示版：已內嵌 45 條千問方言/範例原聲 + 109 條詞庫語音（其餘文本由瀏覽器朗讀兜底）","teochew":"离线演示版：已内嵌 45 条千问方言/样例原声 + 109 条词库语音（别个字句浏览器兜底念）"},"listenDialect":{"mandarin":"听方言","henan":"听方言","cantonese":"聽方言","teochew":"听方言"},"readDialectWord1":{"mandarin":"用方言念「","henan":"拿方言念「","cantonese":"用方言讀「","teochew":"用方言读「"},"readDialectWord2":{"mandarin":"」","henan":"」","cantonese":"」","teochew":"」"},"corrBarAria":{"mandarin":"语音纠错候选","henan":"说话改错候选","cantonese":"語音糾錯候選","teochew":"语音改错候选"},"corrLabel":{"mandarin":"常用纠错：","henan":"常改的字：","cantonese":"常用糾錯：","teochew":"常改个字："},"corrChangeTo1":{"mandarin":"改为『","henan":"改成『","cantonese":"改做『","teochew":"改做『"},"corrChangeTo2":{"mandarin":"』","henan":"』","cantonese":"』","teochew":"』"},"corrDismiss":{"mandarin":"忽略","henan":"先不管","cantonese":"忽略","teochew":"无管"},"corrApplied1":{"mandarin":"已将「","henan":"已经把「","cantonese":"已將「","teochew":"已经将「"},"corrApplied2":{"mandarin":"」改为『","henan":"」改成『","cantonese":"」改做『","teochew":"」改做『"},"corrApplied3":{"mandarin":"』","henan":"』","cantonese":"』","teochew":"』"},"corrUndo":{"mandarin":"撤销","henan":"撤回去","cantonese":"撤銷","teochew":"撤销"},"corrAltsLabel":{"mandarin":"其他听法：","henan":"别的听法：","cantonese":"其他聽法：","teochew":"别个听法："},"corrPanelTitle":{"mandarin":"我的乡音词典 · 纠错记忆：","henan":"俺的乡音词典 · 改错记忆：","cantonese":"我嘅鄉音詞典 · 糾錯記憶：","teochew":"我个乡音词典 · 改错记忆："},"corrStateOn":{"mandarin":"已开启","henan":"开着哩","cantonese":"已開啟","teochew":"开了"},"corrStateOff":{"mandarin":"已关闭","henan":"关着哩","cantonese":"已關閉","teochew":"关了"},"corrCount1":{"mandarin":"（已记 ","henan":"（记了 ","cantonese":"（已記 ","teochew":"（记了 "},"corrCount2":{"mandarin":" 条）","henan":" 条）","cantonese":" 條）","teochew":" 条）"},"corrDescOn":{"mandarin":"开启中：再次识别出常错词时会在原话框旁给出替换候选，不自动替换。","henan":"正开着哩：下回再认出常错的词，会在框旁边给您候选，不替您瞎换。","cantonese":"開啟中：下次再認出常錯嘅詞，會喺原話框隔離畀替換候選，唔會自動換。","teochew":"当块开：下摆复认着常错个词，会在框边分你候选，无会家己乱换。"},"corrDescOff":{"mandarin":"已关闭（基线对照）：不弹候选也不写入新词条，仅统计手改字数。","henan":"关着哩（做对照）：不弹候选也不记新词，光数数您手动改了几个字。","cantonese":"已關閉（基線對照）：唔彈候選亦唔記新詞，只統計手改字數。","teochew":"关了（做对照）：无弹候选也无记新词，净算手改几字。"},"corrTurnOffBtn":{"mandarin":"关闭纠错（测基线）","henan":"关掉纠错（测对照）","cantonese":"關閉糾錯（測基線）","teochew":"关掉改错（测对照）"},"corrTurnOnBtn":{"mandarin":"开启纠错记忆","henan":"打开改错记忆","cantonese":"開啟糾錯記憶","teochew":"开起改错记忆"},"corrEvalOnTitle":{"mandarin":"开启纠错（实验组）","henan":"开着纠错（实验组）","cantonese":"開啟糾錯（實驗組）","teochew":"开改错（实验组）"},"corrEvalOffTitle":{"mandarin":"关闭纠错（对照组）","henan":"关着纠错（对照组）","cantonese":"關閉糾錯（對照組）","teochew":"关改错（对照组）"},"corrEvalUtter1":{"mandarin":"语音 ","henan":"说话 ","cantonese":"語音 ","teochew":"语音 "},"corrEvalUtter2":{"mandarin":" 条 · 需手改 ","henan":" 条 · 得手改 ","cantonese":" 條 · 要手改 ","teochew":" 条 · 着手改 "},"corrEvalUtter3":{"mandarin":" 条","henan":" 条","cantonese":" 條","teochew":" 条"},"corrEvalManual1":{"mandarin":"手改 ","henan":"手改 ","cantonese":"手改 ","teochew":"手改 "},"corrEvalManual2":{"mandarin":" 字（均 ","henan":" 字（平均 ","cantonese":" 字（均 ","teochew":" 字（均 "},"corrEvalManual3":{"mandarin":" 字/条）","henan":" 字/条）","cantonese":" 字/條）","teochew":" 字/条）"},"corrEvalSaved1":{"mandarin":"一键省改 ","henan":"点一下省改 ","cantonese":"一撳省改 ","teochew":"一撳省改 "},"corrEvalSaved2":{"mandarin":" 字 · 采纳 ","henan":" 字 · 用了 ","cantonese":" 字 · 採用 ","teochew":" 字 · 用了 "},"corrEvalSaved3":{"mandarin":" / 忽略 ","henan":" / 没用 ","cantonese":" / 忽略 ","teochew":" / 无用 "},"corrEvalOffHint":{"mandarin":"用于对比开启纠错后手改字数是否明显下降","henan":"拿来比比开着纠错以后，手改的字是不是少多了","cantonese":"用嚟對比開啟糾錯之後，手改字數有冇明顯減少","teochew":"拿来比看开改错后，手改字数有减少无"},"corrSumHead":{"mandarin":"对比小结：平均每条手改字数由 ","henan":"比下来：平均每条手改字数从 ","cantonese":"對比小結：平均每條手改字數由 ","teochew":"对照小结：平均每条手改字数由 "},"corrSumTo":{"mandarin":" 字变为 ","henan":" 字变成 ","cantonese":" 字變做 ","teochew":" 字变做 "},"corrSumMid":{"mandarin":" 字（","henan":" 字（","cantonese":" 字（","teochew":" 字（"},"corrSumDec":{"mandarin":"减少 ","henan":"少了 ","cantonese":"減少 ","teochew":"减了 "},"corrSumInc":{"mandarin":"增加 ","henan":"多了 ","cantonese":"增加 ","teochew":"加了 "},"corrSumSaved":{"mandarin":"%，一键替换累计省改 ","henan":"%，点一下替换拢共省改 ","cantonese":"%，一撳替換累計省改 ","teochew":"%，一撳替换拢总省改 "},"corrSumTail":{"mandarin":" 字）。","henan":" 字）。","cantonese":" 字）。","teochew":" 字）。"},"corrSumZero1":{"mandarin":"对比小结：关闭组均改 0.0 字/条，开启组均改 ","henan":"比下来：关闭组平均改 0.0 字/条，开启组平均改 ","cantonese":"對比小結：關閉組均改 0.0 字/條，開啟組均改 ","teochew":"对照小结：关闭组均改 0.0 字/条，开启组均改 "},"corrSumZero2":{"mandarin":" 字/条（一键省改 ","henan":" 字/条（点一下省改 ","cantonese":" 字/條（一撳省改 ","teochew":" 字/条（一撳省改 "},"corrSumZero3":{"mandarin":" 字）。","henan":" 字）。","cantonese":" 字）。","teochew":" 字）。"},"corrDictTitle":{"mandarin":"我的乡音词典（仅存于本机浏览器）","henan":"俺的乡音词典（只存在这台设备里）","cantonese":"我嘅鄉音詞典（只存喺呢部機瀏覽器）","teochew":"我个乡音词典（净存在只台浏览器）"},"corrEvalResetBtn":{"mandarin":"重置实测统计","henan":"清空实测数","cantonese":"重設實測統計","teochew":"重设实测数"},"corrDictClearBtn":{"mandarin":"清空词典","henan":"清空词典","cantonese":"清空詞典","teochew":"清空词典"},"corrMetaSeen":{"mandarin":"见过 ","henan":"见过 ","cantonese":"見過 ","teochew":"见过 "},"corrMetaAcc":{"mandarin":" · 采纳 ","henan":" · 用了 ","cantonese":" · 採用 ","teochew":" · 用了 "},"corrMetaRej":{"mandarin":" · 忽略 ","henan":" · 没用 ","cantonese":" · 忽略 ","teochew":" · 无用 "},"corrDelBtn":{"mandarin":"删除","henan":"删掉","cantonese":"刪除","teochew":"删掉"},"corrDictEmpty":{"mandarin":"还没有记录。语音识别后手动改字（跨度不超过 6 字）并点「翻译」，就会自动记在这里。","henan":"眼下还没记着啥。说完话手动改改字（别超 6 个字）再点「翻译」，就会自动存这儿。","cantonese":"仲未有記錄。語音識別之後手動改字（跨度唔超過 6 個字）再撳「翻譯」，就會自動記喺度。","teochew":"犹未有记录。语音识别了手改字（勿超过 6 字）正撳「翻译」，就会家己记在只块。"}}}</script>
 <script>
 (function () {
   'use strict';
@@ -567,6 +614,8 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
     trAuto: true,
     trText: '',
     trTextFromVoice: false,
+    asrSnapshot: null,
+    corrPanelOpen: false,
     interim: '',
     voiceNote: null,
     trResult: null,
@@ -1346,6 +1395,7 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
 
     if (state.trDir === 'toDialect') {
       var lgT = state.trLang;
+      if (typeof trLearnFromAsrSnapshot === 'function') trLearnFromAsrSnapshot(text, lgT, 'toDialect');
       var back = trScanBack(lgT, text);
       state.trResult = {
         dir: 'toDialect', lang: lgT, text: text,
@@ -1366,6 +1416,8 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
       detected = trDetect(text);
       if (detected.lang) lang = detected.lang;
     }
+    var learnLang = state.trAuto ? ((detected && detected.lang) ? detected.lang : 'auto') : state.trLang;
+    if (typeof trLearnFromAsrSnapshot === 'function') trLearnFromAsrSnapshot(text, learnLang, 'toMandarin');
 
     var ex = trExact(lang, text);
     var scan = trScan(lang, text);
@@ -1463,6 +1515,716 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
 
   /* ---------------- 语音输入（识别后先核对原话再翻；区分结束与取消） ---------------- */
 
+  var ASR_CORRECTIONS_KEY = 'jialihua.asr_corrections.v1';
+  var ASR_CORR_PREFS_KEY = 'jialihua.asr_corr_prefs.v1';
+  var ASR_EVAL_KEY = 'jialihua.asr_eval.v1';
+  var ASR_CORR_MAX_SPAN = 6;
+  var ASR_CORR_MAX_STORE = 200;
+  var ASR_PUNCT_ONLY_RE = /^[\s\u3000，。！？、；：""''“”‘’（）《》【】「」『』…—～·,.!?;:"'()<>\[\]\-]+$/;
+
+  function readJsonLocal(key, fallback) {
+    try {
+      if (typeof localStorage === 'undefined' || typeof localStorage.getItem !== 'function') return fallback;
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) { return fallback; }
+  }
+
+  function writeJsonLocal(key, value) {
+    try {
+      if (typeof localStorage === 'undefined' || typeof localStorage.setItem !== 'function') return false;
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function emptyAsrEvalBucket() {
+    return { utterances: 0, editedUtterances: 0, manualChars: 0, savedChars: 0, hits: 0, accepted: 0, rejected: 0 };
+  }
+
+  function isAsrCorrEnabled() {
+    var raw = readJsonLocal(ASR_CORR_PREFS_KEY, null);
+    return raw && raw.enabled === false ? false : true;
+  }
+
+  function setAsrCorrEnabled(enabled) {
+    writeJsonLocal(ASR_CORR_PREFS_KEY, { enabled: !!enabled });
+  }
+
+  function loadAsrEval() {
+    var base = { on: emptyAsrEvalBucket(), off: emptyAsrEvalBucket() };
+    var raw = readJsonLocal(ASR_EVAL_KEY, null);
+    ['on', 'off'].forEach(function (k) {
+      if (raw && raw[k] && typeof raw[k] === 'object') {
+        Object.keys(base[k]).forEach(function (f) {
+          var n = Number(raw[k][f]);
+          if (isFinite(n) && n >= 0) base[k][f] = n;
+        });
+      }
+    });
+    return base;
+  }
+
+  function saveAsrEval(ev) {
+    return writeJsonLocal(ASR_EVAL_KEY, ev);
+  }
+
+  function resetAsrEval() {
+    saveAsrEval({ on: emptyAsrEvalBucket(), off: emptyAsrEvalBucket() });
+    render();
+  }
+
+  function deleteAsrCorrectionRule(ruleKey) {
+    var store = loadAsrCorrections().filter(function (r) {
+      return asrRuleKey(r.lang, r.dir, r.from, r.to) !== ruleKey;
+    });
+    saveAsrCorrections(store);
+    render();
+  }
+
+  function clearAsrCorrectionRules() {
+    saveAsrCorrections([]);
+    if (state.asrSnapshot) {
+      state.asrSnapshot.suggestions = [];
+      state.asrSnapshot.applied = null;
+    }
+    render();
+  }
+
+  // 字符级 Levenshtein 编辑距离，用于客观统计手动改字数与一键替换省下的字数
+  function charEditDistance(aStr, bStr) {
+    var a = Array.from(String(aStr || '').trim());
+    var b = Array.from(String(bStr || '').trim());
+    var m = a.length, n = b.length;
+    if (m === 0) return n;
+    if (n === 0) return m;
+    if (m > 120 || n > 120) return Math.abs(m - n);
+    var prev = new Array(n + 1);
+    var curr = new Array(n + 1);
+    for (var j = 0; j <= n; j++) prev[j] = j;
+    for (var i = 1; i <= m; i++) {
+      curr[0] = i;
+      for (var j2 = 1; j2 <= n; j2++) {
+        var cost = a[i - 1] === b[j2 - 1] ? 0 : 1;
+        var del = prev[j2] + 1;
+        var ins = curr[j2 - 1] + 1;
+        var sub = prev[j2 - 1] + cost;
+        curr[j2] = del < ins ? (del < sub ? del : sub) : (ins < sub ? ins : sub);
+      }
+      var tmp = prev; prev = curr; curr = tmp;
+    }
+    return prev[n];
+  }
+
+  function asrRuleKey(lang, dir, from, to) {
+    return lang + '|' + dir + '|' + from + '|' + to;
+  }
+
+  function findAsrRule(store, key) {
+    for (var i = 0; i < store.length; i++) {
+      var r = store[i];
+      if (asrRuleKey(r.lang, r.dir, r.from, r.to) === key) return r;
+    }
+    return null;
+  }
+
+  function loadAsrCorrections() {
+    var raw = readJsonLocal(ASR_CORRECTIONS_KEY, []);
+    if (!Array.isArray(raw)) return [];
+    return raw.filter(function (x) {
+      return x && typeof x.from === 'string' && x.from && typeof x.to === 'string' && x.to &&
+        typeof x.lang === 'string' && typeof x.dir === 'string';
+    });
+  }
+
+  function saveAsrCorrections(list) {
+    var trimmed = list;
+    if (list.length > ASR_CORR_MAX_STORE) {
+      trimmed = list.slice().sort(function (a, b) {
+        return ((b.accepted || 0) - (b.rejected || 0)) - ((a.accepted || 0) - (a.rejected || 0)) ||
+          (b.ts || 0) - (a.ts || 0);
+      }).slice(0, ASR_CORR_MAX_STORE);
+    }
+    return writeJsonLocal(ASR_CORRECTIONS_KEY, trimmed);
+  }
+
+  function trResolveCorrectionLang(spoken) {
+    if (state.trDir === 'toDialect') return state.trLang;
+    if (!state.trAuto) return state.trLang;
+    if (typeof trDetect === 'function' && spoken) {
+      var d = trDetect(spoken);
+      if (d && d.lang) return d.lang;
+    }
+    return 'auto';
+  }
+
+  // 字符级 LCS diff，返回符合跨度与整句重写护栏的改动块：[{ from, to, ctxL, ctxR }]
+  function extractAsrDiffEdits(asrText, editedText) {
+    var src = String(asrText || '').trim();
+    var dst = String(editedText || '').trim();
+    if (!src || !dst || src === dst) return [];
+    var a = Array.from(src);
+    var b = Array.from(dst);
+    var m = a.length, n = b.length;
+    var maxLen = Math.max(m, n);
+    if (maxLen === 0 || maxLen > 80) return [];
+
+    // 标准字符级 LCS 表
+    var dp = new Array(m + 1);
+    for (var i = 0; i <= m; i++) {
+      dp[i] = new Array(n + 1);
+      for (var j = 0; j <= n; j++) dp[i][j] = 0;
+    }
+    for (var i2 = m - 1; i2 >= 0; i2--) {
+      for (var j2 = n - 1; j2 >= 0; j2--) {
+        if (a[i2] === b[j2]) dp[i2][j2] = dp[i2 + 1][j2 + 1] + 1;
+        else dp[i2][j2] = dp[i2 + 1][j2] >= dp[i2][j2 + 1] ? dp[i2 + 1][j2] : dp[i2][j2 + 1];
+      }
+    }
+
+    var equalChars = dp[0][0];
+    // 整句被重写护栏：长于 4 字时若保留字过少则视为改主意了；2~4 字短词允许整词纠错（如潮州话整词误识）
+    if (maxLen >= 5 && (equalChars === 0 || (equalChars / maxLen) < 0.35)) return [];
+
+    // 回溯得到对齐块
+    var ops = [];
+    var ai = 0, bi = 0;
+    while (ai < m || bi < n) {
+      if (ai < m && bi < n && a[ai] === b[bi]) {
+        ops.push({ type: 'eq', ai: ai, bi: bi });
+        ai++; bi++;
+      } else if (ai < m && (bi === n || dp[ai + 1][bi] >= dp[ai][bi + 1])) {
+        ops.push({ type: 'del', ai: ai, bi: bi });
+        ai++;
+      } else {
+        ops.push({ type: 'ins', ai: ai, bi: bi });
+        bi++;
+      }
+    }
+
+    // 合并相邻 del/ins 为 change 块
+    var changes = [];
+    var k = 0;
+    while (k < ops.length) {
+      if (ops[k].type === 'eq') { k++; continue; }
+      var aStart = ops[k].ai, aEnd = aStart;
+      var bStart = ops[k].bi, bEnd = bStart;
+      while (k < ops.length && ops[k].type !== 'eq') {
+        if (ops[k].type === 'del') aEnd = ops[k].ai + 1;
+        else if (ops[k].type === 'ins') bEnd = ops[k].bi + 1;
+        k++;
+      }
+      changes.push({ aStart: aStart, aEnd: aEnd, bStart: bStart, bEnd: bEnd });
+    }
+
+    if (!changes.length || changes.length > 3) return [];
+
+    var totalSpan = 0;
+    var out = [];
+    for (var c = 0; c < changes.length; c++) {
+      var ch = changes[c];
+      var aS = ch.aStart, aE = ch.aEnd, bS = ch.bStart, bE = ch.bEnd;
+
+      // 纯插入或纯删除（1~2 字）：向左或向右吸附 1 个非标点邻字，形成可匹配的 from -> to
+      if (aS === aE || bS === bE) {
+        var deltaLen = Math.max(aE - aS, bE - bS);
+        if (deltaLen > 2) continue;
+        if (aS > 0 && bS > 0 && a[aS - 1] === b[bS - 1] && !ASR_PUNCT_ONLY_RE.test(a[aS - 1])) {
+          aS--; bS--;
+        } else if (aE < m && bE < n && a[aE] === b[bE] && !ASR_PUNCT_ONLY_RE.test(a[aE])) {
+          aE++; bE++;
+        } else {
+          continue;
+        }
+      }
+
+      var fromStr = a.slice(aS, aE).join('').trim();
+      var toStr = b.slice(bS, bE).join('').trim();
+      if (!fromStr || !toStr || fromStr === toStr) continue;
+      if (ASR_PUNCT_ONLY_RE.test(fromStr)) continue;
+
+      var span = Math.max(Array.from(fromStr).length, Array.from(toStr).length);
+      if (span > ASR_CORR_MAX_SPAN) return [];
+      totalSpan += span;
+      if (totalSpan > ASR_CORR_MAX_SPAN) return [];
+
+      var ctxL = a.slice(Math.max(0, aS - 2), aS).join('');
+      var ctxR = a.slice(aE, Math.min(m, aE + 2)).join('');
+      out.push({ from: fromStr, to: toStr, ctxL: ctxL, ctxR: ctxR });
+    }
+    return out;
+  }
+
+  function findMatchOffsetWithContext(text, rule) {
+    var from = rule.from;
+    var isSingle = Array.from(from).length === 1;
+    var hasCtx = !!(rule.ctxL || rule.ctxR);
+    var best = null;
+    var pos = 0;
+    while (pos <= text.length - from.length) {
+      var idx = text.indexOf(from, pos);
+      if (idx < 0) break;
+      var leftChar = idx > 0 ? text.slice(idx - 1, idx) : '';
+      var rightChar = (idx + from.length) < text.length ? text.slice(idx + from.length, idx + from.length + 1) : '';
+      var leftHit = !!(rule.ctxL && leftChar && rule.ctxL.slice(-1) === leftChar);
+      var rightHit = !!(rule.ctxR && rightChar && rule.ctxR.slice(0, 1) === rightChar);
+      var ctxScore = (leftHit ? 1 : 0) + (rightHit ? 1 : 0);
+      var allowed = true;
+      if (isSingle) {
+        if (hasCtx) allowed = ctxScore > 0;
+        else allowed = (text === from);
+      }
+      if (allowed && (!best || ctxScore > best.ctxScore)) {
+        best = { offset: idx, ctxScore: ctxScore };
+        if (ctxScore === 2) break;
+      }
+      pos = idx + 1;
+    }
+    return best;
+  }
+
+  function matchAsrCorrections(spoken, lang, dir) {
+    if (!spoken) return [];
+    var store = loadAsrCorrections();
+    var hits = [];
+    store.forEach(function (rule) {
+      if (rule.lang !== lang || rule.dir !== dir) return;
+      if (!rule.from || !rule.to || rule.from === rule.to) return;
+      var matched = findMatchOffsetWithContext(spoken, rule);
+      if (!matched) return;
+      hits.push({
+        key: asrRuleKey(rule.lang, rule.dir, rule.from, rule.to),
+        from: rule.from,
+        to: rule.to,
+        lang: rule.lang,
+        dir: rule.dir,
+        ctxL: rule.ctxL || '',
+        ctxR: rule.ctxR || '',
+        offset: matched.offset,
+        ctxScore: matched.ctxScore,
+        score: matched.ctxScore * 100 + ((rule.accepted || 0) - (rule.rejected || 0)) * 10 + (rule.seen || 0),
+        ts: rule.ts || 0,
+        status: 'pending'
+      });
+    });
+    hits.sort(function (a, b) { return (b.score - a.score) || (b.ts - a.ts); });
+    // 同一个 from 保留得分最高的 1 条，总计最多显示 3 条候选
+    var seenFrom = {};
+    var out = [];
+    for (var i = 0; i < hits.length && out.length < 3; i++) {
+      if (seenFrom[hits[i].from]) continue;
+      seenFrom[hits[i].from] = true;
+      out.push(hits[i]);
+    }
+    return out;
+  }
+
+  function bumpAsrRuleStat(ruleInfo, field) {
+    var store = loadAsrCorrections();
+    var rule = findAsrRule(store, asrRuleKey(ruleInfo.lang, ruleInfo.dir, ruleInfo.from, ruleInfo.to));
+    if (!rule) return;
+    rule[field] = (rule[field] || 0) + 1;
+    rule.ts = Date.now();
+    saveAsrCorrections(store);
+  }
+
+  function trApplyCorrectionSuggestion(idx) {
+    var snap = state.asrSnapshot;
+    if (!snap || !snap.suggestions || !snap.suggestions[idx]) return;
+    var s = snap.suggestions[idx];
+    if (s.status !== 'pending') return;
+
+    var cur = state.trText || '';
+    var expectedPos = snap.start + s.offset;
+    var replaceAt = -1;
+    if (cur.slice(expectedPos, expectedPos + s.from.length) === s.from) {
+      replaceAt = expectedPos;
+    } else {
+      var segStart = (snap.prefix && cur.indexOf(snap.prefix) === 0) ? snap.prefix.length : 0;
+      var m = findMatchOffsetWithContext(cur.slice(segStart), s);
+      if (m) replaceAt = segStart + m.offset;
+    }
+    if (replaceAt < 0) {
+      s.status = 'dismissed';
+      render();
+      return;
+    }
+
+    var prevText = cur;
+    var nextText = cur.slice(0, replaceAt) + s.to + cur.slice(replaceAt + s.from.length);
+    var savedDelta = charEditDistance(s.from, s.to);
+    var prevQuickText = snap.afterQuickText;
+    var quickPos = (prevQuickText.slice(s.offset, s.offset + s.from.length) === s.from)
+      ? s.offset
+      : prevQuickText.indexOf(s.from);
+    if (quickPos >= 0) {
+      snap.afterQuickText = prevQuickText.slice(0, quickPos) + s.to + prevQuickText.slice(quickPos + s.from.length);
+    }
+    snap.savedChars = (snap.savedChars || 0) + savedDelta;
+    snap.sessionAccepted = (snap.sessionAccepted || 0) + 1;
+    abortLookup();
+    state.trText = nextText;
+    state.trResult = null;
+    state.trLive = null;
+    s.status = 'accepted';
+    snap.acceptedKeys[s.key] = true;
+    snap.applied = {
+      idx: idx,
+      key: s.key,
+      from: s.from,
+      to: s.to,
+      lang: s.lang,
+      dir: s.dir,
+      prevText: prevText,
+      nextText: nextText,
+      prevQuickText: prevQuickText,
+      savedDelta: savedDelta
+    };
+    bumpAsrRuleStat(s, 'accepted');
+    render();
+  }
+
+  function trDismissCorrectionSuggestion(idx) {
+    var snap = state.asrSnapshot;
+    if (!snap || !snap.suggestions || !snap.suggestions[idx]) return;
+    var s = snap.suggestions[idx];
+    if (s.status !== 'pending') return;
+    s.status = 'rejected';
+    snap.sessionRejected = (snap.sessionRejected || 0) + 1;
+    bumpAsrRuleStat(s, 'rejected');
+    render();
+  }
+
+  function trUndoAppliedCorrection() {
+    var snap = state.asrSnapshot;
+    if (!snap || !snap.applied) return;
+    var ap = snap.applied;
+    abortLookup();
+    if (state.trText === ap.nextText) {
+      state.trText = ap.prevText;
+    } else {
+      var cur = state.trText || '';
+      var pos = cur.indexOf(ap.to);
+      if (pos >= 0) state.trText = cur.slice(0, pos) + ap.from + cur.slice(pos + ap.to.length);
+    }
+    if (typeof ap.prevQuickText === 'string') snap.afterQuickText = ap.prevQuickText;
+    snap.savedChars = Math.max(0, (snap.savedChars || 0) - (ap.savedDelta || 0));
+    snap.sessionAccepted = Math.max(0, (snap.sessionAccepted || 0) - 1);
+    snap.sessionRejected = (snap.sessionRejected || 0) + 1;
+    state.trResult = null;
+    state.trLive = null;
+    if (snap.suggestions && snap.suggestions[ap.idx]) {
+      snap.suggestions[ap.idx].status = 'rejected';
+    }
+    delete snap.acceptedKeys[ap.key];
+    bumpAsrRuleStat(ap, 'rejected');
+    snap.applied = null;
+    render();
+  }
+
+  function trApplyAsrAlternative(altText) {
+    var snap = state.asrSnapshot;
+    if (!snap || !altText) return;
+    abortLookup();
+    var nextText = snap.prefix ? (snap.prefix + altText) : altText;
+    state.trText = nextText;
+    state.trResult = null;
+    state.trLive = null;
+    snap.applied = null;
+    render();
+  }
+
+  function extractEditedSegment(snap, submittedText) {
+    var submitted = String(submittedText || '').trim();
+    if (!snap.prefix) return submitted;
+    var trimmedPrefix = snap.prefix.trim();
+    if (submitted.indexOf(snap.prefix) === 0) return submitted.slice(snap.prefix.length).trim();
+    if (trimmedPrefix && submitted.indexOf(trimmedPrefix) === 0) return submitted.slice(trimmedPrefix.length).trim();
+    return null; // 原前缀已被改写，不强行切分
+  }
+
+  function recordAsrEvalSample(snap, editedSegment, implicitRejected) {
+    if (editedSegment === null || editedSegment === '') return;
+    var evalData = loadAsrEval();
+    var bucket = (snap.corrEnabled !== false) ? evalData.on : evalData.off;
+    var baseline = (typeof snap.afterQuickText === 'string') ? snap.afterQuickText : snap.text;
+    var manualChars = charEditDistance(baseline, editedSegment);
+    bucket.utterances += 1;
+    if (manualChars > 0) bucket.editedUtterances += 1;
+    bucket.manualChars += manualChars;
+    bucket.savedChars += (snap.savedChars || 0);
+    if (snap.suggestions && snap.suggestions.length) bucket.hits += 1;
+    bucket.accepted += (snap.sessionAccepted || 0);
+    bucket.rejected += (snap.sessionRejected || 0) + implicitRejected;
+    saveAsrEval(evalData);
+  }
+
+  function trLearnFromAsrSnapshot(submittedText, lang, dir) {
+    var snap = state.asrSnapshot;
+    if (!snap || snap.compared) return;
+    snap.compared = true;
+
+    var editedSegment = extractEditedSegment(snap, submittedText);
+    var edits = (editedSegment !== null) ? extractAsrDiffEdits(snap.text, editedSegment) : [];
+    var editPairSet = {};
+    edits.forEach(function (ed) { editPairSet[ed.from + '|' + ed.to] = true; });
+
+    var implicitRejected = 0;
+    // 仅在开启纠错记忆时结算候选忽略与学习新规则；关闭时作为干净基线对照组只记评估数据
+    if (snap.corrEnabled !== false) {
+      var store = loadAsrCorrections();
+      var dirty = false;
+      var now = Date.now();
+
+      (snap.suggestions || []).forEach(function (s) {
+        if (s.status !== 'pending' || editPairSet[s.from + '|' + s.to]) return;
+        implicitRejected++;
+        var r = findAsrRule(store, s.key);
+        if (r) { r.rejected = (r.rejected || 0) + 1; r.ts = now; dirty = true; }
+        s.status = 'rejected';
+      });
+
+      edits.forEach(function (ed) {
+        var key = asrRuleKey(lang, dir, ed.from, ed.to);
+        if (snap.acceptedKeys && snap.acceptedKeys[key]) return;
+        var found = findAsrRule(store, key);
+        if (found) {
+          found.seen = (found.seen || 0) + 1;
+          if (ed.ctxL) found.ctxL = ed.ctxL;
+          if (ed.ctxR) found.ctxR = ed.ctxR;
+          found.ts = now;
+        } else {
+          store.push({
+            from: ed.from, to: ed.to, ctxL: ed.ctxL, ctxR: ed.ctxR,
+            lang: lang, dir: dir, seen: 1, accepted: 0, rejected: 0, ts: now
+          });
+        }
+        dirty = true;
+      });
+
+      if (dirty) saveAsrCorrections(store);
+    }
+
+    recordAsrEvalSample(snap, editedSegment, implicitRejected);
+    state.asrSnapshot = null;
+  }
+
+  function applyVoiceTranscript(base, spoken, alternatives) {
+    var cleanSpoken = String(spoken || '').trim();
+    if (!cleanSpoken) return false;
+    var prefix = base ? (base + ' ') : '';
+    var fullText = prefix + cleanSpoken;
+    var cleanAlts = [];
+    if (Array.isArray(alternatives)) {
+      alternatives.forEach(function (alt) {
+        var s = String(alt || '').trim();
+        if (s && s !== cleanSpoken && cleanAlts.indexOf(s) < 0) cleanAlts.push(s);
+      });
+    }
+    var corrEnabled = isAsrCorrEnabled();
+    var corrLang = trResolveCorrectionLang(cleanSpoken);
+    var corrDir = state.trDir;
+    state.trText = fullText;
+    state.trTextFromVoice = true;
+    state.asrSnapshot = {
+      text: cleanSpoken,
+      afterQuickText: cleanSpoken,
+      fullText: fullText,
+      prefix: prefix,
+      start: prefix.length,
+      end: fullText.length,
+      lang: corrLang,
+      dir: corrDir,
+      corrEnabled: corrEnabled,
+      alts: cleanAlts.slice(0, 2),
+      suggestions: corrEnabled ? matchAsrCorrections(cleanSpoken, corrLang, corrDir) : [],
+      acceptedKeys: {},
+      savedChars: 0,
+      sessionAccepted: 0,
+      sessionRejected: 0,
+      applied: null,
+      compared: false
+    };
+    state.voiceNote = { kind: 'ok', text: t('asrCheckReady') };
+    return true;
+  }
+
+  function trCorrectionBar() {
+    var snap = state.asrSnapshot;
+    if (!snap || state.listening) return null;
+    var cur = state.trText || '';
+    var pending = (snap.suggestions || []).map(function (s, idx) {
+      return { s: s, idx: idx };
+    }).filter(function (item) {
+      return item.s.status === 'pending' && cur.indexOf(item.s.from) >= 0;
+    });
+    var applied = snap.applied;
+    var alts = (snap.alts || []).filter(function (a) {
+      var expected = snap.prefix ? (snap.prefix + a) : a;
+      return expected !== cur;
+    });
+
+    if (!pending.length && !applied && !alts.length) return null;
+
+    var rows = [];
+    if (pending.length) {
+      var chips = [el('span', { 'class': 'tr-corr-label', text: t('corrLabel') })];
+      pending.forEach(function (item) {
+        var s = item.s;
+        var toPart = t('corrChangeTo1') + s.to + t('corrChangeTo2');
+        var btnText = (s.from !== snap.text) ? ('「' + s.from + '」' + toPart) : toPart;
+        chips.push(el('span', { 'class': 'tr-corr-chip' }, [
+          el('button', {
+            type: 'button', 'class': 'tr-corr-apply',
+            text: btnText,
+            onclick: function () { trApplyCorrectionSuggestion(item.idx); }
+          }),
+          el('button', {
+            type: 'button', 'class': 'tr-corr-dismiss',
+            'aria-label': t('corrDismiss') + '「' + s.from + '」' + toPart,
+            title: t('corrDismiss'),
+            onclick: function () { trDismissCorrectionSuggestion(item.idx); }
+          }, [document.createTextNode('×')])
+        ]));
+      });
+      rows.push(el('div', { 'class': 'tr-corr-row' }, chips));
+    }
+
+    if (applied) {
+      rows.push(el('div', { 'class': 'tr-corr-row' }, [
+        el('span', { 'class': 'tr-corr-label', text: t('corrApplied1') + applied.from + t('corrApplied2') + applied.to + t('corrApplied3') }),
+        el('button', {
+          type: 'button', 'class': 'tr-corr-undo', text: t('corrUndo'),
+          onclick: trUndoAppliedCorrection
+        })
+      ]));
+    }
+
+    if (alts.length) {
+      var altNodes = [el('span', { 'class': 'tr-corr-label', text: t('corrAltsLabel') })];
+      alts.forEach(function (alt) {
+        altNodes.push(el('button', {
+          type: 'button', 'class': 'tr-alt-btn',
+          text: alt,
+          onclick: function () { trApplyAsrAlternative(alt); }
+        }));
+      });
+      rows.push(el('div', { 'class': 'tr-corr-row' }, altNodes));
+    }
+
+    return el('div', { id: 'tr-corr-bar', 'class': 'tr-corr-bar', role: 'region', 'aria-label': t('corrBarAria') }, rows);
+  }
+
+  function buildCorrEvalSummaryText(evalData) {
+    if (!evalData.on.utterances || !evalData.off.utterances) return '';
+    var avgOff = evalData.off.manualChars / evalData.off.utterances;
+    var avgOn = evalData.on.manualChars / evalData.on.utterances;
+    if (avgOff > 0) {
+      var pct = Math.round(((avgOff - avgOn) / avgOff) * 100);
+      return t('corrSumHead') + avgOff.toFixed(1) + t('corrSumTo') + avgOn.toFixed(1) + t('corrSumMid') +
+        (pct >= 0 ? (t('corrSumDec') + pct) : (t('corrSumInc') + (-pct))) +
+        t('corrSumSaved') + evalData.on.savedChars + t('corrSumTail');
+    }
+    return t('corrSumZero1') + avgOn.toFixed(1) + t('corrSumZero2') + evalData.on.savedChars + t('corrSumZero3');
+  }
+
+  function trCorrectionPanel() {
+    var enabled = isAsrCorrEnabled();
+    var rules = loadAsrCorrections().slice().sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+    var evalData = loadAsrEval();
+    var open = !!state.corrPanelOpen;
+
+    var toggleBtn = el('button', {
+      id: 'tr-corr-panel-toggle',
+      type: 'button',
+      'class': 'tr-panel-toggle',
+      'aria-expanded': open ? 'true' : 'false',
+      onclick: function () { state.corrPanelOpen = !state.corrPanelOpen; render(); }
+    }, [
+      el('span', { text: t('corrPanelTitle') + (enabled ? t('corrStateOn') : t('corrStateOff')) + t('corrCount1') + rules.length + t('corrCount2') }),
+      el('span', { 'aria-hidden': 'true', text: open ? '▴' : '▾' })
+    ]);
+
+    var children = [toggleBtn];
+    if (open) {
+      var fmtAvg = function (b) { return b.utterances ? (b.manualChars / b.utterances).toFixed(1) : '0.0'; };
+      var langName = function (lg) { return lg === 'auto' ? t('autoDetect') : (TR_LABELS[lg] || lg); };
+      var dirName = function (d) { return d === 'toDialect' ? t('dirToDialect') : t('dirToMandarin'); };
+
+      var bodyNodes = [
+        el('div', { 'class': 'tr-panel-row' }, [
+          el('span', { 'class': 'tr-panel-note', text: enabled ? t('corrDescOn') : t('corrDescOff') }),
+          el('button', {
+            id: 'tr-corr-toggle-btn',
+            type: 'button',
+            'class': 'tr-mini-btn',
+            'aria-pressed': enabled ? 'true' : 'false',
+            text: enabled ? t('corrTurnOffBtn') : t('corrTurnOnBtn'),
+            onclick: function () { setAsrCorrEnabled(!enabled); render(); }
+          })
+        ]),
+        el('div', { 'class': 'tr-eval-grid' }, [
+          el('div', { 'class': 'tr-eval-card', 'data-active': enabled ? 'true' : 'false' }, [
+            el('h4', { text: t('corrEvalOnTitle') }),
+            el('p', { text: t('corrEvalUtter1') + evalData.on.utterances + t('corrEvalUtter2') + evalData.on.editedUtterances + t('corrEvalUtter3') }),
+            el('p', { text: t('corrEvalManual1') + evalData.on.manualChars + t('corrEvalManual2') + fmtAvg(evalData.on) + t('corrEvalManual3') }),
+            el('p', { text: t('corrEvalSaved1') + evalData.on.savedChars + t('corrEvalSaved2') + evalData.on.accepted + t('corrEvalSaved3') + evalData.on.rejected })
+          ]),
+          el('div', { 'class': 'tr-eval-card', 'data-active': !enabled ? 'true' : 'false' }, [
+            el('h4', { text: t('corrEvalOffTitle') }),
+            el('p', { text: t('corrEvalUtter1') + evalData.off.utterances + t('corrEvalUtter2') + evalData.off.editedUtterances + t('corrEvalUtter3') }),
+            el('p', { text: t('corrEvalManual1') + evalData.off.manualChars + t('corrEvalManual2') + fmtAvg(evalData.off) + t('corrEvalManual3') }),
+            el('p', { text: t('corrEvalOffHint') })
+          ])
+        ])
+      ];
+
+      var summaryText = buildCorrEvalSummaryText(evalData);
+      if (summaryText) bodyNodes.push(el('p', { id: 'tr-eval-summary', 'class': 'tr-eval-summary', text: summaryText }));
+
+      bodyNodes.push(el('div', { 'class': 'tr-panel-row' }, [
+        el('span', { 'class': 'tr-panel-note', text: t('corrDictTitle') }),
+        el('div', { 'class': 'tr-corr-row' }, [
+          el('button', {
+            id: 'tr-eval-reset-btn', type: 'button', 'class': 'tr-mini-btn', text: t('corrEvalResetBtn'),
+            onclick: resetAsrEval
+          }),
+          rules.length ? el('button', {
+            id: 'tr-dict-clear-btn', type: 'button', 'class': 'tr-mini-btn', text: t('corrDictClearBtn'),
+            onclick: clearAsrCorrectionRules
+          }) : null
+        ])
+      ]));
+
+      if (rules.length) {
+        bodyNodes.push(el('div', { 'class': 'tr-dict-list' }, rules.slice(0, 30).map(function (r) {
+          var rk = asrRuleKey(r.lang, r.dir, r.from, r.to);
+          return el('div', { 'class': 'tr-dict-item' }, [
+            el('div', { 'class': 'tr-dict-main' }, [
+              el('span', { 'class': 'tr-dict-pair', text: '「' + r.from + '」 → 『' + r.to + '』' }),
+              el('span', {
+                'class': 'tr-dict-meta',
+                text: langName(r.lang) + ' · ' + dirName(r.dir) + ' · ' +
+                  t('corrMetaSeen') + (r.seen || 0) + t('corrMetaAcc') + (r.accepted || 0) + t('corrMetaRej') + (r.rejected || 0)
+              })
+            ]),
+            el('button', {
+              type: 'button', 'class': 'tr-mini-btn tr-dict-del', text: t('corrDelBtn'),
+              'aria-label': t('corrDelBtn') + '「' + r.from + '」→『' + r.to + '』',
+              onclick: function () { deleteAsrCorrectionRule(rk); }
+            })
+          ]);
+        })));
+      } else {
+        bodyNodes.push(el('p', { 'class': 'tr-panel-note', text: t('corrDictEmpty') }));
+      }
+
+      children.push(el('div', { id: 'tr-corr-panel-body', 'class': 'tr-panel-body' }, bodyNodes));
+    }
+
+    return el('div', { id: 'tr-corr-panel', 'class': 'tr-corr-panel' }, children);
+  }
+
   var recognition = null;
   var recSession = 0;
   var recFinishTimer = null;
@@ -1517,15 +2279,18 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
     recFinishTimer = window.setTimeout(function () {
       recFinishTimer = null;
       if (curSession === recSession && state.listening) {
+        var staleRec = recognition;
+        recSession++;
+        recognition = null;
+        if (staleRec) {
+          try { staleRec.abort(); } catch (e) {}
+        }
         if (state.interim) {
           var base = state.trTextFromVoice ? '' : (state.trText || '').trim();
-          state.trText = base ? (base + ' ' + state.interim) : state.interim;
-          state.trTextFromVoice = true;
-          state.voiceNote = { kind: 'ok', text: t('asrCheckReady') };
+          applyVoiceTranscript(base, state.interim, []);
         }
         state.listening = false;
         state.interim = '';
-        recognition = null;
         render();
       }
     }, 1500);
@@ -1556,10 +2321,11 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
     rec.lang = trRecLang();
     rec.interimResults = true;
     rec.continuous = false;
-    rec.maxAlternatives = 1;
+    rec.maxAlternatives = 3;
 
     var gotFinal = false;
     var baseText = state.trTextFromVoice ? '' : (state.trText || '').trim();
+    state.asrSnapshot = null;
 
     rec.onstart = function () {
       if (!alive()) return;
@@ -1572,10 +2338,25 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
       if (!alive()) return;
       var interim = '';
       var finalTxt = '';
+      var altBufs = ['', ''];
+      var hasAlt = false;
       for (var i = ev.resultIndex; i < ev.results.length; i++) {
         var r = ev.results[i];
-        if (r.isFinal) finalTxt += r[0].transcript;
-        else interim += r[0].transcript;
+        if (r.isFinal) {
+          var topTxt = (r[0] && r[0].transcript) || '';
+          finalTxt += topTxt;
+          for (var k = 1; k <= 2; k++) {
+            var altItem = r[k];
+            if (altItem && altItem.transcript) {
+              altBufs[k - 1] += altItem.transcript;
+              if (altItem.transcript.trim() !== topTxt.trim()) hasAlt = true;
+            } else {
+              altBufs[k - 1] += topTxt;
+            }
+          }
+        } else {
+          interim += (r[0] && r[0].transcript) || '';
+        }
       }
       if (interim) {
         state.interim = interim;
@@ -1585,11 +2366,12 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
         gotFinal = true;
         var cleanFinal = finalTxt.trim();
         if (cleanFinal) {
-          state.trText = baseText ? (baseText + ' ' + cleanFinal) : cleanFinal;
-          state.trTextFromVoice = true;
+          if (recFinishTimer) { window.clearTimeout(recFinishTimer); recFinishTimer = null; }
+          recSession++;
+          recognition = null;
+          applyVoiceTranscript(baseText, cleanFinal, hasAlt ? altBufs : []);
           state.interim = '';
           state.listening = false;
-          state.voiceNote = { kind: 'ok', text: t('asrCheckReady') };
           try { rec.stop(); } catch (e) {}
           render();
           // 按 DESIGN.md 原则：识别后先由用户核对原话，再手动点「翻译」，避免方言口音误识直接发往联网检索
@@ -1618,9 +2400,7 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
       state.interim = '';
       recognition = null;
       if (!gotFinal && leftover) {
-        state.trText = baseText ? (baseText + ' ' + leftover) : leftover;
-        state.trTextFromVoice = true;
-        state.voiceNote = { kind: 'ok', text: t('asrCheckReady') };
+        applyVoiceTranscript(baseText, leftover, []);
       } else if (!gotFinal && !state.voiceNote) {
         state.voiceNote = { kind: 'tooshort', text: t('asrFail') };
       }
@@ -1656,6 +2436,7 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
     trCancelListening();
     state.trAuto = false;
     state.trLang = lang;
+    state.asrSnapshot = null;
     state.trResult = null;
     state.trLive = null;
     render();
@@ -1693,12 +2474,12 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
       el('button', {
         'class': 'pill', type: 'button', text: t('dirToMandarin'),
         'aria-pressed': toMandarin ? 'true' : 'false',
-        onclick: function () { abortLookup(); trCancelListening(); state.trDir = 'toMandarin'; state.trResult = null; state.trLive = null; render(); }
+        onclick: function () { abortLookup(); trCancelListening(); state.trDir = 'toMandarin'; state.asrSnapshot = null; state.trResult = null; state.trLive = null; render(); }
       }),
       el('button', {
         'class': 'pill', type: 'button', text: t('dirToDialect'),
         'aria-pressed': !toMandarin ? 'true' : 'false',
-        onclick: function () { abortLookup(); trCancelListening(); state.trDir = 'toDialect'; state.trResult = null; state.trLive = null; render(); }
+        onclick: function () { abortLookup(); trCancelListening(); state.trDir = 'toDialect'; state.asrSnapshot = null; state.trResult = null; state.trLive = null; render(); }
       })
     ]));
 
@@ -1707,7 +2488,7 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
       pills.push(el('button', {
         'class': 'pill', type: 'button', text: t('autoDetect'),
         'aria-pressed': state.trAuto ? 'true' : 'false',
-        onclick: function () { abortLookup(); trCancelListening(); state.trAuto = true; state.trResult = null; state.trLive = null; render(); }
+        onclick: function () { abortLookup(); trCancelListening(); state.trAuto = true; state.asrSnapshot = null; state.trResult = null; state.trLive = null; render(); }
       }));
     }
     ['henan', 'cantonese', 'teochew'].forEach(function (id) {
@@ -1729,6 +2510,10 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
       ]));
     }
 
+    var micIdleLabel = toMandarin
+      ? (state.trAuto ? t('micSpeakDialect') : t('micSpeakPrefix') + TR_LABELS[lang])
+      : t('micSpeakMandarin');
+
     var ta = el('textarea', {
       id: 'tr-input', 'class': 'tr-input', rows: '3',
       placeholder: toMandarin ? (t('egPrefix') + TR_SAMPLES[lang][0]) : t('egMandarin'),
@@ -1736,8 +2521,22 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
         var next = e.target.value;
         if (next === state.trText) return;
         abortLookup();
+        if (state.listening) {
+          trCancelListening();
+          var listenBanner = document.getElementById('tr-listening');
+          if (listenBanner && listenBanner.parentNode) listenBanner.parentNode.removeChild(listenBanner);
+          var micBtn = document.getElementById('tr-mic-btn');
+          if (micBtn) {
+            micBtn.setAttribute('data-state', 'idle');
+            micBtn.setAttribute('aria-pressed', 'false');
+            micBtn.textContent = micIdleLabel;
+          }
+        }
         state.trText = next;
         state.trTextFromVoice = false;
+        if (state.asrSnapshot && state.asrSnapshot.applied && next !== state.asrSnapshot.applied.nextText) {
+          state.asrSnapshot.applied = null;
+        }
         if (state.trResult || state.trLive) {
           state.trResult = null;
           state.trLive = null;
@@ -1755,24 +2554,25 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
     ]));
 
     if (state.listening) {
-      nodes.push(el('div', { 'class': 'tr-listening', role: 'status', 'aria-live': 'polite' }, [
+      nodes.push(el('div', { id: 'tr-listening', 'class': 'tr-listening', role: 'status', 'aria-live': 'polite' }, [
         el('span', { 'class': 'dot' }),
         el('span', { text: state.interim ? (t('heard') + state.interim) : t('listening') })
       ]));
     }
+
+    var corrBar = (typeof trCorrectionBar === 'function') ? trCorrectionBar() : null;
+    if (corrBar) nodes.push(corrBar);
 
     var vnotice = trVoiceNotice();
     if (vnotice) nodes.push(vnotice);
 
     var tools = [];
     if (trSpeechSupported()) {
-      var micLabel;
-      if (state.listening) micLabel = state.interim ? t('micDoneHint') : t('micListening');
-      else micLabel = toMandarin
-        ? (state.trAuto ? t('micSpeakDialect') : t('micSpeakPrefix') + TR_LABELS[lang])
-        : t('micSpeakMandarin');
+      var micLabel = state.listening
+        ? (state.interim ? t('micDoneHint') : t('micListening'))
+        : micIdleLabel;
       tools.push(el('button', {
-        'class': 'btn tr-mic', type: 'button',
+        id: 'tr-mic-btn', 'class': 'btn tr-mic', type: 'button',
         'data-state': state.listening ? 'listening' : 'idle',
         'aria-pressed': state.listening ? 'true' : 'false',
         text: micLabel,
@@ -1789,7 +2589,7 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
       onclick: function () {
         abortLookup();
         trCancelListening();
-        state.trText = ''; state.trTextFromVoice = false;
+        state.trText = ''; state.trTextFromVoice = false; state.asrSnapshot = null;
         state.trResult = null; state.trLive = null; state.voiceNote = null;
         render();
       }
@@ -1808,7 +2608,7 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
         type: 'button', text: s,
         onclick: function () {
           abortLookup(); trCancelListening();
-          state.trText = s; state.trTextFromVoice = false; state.trResult = null; state.trLive = null;
+          state.trText = s; state.trTextFromVoice = false; state.asrSnapshot = null; state.trResult = null; state.trLive = null;
           render();
         }
       });
@@ -2033,6 +2833,9 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
     var vn = voiceNotice();
     if (vn) voiceSlot.appendChild(vn);
     nodes.push(voiceSlot);
+
+    var corrPanel = (typeof trCorrectionPanel === 'function') ? trCorrectionPanel() : null;
+    if (corrPanel) nodes.push(corrPanel);
 
     nodes.push(el('button', { 'class': 'btn ghost', type: 'button', text: t('backHome'), onclick: function () { go('home'); } }));
 
@@ -2274,6 +3077,7 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
                 state.trLang = e.lang;
                 state.trText = e.d;
                 state.trTextFromVoice = false;
+                state.asrSnapshot = null;
                 go('translate');
                 trTranslate();
               }
