@@ -430,6 +430,26 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
   font-size:22px; line-height:1; color:inherit; display:grid; place-items:center}
 .tr-vn-close:hover{background:#40351b10}
 
+/* 语音纠错记忆候选与备选听法 */
+.tr-corr-bar{display:grid; gap:8px; padding:12px 14px; border-radius:14px;
+  background:var(--p-surface); border:1px solid var(--p-line)}
+.tr-corr-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.tr-corr-label{font-size:calc(var(--body-size) * .62); color:var(--p-muted)}
+.tr-corr-chip{display:inline-flex; align-items:center; gap:4px; border:1px solid var(--p-accent);
+  background:var(--p-paper); border-radius:999px; padding:2px 4px 2px 12px; min-height:44px}
+.tr-corr-apply{border:0; background:transparent; color:var(--p-accent); font-weight:600;
+  font-size:calc(var(--body-size) * .64); padding:6px 6px 6px 0; min-height:40px; cursor:pointer}
+.tr-corr-apply:hover{text-decoration:underline}
+.tr-corr-dismiss{border:0; background:transparent; color:var(--p-muted); width:36px; height:36px;
+  border-radius:999px; font-size:18px; line-height:1; display:grid; place-items:center; cursor:pointer}
+.tr-corr-dismiss:hover{background:var(--p-hover); color:var(--p-ink)}
+.tr-corr-undo{border:1px solid var(--p-line); background:var(--p-paper); color:var(--p-ink);
+  border-radius:999px; padding:6px 14px; min-height:40px; font-size:calc(var(--body-size) * .62); cursor:pointer}
+.tr-corr-undo:hover{border-color:var(--p-accent); background:var(--p-hover)}
+.tr-alt-btn{border:1px solid var(--p-line); background:var(--p-paper); color:var(--p-ink);
+  border-radius:999px; padding:6px 14px; min-height:40px; font-size:calc(var(--body-size) * .62); cursor:pointer}
+.tr-alt-btn:hover{border-color:var(--p-accent); background:var(--p-hover)}
+
 .to-row{display:flex; align-items:flex-start; gap:12px}
 .to-row .to{flex:1 1 auto; min-width:0}
 .to-row .speak{flex:none; width:44px; height:44px; margin-top:0}
@@ -567,6 +587,7 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
     trAuto: true,
     trText: '',
     trTextFromVoice: false,
+    asrSnapshot: null,
     interim: '',
     voiceNote: null,
     trResult: null,
@@ -1346,6 +1367,7 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
 
     if (state.trDir === 'toDialect') {
       var lgT = state.trLang;
+      if (typeof trLearnFromAsrSnapshot === 'function') trLearnFromAsrSnapshot(text, lgT, 'toDialect');
       var back = trScanBack(lgT, text);
       state.trResult = {
         dir: 'toDialect', lang: lgT, text: text,
@@ -1366,6 +1388,8 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
       detected = trDetect(text);
       if (detected.lang) lang = detected.lang;
     }
+    var learnLang = state.trAuto ? ((detected && detected.lang) ? detected.lang : 'auto') : state.trLang;
+    if (typeof trLearnFromAsrSnapshot === 'function') trLearnFromAsrSnapshot(text, learnLang, 'toMandarin');
 
     var ex = trExact(lang, text);
     var scan = trScan(lang, text);
@@ -1463,6 +1487,501 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
 
   /* ---------------- 语音输入（识别后先核对原话再翻；区分结束与取消） ---------------- */
 
+  var ASR_CORRECTIONS_KEY = 'jialihua.asr_corrections.v1';
+  var ASR_CORR_MAX_SPAN = 6;
+  var ASR_CORR_MAX_STORE = 200;
+  var ASR_PUNCT_ONLY_RE = /^[\s\u3000，。！？、；：""''“”‘’（）《》【】「」『』…—～·,.!?;:"'()<>\[\]\-]+$/;
+
+  function asrRuleKey(lang, dir, from, to) {
+    return lang + '|' + dir + '|' + from + '|' + to;
+  }
+
+  function loadAsrCorrections() {
+    try {
+      if (typeof localStorage === 'undefined' || typeof localStorage.getItem !== 'function') return [];
+      var raw = JSON.parse(localStorage.getItem(ASR_CORRECTIONS_KEY) || '[]');
+      if (!Array.isArray(raw)) return [];
+      return raw.filter(function (x) {
+        return x && typeof x.from === 'string' && x.from && typeof x.to === 'string' && x.to &&
+          typeof x.lang === 'string' && typeof x.dir === 'string';
+      });
+    } catch (e) { return []; }
+  }
+
+  function saveAsrCorrections(list) {
+    try {
+      if (typeof localStorage === 'undefined' || typeof localStorage.setItem !== 'function') return false;
+      var trimmed = list;
+      if (list.length > ASR_CORR_MAX_STORE) {
+        trimmed = list.slice().sort(function (a, b) {
+          return ((b.accepted || 0) - (b.rejected || 0)) - ((a.accepted || 0) - (a.rejected || 0)) ||
+            (b.ts || 0) - (a.ts || 0);
+        }).slice(0, ASR_CORR_MAX_STORE);
+      }
+      localStorage.setItem(ASR_CORRECTIONS_KEY, JSON.stringify(trimmed));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function trResolveCorrectionLang(spoken) {
+    if (state.trDir === 'toDialect') return state.trLang;
+    if (!state.trAuto) return state.trLang;
+    if (typeof trDetect === 'function' && spoken) {
+      var d = trDetect(spoken);
+      if (d && d.lang) return d.lang;
+    }
+    return 'auto';
+  }
+
+  // 字符级 LCS diff，返回符合跨度与整句重写护栏的改动块：[{ from, to, ctxL, ctxR }]
+  function extractAsrDiffEdits(asrText, editedText) {
+    var src = String(asrText || '').trim();
+    var dst = String(editedText || '').trim();
+    if (!src || !dst || src === dst) return [];
+    var a = Array.from(src);
+    var b = Array.from(dst);
+    var m = a.length, n = b.length;
+    var maxLen = Math.max(m, n);
+    if (maxLen === 0 || maxLen > 80) return [];
+
+    // 标准字符级 LCS 表
+    var dp = new Array(m + 1);
+    for (var i = 0; i <= m; i++) {
+      dp[i] = new Array(n + 1);
+      for (var j = 0; j <= n; j++) dp[i][j] = 0;
+    }
+    for (var i2 = m - 1; i2 >= 0; i2--) {
+      for (var j2 = n - 1; j2 >= 0; j2--) {
+        if (a[i2] === b[j2]) dp[i2][j2] = dp[i2 + 1][j2 + 1] + 1;
+        else dp[i2][j2] = dp[i2 + 1][j2] >= dp[i2][j2 + 1] ? dp[i2 + 1][j2] : dp[i2][j2 + 1];
+      }
+    }
+
+    var equalChars = dp[0][0];
+    // 整句被重写护栏：长于 4 字时若保留字过少则视为改主意了；2~4 字短词允许整词纠错（如潮州话整词误识）
+    if (maxLen >= 5 && (equalChars === 0 || (equalChars / maxLen) < 0.35)) return [];
+
+    // 回溯得到对齐块
+    var ops = [];
+    var ai = 0, bi = 0;
+    while (ai < m || bi < n) {
+      if (ai < m && bi < n && a[ai] === b[bi]) {
+        ops.push({ type: 'eq', ai: ai, bi: bi });
+        ai++; bi++;
+      } else if (ai < m && (bi === n || dp[ai + 1][bi] >= dp[ai][bi + 1])) {
+        ops.push({ type: 'del', ai: ai, bi: bi });
+        ai++;
+      } else {
+        ops.push({ type: 'ins', ai: ai, bi: bi });
+        bi++;
+      }
+    }
+
+    // 合并相邻 del/ins 为 change 块
+    var changes = [];
+    var k = 0;
+    while (k < ops.length) {
+      if (ops[k].type === 'eq') { k++; continue; }
+      var aStart = ops[k].ai, aEnd = aStart;
+      var bStart = ops[k].bi, bEnd = bStart;
+      while (k < ops.length && ops[k].type !== 'eq') {
+        if (ops[k].type === 'del') aEnd = ops[k].ai + 1;
+        else if (ops[k].type === 'ins') bEnd = ops[k].bi + 1;
+        k++;
+      }
+      changes.push({ aStart: aStart, aEnd: aEnd, bStart: bStart, bEnd: bEnd });
+    }
+
+    if (!changes.length || changes.length > 3) return [];
+
+    var totalSpan = 0;
+    var out = [];
+    for (var c = 0; c < changes.length; c++) {
+      var ch = changes[c];
+      var aS = ch.aStart, aE = ch.aEnd, bS = ch.bStart, bE = ch.bEnd;
+
+      // 纯插入或纯删除（1~2 字）：向左或向右吸附 1 个非标点邻字，形成可匹配的 from -> to
+      if (aS === aE || bS === bE) {
+        var deltaLen = Math.max(aE - aS, bE - bS);
+        if (deltaLen > 2) continue;
+        if (aS > 0 && bS > 0 && a[aS - 1] === b[bS - 1] && !ASR_PUNCT_ONLY_RE.test(a[aS - 1])) {
+          aS--; bS--;
+        } else if (aE < m && bE < n && a[aE] === b[bE] && !ASR_PUNCT_ONLY_RE.test(a[aE])) {
+          aE++; bE++;
+        } else {
+          continue;
+        }
+      }
+
+      var fromStr = a.slice(aS, aE).join('').trim();
+      var toStr = b.slice(bS, bE).join('').trim();
+      if (!fromStr || !toStr || fromStr === toStr) continue;
+      if (ASR_PUNCT_ONLY_RE.test(fromStr)) continue;
+
+      var span = Math.max(Array.from(fromStr).length, Array.from(toStr).length);
+      if (span > ASR_CORR_MAX_SPAN) return [];
+      totalSpan += span;
+      if (totalSpan > ASR_CORR_MAX_SPAN) return [];
+
+      var ctxL = a.slice(Math.max(0, aS - 2), aS).join('');
+      var ctxR = a.slice(aE, Math.min(m, aE + 2)).join('');
+      out.push({ from: fromStr, to: toStr, ctxL: ctxL, ctxR: ctxR });
+    }
+    return out;
+  }
+
+  function findMatchOffsetWithContext(text, rule) {
+    var from = rule.from;
+    var isSingle = Array.from(from).length === 1;
+    var hasCtx = !!(rule.ctxL || rule.ctxR);
+    var best = null;
+    var pos = 0;
+    while (pos <= text.length - from.length) {
+      var idx = text.indexOf(from, pos);
+      if (idx < 0) break;
+      var leftChar = idx > 0 ? text.slice(idx - 1, idx) : '';
+      var rightChar = (idx + from.length) < text.length ? text.slice(idx + from.length, idx + from.length + 1) : '';
+      var leftHit = !!(rule.ctxL && leftChar && rule.ctxL.slice(-1) === leftChar);
+      var rightHit = !!(rule.ctxR && rightChar && rule.ctxR.slice(0, 1) === rightChar);
+      var ctxScore = (leftHit ? 1 : 0) + (rightHit ? 1 : 0);
+      var allowed = true;
+      if (isSingle) {
+        if (hasCtx) allowed = ctxScore > 0;
+        else allowed = (text === from);
+      }
+      if (allowed && (!best || ctxScore > best.ctxScore)) {
+        best = { offset: idx, ctxScore: ctxScore };
+        if (ctxScore === 2) break;
+      }
+      pos = idx + 1;
+    }
+    return best;
+  }
+
+  function matchAsrCorrections(spoken, lang, dir) {
+    if (!spoken) return [];
+    var store = loadAsrCorrections();
+    var hits = [];
+    store.forEach(function (rule) {
+      if (rule.lang !== lang || rule.dir !== dir) return;
+      if (!rule.from || !rule.to || rule.from === rule.to) return;
+      var matched = findMatchOffsetWithContext(spoken, rule);
+      if (!matched) return;
+      hits.push({
+        key: asrRuleKey(rule.lang, rule.dir, rule.from, rule.to),
+        from: rule.from,
+        to: rule.to,
+        lang: rule.lang,
+        dir: rule.dir,
+        ctxL: rule.ctxL || '',
+        ctxR: rule.ctxR || '',
+        offset: matched.offset,
+        ctxScore: matched.ctxScore,
+        score: matched.ctxScore * 100 + ((rule.accepted || 0) - (rule.rejected || 0)) * 10 + (rule.seen || 0),
+        ts: rule.ts || 0,
+        status: 'pending'
+      });
+    });
+    hits.sort(function (a, b) { return (b.score - a.score) || (b.ts - a.ts); });
+    // 同一个 from 保留得分最高的 1 条，总计最多显示 3 条候选
+    var seenFrom = {};
+    var out = [];
+    for (var i = 0; i < hits.length && out.length < 3; i++) {
+      if (seenFrom[hits[i].from]) continue;
+      seenFrom[hits[i].from] = true;
+      out.push(hits[i]);
+    }
+    return out;
+  }
+
+  function bumpAsrRuleStat(ruleInfo, field) {
+    var store = loadAsrCorrections();
+    var key = asrRuleKey(ruleInfo.lang, ruleInfo.dir, ruleInfo.from, ruleInfo.to);
+    var changed = false;
+    for (var i = 0; i < store.length; i++) {
+      var r = store[i];
+      if (asrRuleKey(r.lang, r.dir, r.from, r.to) === key) {
+        r[field] = (r[field] || 0) + 1;
+        r.ts = Date.now();
+        changed = true;
+        break;
+      }
+    }
+    if (changed) saveAsrCorrections(store);
+  }
+
+  function trApplyCorrectionSuggestion(idx) {
+    var snap = state.asrSnapshot;
+    if (!snap || !snap.suggestions || !snap.suggestions[idx]) return;
+    var s = snap.suggestions[idx];
+    if (s.status !== 'pending') return;
+
+    var cur = state.trText || '';
+    var expectedPos = snap.start + s.offset;
+    var replaceAt = -1;
+    if (cur.slice(expectedPos, expectedPos + s.from.length) === s.from) {
+      replaceAt = expectedPos;
+    } else {
+      var segStart = (snap.prefix && cur.indexOf(snap.prefix) === 0) ? snap.prefix.length : 0;
+      var m = findMatchOffsetWithContext(cur.slice(segStart), s);
+      if (m) replaceAt = segStart + m.offset;
+    }
+    if (replaceAt < 0) {
+      s.status = 'dismissed';
+      render();
+      return;
+    }
+
+    var prevText = cur;
+    var nextText = cur.slice(0, replaceAt) + s.to + cur.slice(replaceAt + s.from.length);
+    abortLookup();
+    state.trText = nextText;
+    state.trResult = null;
+    state.trLive = null;
+    s.status = 'accepted';
+    snap.acceptedKeys[s.key] = true;
+    snap.applied = {
+      idx: idx,
+      key: s.key,
+      from: s.from,
+      to: s.to,
+      lang: s.lang,
+      dir: s.dir,
+      prevText: prevText,
+      nextText: nextText
+    };
+    bumpAsrRuleStat(s, 'accepted');
+    render();
+  }
+
+  function trDismissCorrectionSuggestion(idx) {
+    var snap = state.asrSnapshot;
+    if (!snap || !snap.suggestions || !snap.suggestions[idx]) return;
+    var s = snap.suggestions[idx];
+    if (s.status !== 'pending') return;
+    s.status = 'rejected';
+    bumpAsrRuleStat(s, 'rejected');
+    render();
+  }
+
+  function trUndoAppliedCorrection() {
+    var snap = state.asrSnapshot;
+    if (!snap || !snap.applied) return;
+    var ap = snap.applied;
+    abortLookup();
+    if (state.trText === ap.nextText) {
+      state.trText = ap.prevText;
+    } else {
+      var cur = state.trText || '';
+      var pos = cur.indexOf(ap.to);
+      if (pos >= 0) state.trText = cur.slice(0, pos) + ap.from + cur.slice(pos + ap.to.length);
+    }
+    state.trResult = null;
+    state.trLive = null;
+    if (snap.suggestions && snap.suggestions[ap.idx]) {
+      snap.suggestions[ap.idx].status = 'rejected';
+    }
+    delete snap.acceptedKeys[ap.key];
+    bumpAsrRuleStat(ap, 'rejected');
+    snap.applied = null;
+    render();
+  }
+
+  function trApplyAsrAlternative(altText) {
+    var snap = state.asrSnapshot;
+    if (!snap || !altText) return;
+    abortLookup();
+    var nextText = snap.prefix ? (snap.prefix + altText) : altText;
+    state.trText = nextText;
+    state.trResult = null;
+    state.trLive = null;
+    snap.applied = null;
+    render();
+  }
+
+  function trLearnFromAsrSnapshot(submittedText, lang, dir) {
+    var snap = state.asrSnapshot;
+    if (!snap || snap.compared) return;
+    snap.compared = true;
+
+    var submitted = String(submittedText || '').trim();
+    var editedSegment = submitted;
+    if (snap.prefix) {
+      var trimmedPrefix = snap.prefix.trim();
+      if (submitted.indexOf(snap.prefix) === 0) {
+        editedSegment = submitted.slice(snap.prefix.length).trim();
+      } else if (trimmedPrefix && submitted.indexOf(trimmedPrefix) === 0) {
+        editedSegment = submitted.slice(trimmedPrefix.length).trim();
+      } else {
+        // 原前缀已被改写，不强行切分
+        editedSegment = null;
+      }
+    }
+
+    var edits = (editedSegment !== null) ? extractAsrDiffEdits(snap.text, editedSegment) : [];
+    var editPairSet = {};
+    edits.forEach(function (ed) { editPairSet[ed.from + '|' + ed.to] = true; });
+
+    var store = loadAsrCorrections();
+    var dirty = false;
+    var now = Date.now();
+
+    // 结算未点击的候选：用户既没点接受也没手动改成同一个 to，视为忽略（rejected + 1）
+    if (snap.suggestions && snap.suggestions.length) {
+      snap.suggestions.forEach(function (s) {
+        if (s.status !== 'pending') return;
+        if (editPairSet[s.from + '|' + s.to]) return;
+        for (var i = 0; i < store.length; i++) {
+          var r = store[i];
+          if (asrRuleKey(r.lang, r.dir, r.from, r.to) === s.key) {
+            r.rejected = (r.rejected || 0) + 1;
+            r.ts = now;
+            dirty = true;
+            break;
+          }
+        }
+        s.status = 'rejected';
+      });
+    }
+
+    // 记录本次手动修改出的纠错（跳过刚点候选直接生效的那条，避免重复累计 seen）
+    if (edits.length) {
+      edits.forEach(function (ed) {
+        var key = asrRuleKey(lang, dir, ed.from, ed.to);
+        if (snap.acceptedKeys && snap.acceptedKeys[key]) return;
+        var found = null;
+        for (var i = 0; i < store.length; i++) {
+          var r = store[i];
+          if (asrRuleKey(r.lang, r.dir, r.from, r.to) === key) { found = r; break; }
+        }
+        if (found) {
+          found.seen = (found.seen || 0) + 1;
+          if (ed.ctxL) found.ctxL = ed.ctxL;
+          if (ed.ctxR) found.ctxR = ed.ctxR;
+          found.ts = now;
+        } else {
+          store.push({
+            from: ed.from,
+            to: ed.to,
+            ctxL: ed.ctxL,
+            ctxR: ed.ctxR,
+            lang: lang,
+            dir: dir,
+            seen: 1,
+            accepted: 0,
+            rejected: 0,
+            ts: now
+          });
+        }
+        dirty = true;
+      });
+    }
+
+    if (dirty) saveAsrCorrections(store);
+    state.asrSnapshot = null;
+  }
+
+  function applyVoiceTranscript(base, spoken, alternatives) {
+    var cleanSpoken = String(spoken || '').trim();
+    if (!cleanSpoken) return false;
+    var prefix = base ? (base + ' ') : '';
+    var fullText = prefix + cleanSpoken;
+    var cleanAlts = [];
+    if (Array.isArray(alternatives)) {
+      alternatives.forEach(function (alt) {
+        var s = String(alt || '').trim();
+        if (s && s !== cleanSpoken && cleanAlts.indexOf(s) < 0) cleanAlts.push(s);
+      });
+    }
+    var corrLang = trResolveCorrectionLang(cleanSpoken);
+    var corrDir = state.trDir;
+    state.trText = fullText;
+    state.trTextFromVoice = true;
+    state.asrSnapshot = {
+      text: cleanSpoken,
+      fullText: fullText,
+      prefix: prefix,
+      start: prefix.length,
+      end: fullText.length,
+      lang: corrLang,
+      dir: corrDir,
+      alts: cleanAlts.slice(0, 2),
+      suggestions: matchAsrCorrections(cleanSpoken, corrLang, corrDir),
+      acceptedKeys: {},
+      applied: null,
+      compared: false
+    };
+    state.voiceNote = { kind: 'ok', text: t('asrCheckReady') };
+    return true;
+  }
+
+  function trCorrectionBar() {
+    var snap = state.asrSnapshot;
+    if (!snap || state.listening) return null;
+    var cur = state.trText || '';
+    var pending = (snap.suggestions || []).map(function (s, idx) {
+      return { s: s, idx: idx };
+    }).filter(function (item) {
+      return item.s.status === 'pending' && cur.indexOf(item.s.from) >= 0;
+    });
+    var applied = snap.applied;
+    var alts = (snap.alts || []).filter(function (a) {
+      var expected = snap.prefix ? (snap.prefix + a) : a;
+      return expected !== cur;
+    });
+
+    if (!pending.length && !applied && !alts.length) return null;
+
+    var rows = [];
+    if (pending.length) {
+      var chips = [el('span', { 'class': 'tr-corr-label', text: '常用纠错：' })];
+      pending.forEach(function (item) {
+        var s = item.s;
+        var btnText = (s.from !== snap.text)
+          ? ('「' + s.from + '」改为『' + s.to + '』')
+          : ('改为『' + s.to + '』');
+        chips.push(el('span', { 'class': 'tr-corr-chip' }, [
+          el('button', {
+            type: 'button', 'class': 'tr-corr-apply',
+            text: btnText,
+            onclick: function () { trApplyCorrectionSuggestion(item.idx); }
+          }),
+          el('button', {
+            type: 'button', 'class': 'tr-corr-dismiss',
+            'aria-label': '忽略「' + s.from + '」改为『' + s.to + '』',
+            title: '忽略',
+            onclick: function () { trDismissCorrectionSuggestion(item.idx); }
+          }, [document.createTextNode('×')])
+        ]));
+      });
+      rows.push(el('div', { 'class': 'tr-corr-row' }, chips));
+    }
+
+    if (applied) {
+      rows.push(el('div', { 'class': 'tr-corr-row' }, [
+        el('span', { 'class': 'tr-corr-label', text: '已将「' + applied.from + '」改为『' + applied.to + '』' }),
+        el('button', {
+          type: 'button', 'class': 'tr-corr-undo', text: '撤销',
+          onclick: trUndoAppliedCorrection
+        })
+      ]));
+    }
+
+    if (alts.length) {
+      var altNodes = [el('span', { 'class': 'tr-corr-label', text: '其他听法：' })];
+      alts.forEach(function (alt) {
+        altNodes.push(el('button', {
+          type: 'button', 'class': 'tr-alt-btn',
+          text: alt,
+          onclick: function () { trApplyAsrAlternative(alt); }
+        }));
+      });
+      rows.push(el('div', { 'class': 'tr-corr-row' }, altNodes));
+    }
+
+    return el('div', { id: 'tr-corr-bar', 'class': 'tr-corr-bar', role: 'region', 'aria-label': '语音纠错候选' }, rows);
+  }
+
   var recognition = null;
   var recSession = 0;
   var recFinishTimer = null;
@@ -1525,9 +2044,7 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
         }
         if (state.interim) {
           var base = state.trTextFromVoice ? '' : (state.trText || '').trim();
-          state.trText = base ? (base + ' ' + state.interim) : state.interim;
-          state.trTextFromVoice = true;
-          state.voiceNote = { kind: 'ok', text: t('asrCheckReady') };
+          applyVoiceTranscript(base, state.interim, []);
         }
         state.listening = false;
         state.interim = '';
@@ -1561,10 +2078,11 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
     rec.lang = trRecLang();
     rec.interimResults = true;
     rec.continuous = false;
-    rec.maxAlternatives = 1;
+    rec.maxAlternatives = 3;
 
     var gotFinal = false;
     var baseText = state.trTextFromVoice ? '' : (state.trText || '').trim();
+    state.asrSnapshot = null;
 
     rec.onstart = function () {
       if (!alive()) return;
@@ -1577,10 +2095,25 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
       if (!alive()) return;
       var interim = '';
       var finalTxt = '';
+      var altBufs = ['', ''];
+      var hasAlt = false;
       for (var i = ev.resultIndex; i < ev.results.length; i++) {
         var r = ev.results[i];
-        if (r.isFinal) finalTxt += r[0].transcript;
-        else interim += r[0].transcript;
+        if (r.isFinal) {
+          var topTxt = (r[0] && r[0].transcript) || '';
+          finalTxt += topTxt;
+          for (var k = 1; k <= 2; k++) {
+            var altItem = r[k];
+            if (altItem && altItem.transcript) {
+              altBufs[k - 1] += altItem.transcript;
+              if (altItem.transcript.trim() !== topTxt.trim()) hasAlt = true;
+            } else {
+              altBufs[k - 1] += topTxt;
+            }
+          }
+        } else {
+          interim += (r[0] && r[0].transcript) || '';
+        }
       }
       if (interim) {
         state.interim = interim;
@@ -1593,11 +2126,9 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
           if (recFinishTimer) { window.clearTimeout(recFinishTimer); recFinishTimer = null; }
           recSession++;
           recognition = null;
-          state.trText = baseText ? (baseText + ' ' + cleanFinal) : cleanFinal;
-          state.trTextFromVoice = true;
+          applyVoiceTranscript(baseText, cleanFinal, hasAlt ? altBufs : []);
           state.interim = '';
           state.listening = false;
-          state.voiceNote = { kind: 'ok', text: t('asrCheckReady') };
           try { rec.stop(); } catch (e) {}
           render();
           // 按 DESIGN.md 原则：识别后先由用户核对原话，再手动点「翻译」，避免方言口音误识直接发往联网检索
@@ -1626,9 +2157,7 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
       state.interim = '';
       recognition = null;
       if (!gotFinal && leftover) {
-        state.trText = baseText ? (baseText + ' ' + leftover) : leftover;
-        state.trTextFromVoice = true;
-        state.voiceNote = { kind: 'ok', text: t('asrCheckReady') };
+        applyVoiceTranscript(baseText, leftover, []);
       } else if (!gotFinal && !state.voiceNote) {
         state.voiceNote = { kind: 'tooshort', text: t('asrFail') };
       }
@@ -1664,6 +2193,7 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
     trCancelListening();
     state.trAuto = false;
     state.trLang = lang;
+    state.asrSnapshot = null;
     state.trResult = null;
     state.trLive = null;
     render();
@@ -1701,12 +2231,12 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
       el('button', {
         'class': 'pill', type: 'button', text: t('dirToMandarin'),
         'aria-pressed': toMandarin ? 'true' : 'false',
-        onclick: function () { abortLookup(); trCancelListening(); state.trDir = 'toMandarin'; state.trResult = null; state.trLive = null; render(); }
+        onclick: function () { abortLookup(); trCancelListening(); state.trDir = 'toMandarin'; state.asrSnapshot = null; state.trResult = null; state.trLive = null; render(); }
       }),
       el('button', {
         'class': 'pill', type: 'button', text: t('dirToDialect'),
         'aria-pressed': !toMandarin ? 'true' : 'false',
-        onclick: function () { abortLookup(); trCancelListening(); state.trDir = 'toDialect'; state.trResult = null; state.trLive = null; render(); }
+        onclick: function () { abortLookup(); trCancelListening(); state.trDir = 'toDialect'; state.asrSnapshot = null; state.trResult = null; state.trLive = null; render(); }
       })
     ]));
 
@@ -1715,7 +2245,7 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
       pills.push(el('button', {
         'class': 'pill', type: 'button', text: t('autoDetect'),
         'aria-pressed': state.trAuto ? 'true' : 'false',
-        onclick: function () { abortLookup(); trCancelListening(); state.trAuto = true; state.trResult = null; state.trLive = null; render(); }
+        onclick: function () { abortLookup(); trCancelListening(); state.trAuto = true; state.asrSnapshot = null; state.trResult = null; state.trLive = null; render(); }
       }));
     }
     ['henan', 'cantonese', 'teochew'].forEach(function (id) {
@@ -1761,6 +2291,9 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
         }
         state.trText = next;
         state.trTextFromVoice = false;
+        if (state.asrSnapshot && state.asrSnapshot.applied && next !== state.asrSnapshot.applied.nextText) {
+          state.asrSnapshot.applied = null;
+        }
         if (state.trResult || state.trLive) {
           state.trResult = null;
           state.trLive = null;
@@ -1783,6 +2316,9 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
         el('span', { text: state.interim ? (t('heard') + state.interim) : t('listening') })
       ]));
     }
+
+    var corrBar = (typeof trCorrectionBar === 'function') ? trCorrectionBar() : null;
+    if (corrBar) nodes.push(corrBar);
 
     var vnotice = trVoiceNotice();
     if (vnotice) nodes.push(vnotice);
@@ -1810,7 +2346,7 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
       onclick: function () {
         abortLookup();
         trCancelListening();
-        state.trText = ''; state.trTextFromVoice = false;
+        state.trText = ''; state.trTextFromVoice = false; state.asrSnapshot = null;
         state.trResult = null; state.trLive = null; state.voiceNote = null;
         render();
       }
@@ -1829,7 +2365,7 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
         type: 'button', text: s,
         onclick: function () {
           abortLookup(); trCancelListening();
-          state.trText = s; state.trTextFromVoice = false; state.trResult = null; state.trLive = null;
+          state.trText = s; state.trTextFromVoice = false; state.asrSnapshot = null; state.trResult = null; state.trLive = null;
           render();
         }
       });
@@ -2295,6 +2831,7 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
                 state.trLang = e.lang;
                 state.trText = e.d;
                 state.trTextFromVoice = false;
+                state.asrSnapshot = null;
                 go('translate');
                 trTranslate();
               }
