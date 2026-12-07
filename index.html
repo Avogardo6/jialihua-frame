@@ -1517,6 +1517,12 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
     recFinishTimer = window.setTimeout(function () {
       recFinishTimer = null;
       if (curSession === recSession && state.listening) {
+        var staleRec = recognition;
+        recSession++;
+        recognition = null;
+        if (staleRec) {
+          try { staleRec.abort(); } catch (e) {}
+        }
         if (state.interim) {
           var base = state.trTextFromVoice ? '' : (state.trText || '').trim();
           state.trText = base ? (base + ' ' + state.interim) : state.interim;
@@ -1525,7 +1531,6 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
         }
         state.listening = false;
         state.interim = '';
-        recognition = null;
         render();
       }
     }, 1500);
@@ -1585,6 +1590,9 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
         gotFinal = true;
         var cleanFinal = finalTxt.trim();
         if (cleanFinal) {
+          if (recFinishTimer) { window.clearTimeout(recFinishTimer); recFinishTimer = null; }
+          recSession++;
+          recognition = null;
           state.trText = baseText ? (baseText + ' ' + cleanFinal) : cleanFinal;
           state.trTextFromVoice = true;
           state.interim = '';
@@ -1729,6 +1737,10 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
       ]));
     }
 
+    var micIdleLabel = toMandarin
+      ? (state.trAuto ? t('micSpeakDialect') : t('micSpeakPrefix') + TR_LABELS[lang])
+      : t('micSpeakMandarin');
+
     var ta = el('textarea', {
       id: 'tr-input', 'class': 'tr-input', rows: '3',
       placeholder: toMandarin ? (t('egPrefix') + TR_SAMPLES[lang][0]) : t('egMandarin'),
@@ -1736,6 +1748,17 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
         var next = e.target.value;
         if (next === state.trText) return;
         abortLookup();
+        if (state.listening) {
+          trCancelListening();
+          var listenBanner = document.getElementById('tr-listening');
+          if (listenBanner && listenBanner.parentNode) listenBanner.parentNode.removeChild(listenBanner);
+          var micBtn = document.getElementById('tr-mic-btn');
+          if (micBtn) {
+            micBtn.setAttribute('data-state', 'idle');
+            micBtn.setAttribute('aria-pressed', 'false');
+            micBtn.textContent = micIdleLabel;
+          }
+        }
         state.trText = next;
         state.trTextFromVoice = false;
         if (state.trResult || state.trLive) {
@@ -1755,7 +1778,7 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
     ]));
 
     if (state.listening) {
-      nodes.push(el('div', { 'class': 'tr-listening', role: 'status', 'aria-live': 'polite' }, [
+      nodes.push(el('div', { id: 'tr-listening', 'class': 'tr-listening', role: 'status', 'aria-live': 'polite' }, [
         el('span', { 'class': 'dot' }),
         el('span', { text: state.interim ? (t('heard') + state.interim) : t('listening') })
       ]));
@@ -1766,13 +1789,11 @@ mark.reading-now{background:#fde599; color:var(--p-ink); border-radius:6px; padd
 
     var tools = [];
     if (trSpeechSupported()) {
-      var micLabel;
-      if (state.listening) micLabel = state.interim ? t('micDoneHint') : t('micListening');
-      else micLabel = toMandarin
-        ? (state.trAuto ? t('micSpeakDialect') : t('micSpeakPrefix') + TR_LABELS[lang])
-        : t('micSpeakMandarin');
+      var micLabel = state.listening
+        ? (state.interim ? t('micDoneHint') : t('micListening'))
+        : micIdleLabel;
       tools.push(el('button', {
-        'class': 'btn tr-mic', type: 'button',
+        id: 'tr-mic-btn', 'class': 'btn tr-mic', type: 'button',
         'data-state': state.listening ? 'listening' : 'idle',
         'aria-pressed': state.listening ? 'true' : 'false',
         text: micLabel,

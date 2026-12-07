@@ -113,5 +113,149 @@ resolveSubmit({status:201,json:async()=>({saved:true,entry:{lang:'henan',d:'第�
 await new Promise(setImmediate);assert.equal(state.fbTerm,'正在填的下一个词');
 console.log('新增前端回归：切页取消后不再卡住，正文迟到可超时，重复点击不重复提交，旧响应不清空新草稿。');
 console.log('添词与反馈：无效词被拒绝、本地写失败保留表单，成功落盘正常清空。');
+
+// 语音输入覆盖回归：按时回填、超时后迟到不覆盖、录音中途编辑保护、取消/换页行为不变
+{
+  let vRenders = 0, timers = new Map(), nextTimerId = 1, activeRecs = [];
+  let bannerRemoved = 0, micAttrs = {}, micText = '';
+  const fakeBanner = { parentNode: { removeChild() { bannerRemoved++; } } };
+  const fakeMicBtn = {
+    setAttribute(k, v) { micAttrs[k] = v; },
+    get textContent() { return micText; },
+    set textContent(v) { micText = v; }
+  };
+  let abortSyncEvent = false;
+  class FakeRecognition {
+    constructor() {
+      this.started = 0; this.stopped = 0; this.aborted = 0;
+      activeRecs.push(this);
+    }
+    start() { this.started++; }
+    stop() { this.stopped++; }
+    abort() {
+      this.aborted++;
+      if (abortSyncEvent) {
+        if (this.onerror) this.onerror({ error: 'aborted' });
+        if (this.onend) this.onend();
+      }
+    }
+  }
+  const vState = {
+    step: 'translate', trLang: 'henan', trDir: 'toMandarin', trAuto: false,
+    trText: '', trTextFromVoice: false, interim: '', voiceNote: null,
+    trResult: null, trLive: null, listening: false, voice: { status: 'idle', label: '' }
+  };
+  const vCtx = {
+    state: vState,
+    render() { vRenders++; },
+    window: {
+      SpeechRecognition: FakeRecognition,
+      isSecureContext: true,
+      setTimeout(cb) { const id = nextTimerId++; timers.set(id, cb); return id; },
+      clearTimeout(id) { timers.delete(id); }
+    },
+    document: {
+      createTextNode: s => s,
+      getElementById(id) {
+        if (id === 'tr-listening') return fakeBanner;
+        if (id === 'tr-mic-btn') return fakeMicBtn;
+        return null;
+      }
+    },
+    el: (tag, props, children) => ({ tag, props, children, appendChild() {} }),
+    t: s => s, stopSpeak() {}, abortLookup() {}, renderVoiceStatusOnly() {},
+    langArt() { return null; }, voiceNotice() { return null; }, canSpeak() { return false; },
+    TR_LABELS: { henan: '河南话', cantonese: '粵語（香港）', teochew: '潮州话' },
+    TR_SAMPLES: { henan: ['样例'], cantonese: ['样例'], teochew: ['样例'] },
+    trTranslate() {}, screen: null, console
+  };
+  vm.createContext(vCtx);
+  vm.runInContext(
+    section('  function go(step) {', '  /* ---------------- 词典索引') +
+    section('  /* ---------------- 语音输入', '  function loginScreen() {'),
+    vCtx
+  );
+  const getTextarea = () => vCtx.translateScreen().nodes
+    .find(x => x.props?.class === 'tr-source').children
+    .find(x => x.tag === 'textarea');
+
+  // 1. 最终结果按时到达，照常回填，且后续迟到 onend/onresult 不再干扰
+  vState.trText = '前缀'; vState.trTextFromVoice = false;
+  vCtx.trStartListening();
+  const rec1 = activeRecs.at(-1);
+  vCtx.trFinishListening();
+  assert.equal(timers.size, 1);
+  rec1.onresult({ resultIndex: 0, results: [{ isFinal: true, 0: { transcript: '夜个后晌' } }] });
+  assert.equal(vState.trText, '前缀 夜个后晌');
+  assert.equal(vState.trTextFromVoice, true);
+  assert.equal(vState.listening, false);
+  assert.equal(timers.size, 0, '按时收到最终结果后应清理超时定时器');
+  const rendersAfterFinal = vRenders;
+  getTextarea().props.oninput({ target: { value: '前缀 夜个后晌改好' } });
+  rec1.onresult({ resultIndex: 0, results: [{ isFinal: true, 0: { transcript: '重复迟到' } }] });
+  rec1.onend();
+  assert.equal(vState.trText, '前缀 夜个后晌改好');
+  assert.equal(vRenders, rendersAfterFinal, '会话已结束，迟到 onend 不应再次重绘');
+
+  // 2. 超时回填后用户改了字，迟到的最终结果不再覆盖（同时测 abort 同步派发事件）
+  abortSyncEvent = true;
+  vState.trText = ''; vState.trTextFromVoice = false;
+  vCtx.trStartListening();
+  const rec2 = activeRecs.at(-1);
+  rec2.onresult({ resultIndex: 0, results: [{ isFinal: false, 0: { transcript: '夜个后商' } }] });
+  vCtx.trFinishListening();
+  assert.equal(timers.size, 1);
+  const [timeoutId, timeoutCb] = [...timers.entries()][0];
+  timers.delete(timeoutId);
+  timeoutCb();
+  assert.equal(rec2.aborted, 1, '超时后必须 abort 旧会话');
+  assert.equal(vState.trText, '夜个后商');
+  assert.equal(vState.listening, false);
+  getTextarea().props.oninput({ target: { value: '夜个后晌' } });
+  rec2.onresult({ resultIndex: 0, results: [{ isFinal: true, 0: { transcript: '迟到的错误终稿' } }] });
+  rec2.onend();
+  assert.equal(vState.trText, '夜个后晌', '超时后迟到的最终结果不得覆盖用户修改');
+  abortSyncEvent = false;
+
+  // 3. 录音中途（含 stop 等待期）用户动手改字，立即作废旧会话且不重绘打断焦点
+  vState.trText = '旧文字'; vState.trTextFromVoice = false;
+  vCtx.trStartListening();
+  const rec3 = activeRecs.at(-1);
+  rec3.onresult({ resultIndex: 0, results: [{ isFinal: false, 0: { transcript: '识别中' } }] });
+  vCtx.trFinishListening();
+  const rendersBeforeEdit = vRenders;
+  bannerRemoved = 0; micAttrs = {}; micText = '';
+  getTextarea().props.oninput({ target: { value: '用户中途手改' } });
+  assert.equal(rec3.aborted, 1, '录音中途编辑必须取消当前识别会话');
+  assert.equal(vState.listening, false);
+  assert.equal(timers.size, 0, '录音中途编辑必须清除超时定时器');
+  assert.equal(vRenders, rendersBeforeEdit, '录音中途编辑不得触发整屏重绘打断输入框焦点');
+  assert.equal(bannerRemoved, 1, '应局部移除录音中提示条');
+  assert.equal(micAttrs['data-state'], 'idle');
+  assert.equal(micAttrs['aria-pressed'], 'false');
+  rec3.onresult({ resultIndex: 0, results: [{ isFinal: true, 0: { transcript: '迟到结果覆盖' } }] });
+  rec3.onend();
+  assert.equal(vState.trText, '用户中途手改', '录音中途改字后，迟到结果不得覆盖');
+
+  // 4. 换页与切方言取消行为保持不变
+  vState.trText = '保留原字'; vState.trTextFromVoice = false;
+  vCtx.trStartListening();
+  const rec4 = activeRecs.at(-1);
+  vCtx.go('home');
+  assert.equal(rec4.aborted, 1);
+  assert.equal(vState.listening, false);
+  rec4.onresult({ resultIndex: 0, results: [{ isFinal: true, 0: { transcript: '换页后迟到' } }] });
+  assert.equal(vState.trText, '保留原字');
+
+  vCtx.trStartListening();
+  const rec5 = activeRecs.at(-1);
+  vCtx.setTrLang('cantonese');
+  assert.equal(rec5.aborted, 1);
+  assert.equal(vState.listening, false);
+  rec5.onresult({ resultIndex: 0, results: [{ isFinal: true, 0: { transcript: '切方言后迟到' } }] });
+  assert.equal(vState.trText, '保留原字');
+
+  console.log('语音输入：按时回填、超时作废防覆盖、录音中途编辑保护、取消与换页均通过。');
+}
 }
 run().catch(e=>{console.error(e);process.exitCode=1;});
