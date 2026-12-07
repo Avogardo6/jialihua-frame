@@ -267,9 +267,10 @@ console.log('添词与反馈：无效词被拒绝、本地写失败保留表单�
     stop() {}
     abort() {}
   }
+  const appData = JSON.parse(html.match(/<script id="app-data" type="application\/json">([^\r\n]+)<\/script>/)[1]);
   const cState = {
-    step: 'translate', trLang: 'henan', trDir: 'toMandarin', trAuto: false,
-    trText: '', trTextFromVoice: false, asrSnapshot: null, interim: '', voiceNote: null,
+    step: 'translate', language: 'mandarin', trLang: 'henan', trDir: 'toMandarin', trAuto: false,
+    trText: '', trTextFromVoice: false, asrSnapshot: null, corrPanelOpen: false, interim: '', voiceNote: null,
     trResult: null, trLive: null, listening: false, contrib: [], feedbackList: [],
     voice: { status: 'idle', label: '' }
   };
@@ -289,7 +290,8 @@ console.log('添词与反馈：无效词被拒绝、本地写失败保留表单�
     },
     document: { createTextNode: s => s, getElementById: () => null },
     el: (tag, props, children) => ({ tag, props: props || {}, children: children || [], appendChild() {} }),
-    t: s => s, stopSpeak() {}, renderVoiceStatusOnly() {}, canSpeak() { return false; },
+    t: key => { const e = appData.ui[key]; return e ? (e[cState.language] || e.mandarin || key) : key; },
+    stopSpeak() {}, renderVoiceStatusOnly() {}, canSpeak() { return false; },
     langArt() { return null; }, voiceNotice() { return null; },
     TR_LABELS: { henan: '河南话', cantonese: '粵語（香港）', teochew: '潮州话' },
     TR_SAMPLES: { henan: ['样例'], cantonese: ['样例'], teochew: ['样例'] },
@@ -514,7 +516,20 @@ console.log('添词与反馈：无效词被拒绝、本地写失败保留表单�
   findNodes(cCtx.translateScreen().nodes, n => n.props.id === 'tr-dict-clear-btn')[0].props.onclick();
   assert.equal(readRules().length, 0, '清空词典应生效');
 
-  console.log('第三轮对比评估：纠错开关、A/B 改字次数统计、省字数与手改分离、乡音词典面板均通过。');
+  // 四语种 UI 文案完整性与实时切换验证
+  const corrKeys = Object.keys(appData.ui).filter(k => k.startsWith('corr'));
+  assert(corrKeys.length >= 40, '应包含全部纠错面板四语种键');
+  for (const k of corrKeys) {
+    for (const lg of ['mandarin', 'henan', 'cantonese', 'teochew']) {
+      assert(typeof appData.ui[k][lg] === 'string' && appData.ui[k][lg].length > 0, `缺少四语种文案: ${k}.${lg}`);
+    }
+  }
+  cState.language = 'cantonese';
+  const yueToggle = findNodes(cCtx.translateScreen().nodes, n => n.props.id === 'tr-corr-panel-toggle')[0];
+  assert.ok(yueToggle.children[0].props.text.includes('我嘅鄉音詞典'), '切到粵語界面后折叠面板应显示粵語文案');
+  cState.language = 'mandarin';
+
+  console.log('第三轮对比评估：纠错开关、A/B 改字次数统计、省字数与手改分离、乡音词典面板与四语种文案均通过。');
 }
 }
 run().catch(e=>{console.error(e);process.exitCode=1;});
